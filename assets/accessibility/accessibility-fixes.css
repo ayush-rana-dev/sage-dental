@@ -84,7 +84,6 @@ textarea:focus-visible,
 }
 
 
-
 /* Accessibility Menu Fixes */
 .menu-item-has-children.a11y-kb-open > ul.sub-menu,
 .menu-item-has-children.a11y-kb-open > ul {
@@ -125,9 +124,39 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
 }
 
 @media (min-width: 992px) {
-  header.main-new-header nav.navbar .navbar-nav {
-    flex-wrap: nowrap !important;
+  /* Allow header bar to grow cleanly if items wrap at 200% text resize */
+  header.main-new-header,
+  header.main-new-header nav.navbar {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  header.main-new-header nav.navbar {
+    flex-wrap: wrap !important;
     align-items: center;
+    row-gap: 28px;
+    padding-block: 0 !important;
+  }
+
+  header.main-new-header nav.navbar a.navbar-brand {
+    height: 76px;
+    display: flex;
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  header.main-new-header nav.navbar .nav_links {
+    width: auto !important;
+    max-width: none !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: 12px !important;
+  }
+
+  header.main-new-header nav.navbar .navbar-nav {
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 4px 12px !important;
   }
 
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children {
@@ -135,6 +164,30 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     align-items: center;
     gap: 4px;
     flex-shrink: 0;
+  }
+
+  header.main-new-header nav.navbar .navbar-nav > li.nav-item > a.nav-link {
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    padding: 18px 0 !important;
+    margin: 0 !important;
+  }
+
+  header.main-new-header nav.navbar .phone {
+    flex-shrink: 0;
+  }
+
+  header.main-new-header nav.navbar .phone a,
+  header.main-new-header nav.navbar .language-switcher .current-language {
+    line-height: 1.2 !important;
+    white-space: nowrap;
+  }
+
+  header.main-new-header nav.navbar a.main-btn {
+    line-height: 1.25 !important;
+    height: auto !important;
+    white-space: normal !important;
+    text-align: center;
   }
 
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children > span.icon {
@@ -166,7 +219,7 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     transform: rotate(0deg);
   }
 
-  /* Keep the original full-width mega menu when a disclosure button opens it */
+  /* Keep the full-width mega menu cleanly below header and allow height to expand */
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.a11y-kb-open > ul.sub-menu,
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.open > ul.sub-menu,
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.menu-active > ul.sub-menu {
@@ -176,14 +229,17 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     pointer-events: auto !important;
     position: fixed !important;
     width: 100% !important;
-    max-width: 1530px !important;
+    max-width: min(1530px, 100%) !important;
     min-width: 0 !important;
     left: 50% !important;
     right: auto !important;
-    transform: translate(-50%, -38px) !important;
-    min-height: 640px !important;
-    max-height: 640px !important;
+    top: var(--sage-header-offset, 76px) !important;
+    transform: translateX(-50%) !important;
+    padding-top: 24px !important;
+    min-height: min(640px, calc(100dvh - var(--sage-header-offset, 76px) - 8px)) !important;
+    max-height: calc(100dvh - var(--sage-header-offset, 76px) - 8px) !important;
     height: auto !important;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
   }
 
@@ -203,14 +259,45 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     background-repeat: no-repeat;
   }
 
+  /* Allow Services L2 items to wrap cleanly onto multiple lines without clipping or colliding */
+  header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children > ul.sub-menu > li {
+    max-width: min(560px, 49%) !important;
+    width: 100%;
+  }
+
+  header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children > ul.sub-menu > li:not(:last-child) {
+    margin-bottom: 8px !important;
+  }
+
+  header.main-new-header nav.navbar ul.sub-menu .nav-link {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    line-height: 1.35 !important;
+    height: auto !important;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li > a.nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 10px !important;
+    width: 100%;
+    min-height: 45px;
+    padding: 6px 12px !important;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children > a.nav-link {
+    padding-right: 40px !important;
+  }
+
+  header.main-new-header nav.navbar ul.sub-menu > li > a.nav-link svg,
+  header.main-new-header nav.navbar ul.sub-menu > li > a.nav-link img {
+    flex-shrink: 0;
+  }
+
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children {
     position: relative;
     display: block;
-  }
-
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children > .nav-link {
-    width: 100%;
-    padding-right: 28px !important;
   }
 
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children > .nav-link::after {
@@ -248,15 +335,32 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     display: none !important;
   }
 
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.active > span.sub-menu-icon,
+  /* Keep open L2 parent row highlighted cleanly with high-contrast white text and chevron */
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.open > a.nav-link,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-active > a.nav-link,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link {
+    background: #257CE1 !important;
+    color: #ffffff !important;
+    border-radius: 6px;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.open > a.nav-link svg,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-active > a.nav-link svg,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link svg {
+    filter: brightness(0) invert(1);
+  }
+
+  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:hover > span.sub-menu-icon,
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.open > span.sub-menu-icon,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.menu-active > span.sub-menu-icon {
+  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.menu-active > span.sub-menu-icon,
+  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.a11y-kb-open > span.sub-menu-icon {
     filter: none;
   }
 
-   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.a11y-kb-open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.menu-active > ul.sub-menu {
+  /* Level-3 flyout expands cleanly to fit wrapped 200% text without right/edge clipping */
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.a11y-kb-open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.menu-active > ul.sub-menu {
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -264,24 +368,25 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     position: absolute !important;
     top: 0 !important;
     bottom: auto !important;
-    left: 100% !important;
+    left: calc(100% + 8px) !important;
+    margin-left: 0 !important;
+    width: min(460px, 100%) !important;
+    max-width: min(460px, 100%) !important;
+    min-width: 260px !important;
     height: auto !important;
     max-height: none !important;
+    background: #ffffff !important;
+    z-index: 5 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   }
 
-  header.main-new-header nav.navbar .navbar-nav li.menu-item-has-children:not(.open):not(.menu-active):not(.a11y-kb-open) > ul.sub-menu {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children > ul.sub-menu li a.nav-link {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 16px !important;
   }
 
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+3).a11y-kb-open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+3).open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+3).menu-active > ul.sub-menu {
-    top: auto !important;
-    bottom: 0 !important;
-  }
   /* Hover must not keep collapsed submenus visible */
   header.main-new-header nav.navbar .navbar-nav li.menu-item-has-children:not(.open):not(.menu-active):not(.a11y-kb-open) > ul.sub-menu {
     display: none !important;
@@ -290,12 +395,18 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     pointer-events: none !important;
   }
 
-  /* Keep bottom level-3 flyouts inside the 640px panel */
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+2).a11y-kb-open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+2).open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:nth-last-child(-n+2).menu-active > ul.sub-menu {
+  /* Keep lower-half L3 flyouts extending upward inside L2 */
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children:nth-child(n+4):nth-last-child(-n+5).a11y-kb-open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children:nth-child(n+4):nth-last-child(-n+5).open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children:nth-child(n+4):nth-last-child(-n+5).menu-active > ul.sub-menu {
     top: auto !important;
     bottom: 0 !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  header.main-new-header nav.navbar {
+    min-height: 76px;
   }
 }
 
@@ -309,6 +420,10 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
 }
 
 @media (min-width: 992px) and (max-width: 1439px) {
+  header.main-new-header nav.navbar .nav_links {
+    margin-right: 0 !important;
+  }
+
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.a11y-kb-open > ul.sub-menu:after,
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.open > ul.sub-menu:after,
   header.main-new-header nav.navbar .navbar-nav > li.menu-item-has-children.menu-active > ul.sub-menu:after {
@@ -343,10 +458,44 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     height: 260px;
   }
 
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.a11y-kb-open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.open > ul.sub-menu,
-  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.menu-active > ul.sub-menu {
-    max-width: 300px !important;
+  /* Keep 992px-1199px top bar compact at 100% and L2/L3 relative to rem for 200% zoom */
+  header.main-new-header nav.navbar {
+    row-gap: 36px;
+  }
+
+  header.main-new-header nav.navbar a.navbar-brand {
+    height: 64px;
+  }
+
+  header.main-new-header nav.navbar .nav_links {
+    margin-right: 0 !important;
+  }
+
+  header.main-new-header nav.navbar .navbar-nav {
+    gap: 4px 8px !important;
+  }
+
+  header.main-new-header nav.navbar .navbar-nav > li.nav-item > a.nav-link {
+    padding: 14px 0 !important;
+  }
+
+  header.main-new-header nav.navbar a.main-btn {
+    padding: 10px 14px !important;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li > a.nav-link {
+    font-size: 1.125rem;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu li > ul.sub-menu li a.nav-link {
+    font-size: 1rem;
+  }
+
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.a11y-kb-open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.open > ul.sub-menu,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-item-has-children.menu-active > ul.sub-menu {
+    width: min(440px, 100%) !important;
+    max-width: min(440px, 100%) !important;
   }
 }
 
@@ -361,10 +510,33 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
 }
 
 /* ============================================================
-   REFLOW: keep Services submenus available at 400% zoom
-   1280x1024 at 400% becomes a 320x256 CSS viewport.
+   REFLOW & 200% TEXT RESIZE: keep Services submenus visible & readable
    ============================================================ */
 @media (max-width: 991px) {
+  /* Never clip wrapped mobile navbar rows (phone + Close toggle) behind the drawer */
+  header.main-new-header,
+  header.main-new-header nav.navbar {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  header.main-new-header nav.navbar {
+    flex-wrap: wrap !important;
+    row-gap: 6px;
+    padding-block: 6px !important;
+    background: #ffffff;
+  }
+
+  header.main-new-header nav.navbar .mobile-toggle-main {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  header.main-new-header nav.navbar .phone a,
+  header.main-new-header nav.navbar .language-switcher .current-language {
+    line-height: 1.25 !important;
+  }
+
   header.main-new-header nav.navbar .nav_links {
     position: fixed !important;
     top: var(--sage-header-offset, 60px) !important;
@@ -433,16 +605,50 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     margin-left: 0 !important;
   }
 
-  body header.main-new-header nav.navbar .nav_links ul.sub-menu > li,
-  body header.main-new-header nav.navbar .nav_links ul.sub-menu a {
-    max-width: 100% !important;
+  /* Fix 26px fixed line-height & allow clean multi-line wrapping with proper spacing */
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li > a.nav-link {
+    font-size: 1.125rem;
+    line-height: 1.35 !important;
+    height: auto !important;
+    padding-block: 4px !important;
+    overflow: visible !important;
     white-space: normal !important;
+  }
+
+  body header.main-new-header nav.navbar .nav_links ul.sub-menu > li,
+  body header.main-new-header nav.navbar .nav_links ul.sub-menu a,
+  body header.main-new-header nav.navbar .nav_links ul.sub-menu a.nav-link {
+    max-width: 100% !important;
+    width: 100%;
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    line-height: 1.35 !important;
+    height: auto !important;
+  }
+
+  body header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li > a.nav-link {
+    font-size: 1rem;
+    min-height: 36px !important;
+    margin-right: 0 !important;
+    padding: 6px 10px !important;
+  }
+
+  body header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu li > ul.sub-menu li a.nav-link {
+    font-size: 1rem;
+    padding: 6px 12px 6px 20px !important;
+  }
+
+  body header.main-new-header nav.navbar .nav_links ul.sub-menu > li > a.nav-link svg,
+  body header.main-new-header nav.navbar .nav_links ul.sub-menu > li > a.nav-link img {
+    flex-shrink: 0;
   }
 
   body header.main-new-header nav.navbar .nav_links li.menu-item-has-children {
     display: flex !important;
     flex-wrap: wrap;
     align-items: center;
+    gap: 4px 6px;
   }
 
   body header.main-new-header nav.navbar .nav_links li.menu-item-has-children > a {
@@ -464,8 +670,25 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     min-width: 28px;
     min-height: 28px;
     flex: 0 0 28px;
-    position: relative;
+    position: relative !important;
+    top: 0 !important;
+    right: auto !important;
     cursor: pointer;
+  }
+
+  header.main-new-header nav.navbar .nav_links .header-mobile-cta a.main-btn {
+    height: auto !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 370px) {
+  header.main-new-header nav.navbar .nav_links {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
   }
 }
 

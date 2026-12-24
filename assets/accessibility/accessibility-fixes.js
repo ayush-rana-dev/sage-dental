@@ -316,6 +316,7 @@
             });
 
             // Open this one
+            setHeaderOffset();
             parentItem.classList.add('open', 'active', 'menu-active', 'a11y-kb-open');
             submenu.style.display = 'block';
             submenu.style.visibility = 'visible';
@@ -326,6 +327,12 @@
 
             trigger.setAttribute('aria-expanded', 'true');
             syncNestedExpandedState(parentItem);
+
+            if (window.innerWidth >= 992 && submenu.closest('ul.sub-menu')) {
+                setTimeout(function() {
+                    submenu.scrollIntoView({ block: 'nearest' });
+                }, 20);
+            }
 
             // Focus first item in submenu
             const firstItem = submenu.querySelector('a, button, [tabindex="0"]');
@@ -404,11 +411,21 @@
         window.addEventListener('orientationchange', setHeaderOffset);
     }
 
+    let headerObserver = null;
+
     function setHeaderOffset() {
         const header = document.querySelector('header.main-new-header');
         if (!header) return;
-        const height = Math.ceil(header.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--sage-header-offset', height + 'px');
+        const rect = header.getBoundingClientRect();
+        const topFixed = window.getComputedStyle(header).position === 'fixed';
+        const offset = topFixed ? Math.ceil(Math.max(rect.height, rect.bottom)) : Math.ceil(rect.height);
+        document.documentElement.style.setProperty('--sage-header-offset', offset + 'px');
+        if (!headerObserver && typeof ResizeObserver !== 'undefined') {
+            headerObserver = new ResizeObserver(setHeaderOffset);
+            headerObserver.observe(header);
+            const nav = header.querySelector('nav.navbar');
+            if (nav) headerObserver.observe(nav);
+        }
     }
 
     // ============================================================
@@ -631,6 +648,7 @@
             });
             fixIframeTitles();
             stopInfinitePhoneAnimations();
+            setHeaderOffset();
         });
 
         observer.observe(document.body, {
