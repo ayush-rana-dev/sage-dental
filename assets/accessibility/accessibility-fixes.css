@@ -499,3 +499,12 @@ footer.main-footer button:focus-visible,
 footer.main-footer [tabindex]:focus-visible {
   outline-color: #ffffff !important;
 }
+
+/* ============================================================
+   RAMP #100194: Stop continuous phone icon shake (WCAG 2.2.2)
+   ============================================================ */
+header nav.navbar .phone svg,
+.main-footer .col_div.col_4 .contact-item span.icon svg,
+.cta-buttons.with_icons a.animate-btn-main.first svg {
+  animation: none !important;
+}

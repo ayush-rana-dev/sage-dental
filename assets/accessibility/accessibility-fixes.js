@@ -412,6 +412,22 @@
     }
 
     // ============================================================
+    // RAMP #100194: Stop infinite SMIL phone animations (WCAG 2.2.2)
+    // ============================================================
+    function stopInfinitePhoneAnimations() {
+        document.querySelectorAll(
+            'header nav.navbar .phone svg animate, header nav.navbar .phone svg animateTransform, header nav.navbar .phone svg animateMotion, ' +
+            'footer.main-footer .contact-item svg animate, footer.main-footer .contact-item svg animateTransform, footer.main-footer .contact-item svg animateMotion, ' +
+            '.cta-buttons.with_icons a.animate-btn-main.first svg animate, .cta-buttons.with_icons a.animate-btn-main.first svg animateTransform'
+        ).forEach(function(anim) {
+            const repeat = (anim.getAttribute('repeatCount') || '').toLowerCase();
+            if (!repeat || repeat === 'indefinite' || parseFloat(repeat) > 3) {
+                anim.remove();
+            }
+        });
+    }
+
+    // ============================================================
     // STEP 8: IFRAME TITLES
     // Third-party chat widgets inject iframes after load. Give every
     // untitled iframe a unique, descriptive title.
@@ -614,6 +630,7 @@
                 fixSubmenuNavigation();
             });
             fixIframeTitles();
+            stopInfinitePhoneAnimations();
         });
 
         observer.observe(document.body, {
@@ -632,6 +649,7 @@
         initAccessibility();
         watchForChanges();
         fixIframeTitles();
+        stopInfinitePhoneAnimations();
         fixLeaveSiteModal();
     }
 
