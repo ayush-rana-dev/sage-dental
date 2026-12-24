@@ -239,7 +239,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
           <?php endif; ?>
       </div>
       <div class="col_div col_3 ">
-        <h3><?php echo $quick_links_text; ?></h3>
+        <h2><?php echo $quick_links_text; ?></h2>
         <?php
         wp_nav_menu(array(
           'theme_location' => 'curae_footer_menu',
@@ -250,7 +250,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
       </div>
       
       <div class="col_div col_4 ">
-        <h3><?php echo $important_links_text; ?></h3>
+        <h2><?php echo $important_links_text; ?></h2>
                   <div class="contact-item">
             <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                 <path d="M15.184 1C18.2618 1 21.2136 2.22267 23.39 4.39905C25.5664 6.57542 26.7891 9.52722 26.7891 12.6051M15.184 6.15781C16.8939 6.15781 18.5338 6.83708 19.7429 8.04617C20.952 9.25527 21.6313 10.8952 21.6313 12.6051M16.2568 19.7848C16.5231 19.9071 16.8231 19.935 17.1075 19.864C17.3918 19.793 17.6434 19.6272 17.8209 19.394L18.2787 18.7945C18.5189 18.4742 18.8304 18.2142 19.1885 18.0352C19.5466 17.8561 19.9414 17.7629 20.3418 17.7629H24.2102C24.8941 17.7629 25.5501 18.0346 26.0337 18.5182C26.5174 19.0019 26.7891 19.6578 26.7891 20.3418V24.2102C26.7891 24.8941 26.5174 25.5501 26.0337 26.0337C25.5501 26.5174 24.8941 26.7891 24.2102 26.7891C18.0544 26.7891 12.1508 24.3437 7.7981 19.991C3.44535 15.6382 1 9.73462 1 3.57891C1 2.89494 1.27171 2.23898 1.75534 1.75534C2.23898 1.27171 2.89494 1 3.57891 1H7.44727C8.13123 1 8.78719 1.27171 9.27083 1.75534C9.75447 2.23898 10.0262 2.89494 10.0262 3.57891V7.44727C10.0262 7.84763 9.93296 8.24249 9.75391 8.60059C9.57486 8.95868 9.3149 9.27017 8.99461 9.51039L8.39115 9.96299C8.15442 10.1437 7.98757 10.4009 7.91894 10.6907C7.8503 10.9805 7.88411 11.2852 8.01463 11.5529C9.7769 15.1322 12.6753 18.027 16.2568 19.7848Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -349,7 +349,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
         </div>
       </div>
       <div class="col_div col_2 ">
-        <h3><?php echo $quick_links_text; ?></h3>
+        <h2><?php echo $quick_links_text; ?></h2>
         <?php
         wp_nav_menu(array(
           'theme_location' => 'footer_menu',
@@ -359,7 +359,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
         ?>
       </div>
       <div class="col_div col_3 ">
-        <h3><?php echo $important_links_text; ?></h3>
+        <h2><?php echo $important_links_text; ?></h2>
         <?php
         wp_nav_menu(array(
           'theme_location' => 'second_footer_menu',
@@ -371,7 +371,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
 
 
       <div class="col_div col_4 ">
-        <h3><?php echo $get_in_touch; ?></h3>
+        <h2><?php echo $get_in_touch; ?></h2>
         <?php if (!empty($call_link['url'])): ?>
           <div class="contact-item">
             <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"
@@ -423,7 +423,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
 
         <div class="soc">
           <?php if (!empty($social_text)): ?>
-            <h4><?php echo $social_text; ?></h4>
+            <h3><?php echo $social_text; ?></h3>
           <?php endif; ?>
 
           <?php if (!empty($footer_settings['social_link'])): ?>
@@ -458,7 +458,7 @@ $curae_footer_contact = $curae_footer['footer_contact_link'] ?? '';
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="sagePopupLabel"></h5>
+        <h2 class="modal-title" id="sagePopupLabel"></h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body" id="sagePopupBody"></div>
@@ -1576,10 +1576,10 @@ jQuery(document).ready(function ($) {
     );
 
     // Headings
-    replaceText('.main-footer h3', 'Quick Links', 'Enlaces r\u00E1pidos');
-    replaceText('.main-footer h3', 'Important Links', 'Enlaces importantes');
-    replaceText('.main-footer h3', 'Get In Touch', 'Ponte en contacto');
-    replaceText('.main-footer h4', 'Stay Connected', 'Mantente conectado');
+    replaceText('.main-footer .col_div h2, .main-footer .col_div h3', 'Quick Links', 'Enlaces r\u00E1pidos');
+    replaceText('.main-footer .col_div h2, .main-footer .col_div h3', 'Important Links', 'Enlaces importantes');
+    replaceText('.main-footer .col_div h2, .main-footer .col_div h3', 'Get In Touch', 'Ponte en contacto');
+    replaceText('.main-footer .soc h3, .main-footer h4', 'Stay Connected', 'Mantente conectado');
 replaceText('.main-footer .footer_wraper .col_div.col_4 span a', 'Call Us:', 'Ll\u00E1manos:');
 replaceText('.main-footer .footer_wraper .col_div.col_4 span a', 'Email:', 'Correo electr\u00F3nico:');
 replaceText('.main-footer .cta-btn', 'BOOK AN APPOINTMENT TODAY!', '\u00A1RESERVA TU CITA HOY MISMO!');

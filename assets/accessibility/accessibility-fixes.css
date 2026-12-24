@@ -731,3 +731,44 @@ header nav.navbar .phone svg,
 .cta-buttons.with_icons a.animate-btn-main.first svg {
   animation: none !important;
 }
+
+/* ============================================================
+   RAMP #100189: Footer and #sagePopup semantic heading levels
+   ============================================================ */
+footer.main-footer .col_div > h2 {
+  color: #FDF48F;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+footer.main-footer .soc > h3 {
+  font-size: 23px;
+  color: #FDF48F;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+  footer.main-footer .col_div > h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  footer.main-footer .col_div > h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+}
+
+#sagePopup.custm-popup.modal .modal-header .modal-title {
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
