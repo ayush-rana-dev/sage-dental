@@ -33,7 +33,7 @@ get_header(); ?>
                     <defs>
                         <linearGradient id="paint0_linear_129_2128" x1="17" y1="7.86397" x2="1" y2="7.86397"
                             gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#0D9DCD" />
+                            <stop stop-color="#086888" />
                             <stop offset="1" stop-color="#1C689C" />
                         </linearGradient>
                     </defs>
@@ -192,7 +192,7 @@ get_header(); ?>
                         <path d="M20.7071 8.07112C21.0976 7.6806 21.0976 7.04743 20.7071 6.65691L14.3431 0.292947C13.9526 -0.0975773 13.3195 -0.0975774 12.9289 0.292947C12.5384 0.683471 12.5384 1.31664 12.9289 1.70716L18.5858 7.36402L12.9289 13.0209C12.5384 13.4114 12.5384 14.0446 12.9289 14.4351C13.3195 14.8256 13.9526 14.8256 14.3431 14.4351L20.7071 8.07112ZM0 7.36401L-8.74228e-08 8.36401L20 8.36402L20 7.36402L20 6.36402L8.74228e-08 6.36401L0 7.36401Z" fill="url(#paint0_linear_129_2227)"/>
                         <defs>
                         <linearGradient id="paint0_linear_129_2227" x1="-4.37114e-08" y1="7.86401" x2="20" y2="7.86402" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#0D9DCD"/>
+                        <stop stop-color="#086888"/>
                         <stop offset="1" stop-color="#1C689C"/>
                         </linearGradient>
                         </defs>

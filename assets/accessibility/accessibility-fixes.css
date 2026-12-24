@@ -1016,3 +1016,66 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
   outline: 3px solid #1C689C !important;
   outline-offset: 3px !important;
 }
+
+/* ============================================================
+   RAMP #100173: Blog Post text contrast fixes (WCAG 1.4.3)
+   ============================================================ */
+.single-category .gird-cmn-right > a {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #1C689C !important;
+}
+
+.single-category .gird-cmn-right > a:hover,
+.single-category .gird-cmn-right > a:focus-visible {
+  background-color: #1C689C !important;
+  color: #ffffff !important;
+}
+
+.single-category .gird-cmn-right > a:hover svg path,
+.single-category .gird-cmn-right > a:focus-visible svg path {
+  fill: #ffffff !important;
+}
+
+.inner-cat .read-more-link,
+.blog-highlight-text .read-more-link {
+  background: linear-gradient(90deg, #086888 0%, #1C689C 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #1C689C !important;
+}
+
+.single-category .post-meta > span:nth-child(2) {
+  background: linear-gradient(90deg, #086888 0%, #1C689C 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.single-category .post-content span.blue-back {
+  color: #1C689C !important;
+}
+
+.inner-cat .subtile-text a,
+.single-category .post-meta span.subtile-text a,
+.single-category .cat-list-new.cat-list a.category-press-releases,
+.inner-cat .category-news,
+.inner-cat .category-help-and-advice {
+  background: #dfe9f4 !important;
+  color: #1C689C !important;
+  height: auto !important;
+  padding: 3px 16px !important;
+  line-height: 1.4;
+}
+
+.inner-cat .category-technology,
+.cat-list-new.cat-list a.category-sage-stories,
+.single-category .post-meta span.subtile-text a.category-press-releases {
+  background: #e6f4e6 !important;
+  color: #2F622D !important;
+}
+
+.inner-cat .subtile-text a span,
+.single-category .post-meta span.subtile-text a span {
+  color: inherit !important;
+}
