@@ -335,15 +335,23 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     display: none !important;
   }
 
-  /* Keep open L2 parent row highlighted cleanly with high-contrast white text and chevron */
+  /* Keep active/open L2 parent row highlighted cleanly with WCAG AA white text on #1C689C */
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.active > a.nav-link,
   header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.open > a.nav-link,
   header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-active > a.nav-link,
-  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link {
-    background: #257CE1 !important;
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.active > a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.open > a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-active > a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link:hover {
+    background: #1C689C !important;
+    background-color: #1C689C !important;
     color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     border-radius: 6px;
   }
 
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.active > a.nav-link svg,
   header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.open > a.nav-link svg,
   header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.menu-active > a.nav-link svg,
   header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > ul.sub-menu > li.a11y-kb-open > a.nav-link svg {
@@ -351,6 +359,7 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
   }
 
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children:hover > span.sub-menu-icon,
+  header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.active > span.sub-menu-icon,
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.open > span.sub-menu-icon,
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.menu-active > span.sub-menu-icon,
   header.main-new-header nav.navbar .sub-menu > li.menu-item-has-children.a11y-kb-open > span.sub-menu-icon {
@@ -771,4 +780,47 @@ footer.main-footer .soc > h3 {
   font-weight: 600;
   line-height: 1.2;
   margin: 0;
+}
+
+/* ============================================================
+   RAMP #100188: Global Navigation Hover & Focus Contrast (WCAG 1.4.3)
+   ============================================================ */
+header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:hover,
+header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:focus-visible {
+  color: #2F622D !important;
+}
+
+.language-switcher .language-dropdown a:hover,
+.language-switcher .language-dropdown a:focus-visible {
+  background: linear-gradient(45deg, #097194 0%, #1C689C 100%) !important;
+  color: #ffffff !important;
+}
+
+@media (min-width: 992px) {
+  header.main-new-header nav.navbar .sub-menu .nav-link:hover,
+  header.main-new-header nav.navbar .sub-menu .nav-link:focus-visible,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > .sub-menu li > .sub-menu li .nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links > div > ul.navbar-nav > li.menu-item-has-children > .sub-menu li > .sub-menu li .nav-link:focus-visible {
+    background: #f2f8ff !important;
+    background-color: #f2f8ff !important;
+    background-image: none !important;
+    color: #1C689C !important;
+    -webkit-text-fill-color: #1C689C !important;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 991px) {
+  header.main-new-header nav.navbar > .nav_links .navbar-nav a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links .navbar-nav a.nav-link:focus-visible {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-decoration: underline !important;
+  }
+
+  header.main-new-header nav.navbar .nav_links a:focus-visible,
+  header.main-new-header nav.navbar .nav_links button:focus-visible,
+  header.main-new-header nav.navbar .nav_links [tabindex]:focus-visible {
+    outline-color: #ffffff !important;
+  }
 }
