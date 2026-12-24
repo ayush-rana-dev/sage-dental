@@ -468,3 +468,34 @@ header.main-new-header nav.navbar .menu-item-has-children > .sub-menu-icon {
     cursor: pointer;
   }
 }
+
+/* ============================================================
+   RAMP #100196: Global Navigation Text Contrast (WCAG 1.4.3 AA)
+   ============================================================ */
+header.main-new-header nav.navbar > a.main-btn:not(:hover) {
+  background-color: #165785;
+  background-image: linear-gradient(45deg, #097194 0%, #1C689C 100%);
+  color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  header.main-new-header nav.navbar .nav_links {
+    background-color: #165785;
+    background-image: linear-gradient(45deg, #097194 0%, #1C689C 100%);
+  }
+}
+
+footer.main-footer {
+  background-color: #3C5D4D;
+  background-image: linear-gradient(-60.03deg, #336930 6.1%, #3C5D4D 49.5%);
+}
+
+footer.main-footer > .copy-right {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+footer.main-footer a:focus-visible,
+footer.main-footer button:focus-visible,
+footer.main-footer [tabindex]:focus-visible {
+  outline-color: #ffffff !important;
+}
