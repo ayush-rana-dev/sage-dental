@@ -434,10 +434,31 @@
     function fixEspanolLanguage() {
         const htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
         if (!/\/espanol(\/|$)/i.test(window.location.pathname) || htmlLang.indexOf('es') === 0) return;
-        const mainEl = document.getElementById('main-content');
-        if (mainEl && !mainEl.getAttribute('lang')) {
-            mainEl.setAttribute('lang', 'es');
-        }
+
+        document.querySelectorAll(
+            '#main-content, section.espanol_gray_slider, section.espanol_banner_main, div.espanol_counter, ' +
+            'section.espanol_third, section.espanol_slider, section.espanol_second, section.about-faq-section, ' +
+            'section.sage-cta-section-main'
+        ).forEach(function(el) {
+            if (!el.getAttribute('lang')) el.setAttribute('lang', 'es');
+        });
+
+        document.querySelectorAll(
+            '.main-footer .col_div.col_1 p, .main-footer h3, .main-footer h4, .main-footer .cta-btn, ' +
+            '.main-footer .copy-right p, .main-footer .col_div.col_4 .contact-item'
+        ).forEach(function(el) {
+            const txt = (el.textContent || '').trim();
+            if (/(En Sage Dental|Enlaces|Ponte en contacto|Mantente conectado|RESERVA TU CITA|Todos los derechos|Ll[áa]manos|Correo electr[óo]nico)/i.test(txt)) {
+                el.setAttribute('lang', 'es');
+            }
+        });
+
+        document.querySelectorAll('.main-footer a').forEach(function(a) {
+            const txt = (a.textContent || '').trim();
+            if (/^(Inicio|Servicios|Sobre nosotros|Asequibilidad|Nuestras ubicaciones|Recursos|Ni[ñn]os|Carreras|Transiciones|Pagar mi factura|Leer descargos de responsabilidad|Accesibilidad del sitio web|Solicitud de registros|Pol[íi]tica de cookies|Pol[íi]tica de privacidad|T[ée]rminos de servicio|Pol[íi]tica de cancelaci[óo]n|Pr[áa]cticas|Aviso de privacidad|Preferencias de cookies|¡?RESERVA TU CITA HOY MISMO!?)/i.test(txt)) {
+                a.setAttribute('lang', 'es');
+            }
+        });
     }
 
     // ============================================================

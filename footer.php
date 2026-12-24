@@ -125,7 +125,7 @@ if ($show_section && !empty($appointment)):
   
   ?>
 
-  <section class="sage-cta-section-main globe-section-footer-comman">
+  <section class="sage-cta-section-main globe-section-footer-comman"<?php echo (function_exists('is_page_template') && (is_page_template('template-espanol.php') || is_page('espanol'))) ? ' lang="es"' : ''; ?>>
     <div class="container_main">
       <div class="inner_main">
 
