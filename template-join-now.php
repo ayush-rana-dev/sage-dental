@@ -110,7 +110,7 @@ $button_link = $your_annual_plan_section['button_link'];
              <?php echo $description ;?>
               
               <div class="btn-wpper">
-                                 <a class="animate-btn-main" href="<?php echo $button_link;?>" aria-label="MORE ON SAGECARE+">
+                                 <a class="animate-btn-main" href="<?php echo $button_link;?>" aria-label="<?php echo esc_attr(trim(strip_tags($button_label))); ?>">
             <span class="text"><?php echo $button_label;?></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
               <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
