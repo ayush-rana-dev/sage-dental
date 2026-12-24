@@ -92,14 +92,42 @@ get_header(); ?>
             <!-- Post Content / Description -->
             <div class="col-md-12 post-content">
                 <h1><?php the_title(); ?></h1>
-                <?php the_content(); ?>
+                <?php
+                $post_content = apply_filters('the_content', get_the_content());
+                $post_heading_map = array(
+                    'how much do dental implants cost?'                 => 'h2',
+                    'financing options for dental implants'             => 'h2',
+                    'in-house payment plans'                            => 'h3',
+                    'healthcare financing'                              => 'h3',
+                    'fsa and hsa accounts'                              => 'h3',
+                    'traditional loans'                                 => 'h3',
+                    'dental savings plans and dental school'            => 'h3',
+                    'combining financial options'                       => 'h3',
+                    'paying for dental implants with financing options' => 'h3',
+                );
+                $updated_content = preg_replace_callback('/<p\b[^>]*>(.*?)<\/p>/is', function ($m) use ($post_heading_map) {
+                    if (preg_match('/<(?:a|img|ul|ol|table|blockquote|iframe|video|figure)\b/i', $m[1])) {
+                        return $m[0];
+                    }
+                    $text = html_entity_decode(wp_strip_all_tags($m[1]), ENT_QUOTES, 'UTF-8');
+                    $text = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text));
+                    $key  = function_exists('mb_strtolower') ? mb_strtolower($text, 'UTF-8') : strtolower($text);
+                    if (isset($post_heading_map[$key])) {
+                        $tag = $post_heading_map[$key];
+                        $cls = $tag === 'h2' ? 'sage-post-h2' : 'sage-post-h3';
+                        return '<' . $tag . ' class="' . $cls . '">' . esc_html($text) . '</' . $tag . '>';
+                    }
+                    return $m[0];
+                }, $post_content);
+                echo $updated_content !== null ? $updated_content : $post_content;
+                ?>
             </div>
 
             <div class="post-social-icon">
 
                 <!-- Share links -->
-                <span class="post-share">
-                    <span>Share This Post On:</span>
+                <div class="post-share">
+                    <h2 class="share-post-heading">Share This Post On:</h2>
                     <ul>
                            <li><a href="https://www.linkedin.com/shareArticle?url=<?php the_permalink(); ?>"
                                 aria-label="Share this article on LinkedIn" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -114,7 +142,7 @@ get_header(); ?>
 <path d="M16.2517 11.817L26.4176 0H24.0086L15.1816 10.2605L8.13148 0H0L10.6612 15.5157L0 27.9077H2.40912L11.7307 17.0722L19.1761 27.9077H27.3076L16.2511 11.817H16.2517ZM12.9521 15.6524L3.27716 1.81354H6.97743L24.0098 26.1766H20.3095L12.9521 15.653V15.6524Z" fill="black"/>
 </svg></a></li>
                     </ul>
-                </span>
+                </div>
             </div>
         </div>
 
