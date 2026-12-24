@@ -966,3 +966,26 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
 .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator)::after {
   opacity: 0.12;
 }
+
+/* ============================================================
+   RAMP #100178: Join Now intro heading as h2 instead of h3 (WCAG 1.3.1)
+   ============================================================ */
+.join_now-main .wrrper_sec .top h2.join-intro-heading {
+  font-size: 33px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+}
+
+@media (max-width: 1199px) {
+  .join_now-main .wrrper_sec .top h2.join-intro-heading {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .join_now-main .wrrper_sec .top h2.join-intro-heading {
+    font-size: 24px;
+  }
+}

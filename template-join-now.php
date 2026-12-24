@@ -102,7 +102,7 @@ $button_link = $your_annual_plan_section['button_link'];
         <div class="wrrper_sec">
           <div class="left">
             <div class="top">
-              <h3><?php echo $heading;?></h3>
+              <h2 class="join-intro-heading"><?php echo $heading;?></h2>
             </div>
             
             <div class="last">
