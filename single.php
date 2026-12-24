@@ -25,7 +25,7 @@ get_header(); ?>
         <div class="row align-items-center">
             
             <div class="gird-cmn-right">
-                <a href="<?php echo home_url('/blog/'); ?>" aria-label="See Blog"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="15"
+                <a href="<?php echo home_url('/blog/'); ?>"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="17" height="15"
                     viewBox="0 0 17 15" fill="none">
                     <path
                         d="M0.292892 8.07107C-0.0976315 7.68055 -0.0976315 7.04739 0.292892 6.65686L6.65685 0.2929C7.04738 -0.0976243 7.68054 -0.0976243 8.07107 0.2929C8.46159 0.683424 8.46159 1.31659 8.07107 1.70711L2.41421 7.36397L8.07107 13.0208C8.46159 13.4113 8.46159 14.0445 8.07107 14.435C7.68054 14.8256 7.04738 14.8256 6.65685 14.435L0.292892 8.07107ZM17 7.36397V8.36397H1V7.36397V6.36397H17V7.36397Z"
