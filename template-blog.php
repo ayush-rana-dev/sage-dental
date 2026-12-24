@@ -53,7 +53,7 @@ if ($latest_post_query->have_posts()) {
             <!-- Left Column: Post Image -->
             <div class="blog-highlight-img">
                 <div class="gird-cmn-right">
-                    <a href="<?php the_permalink($latest_post_id);?>" aria-label="<?php the_title($latest_post_id);?>">
+                    <a href="<?php the_permalink($latest_post_id);?>" aria-label="<?php echo esc_attr(get_the_title($latest_post_id)); ?>">
                     <?php
                     if ($latest_post_id) {
                         $post_image = get_the_post_thumbnail_url($latest_post_id, 'full');

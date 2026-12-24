@@ -1256,3 +1256,16 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
     gap: 10px;
   }
 }
+
+/* ============================================================
+   RAMP #100165: Visible focus outline on Blog featured & card images (WCAG 2.4.7)
+   ============================================================ */
+.blog-highlight-img .gird-cmn-right > a {
+  display: block;
+  height: 100%;
+}
+
+.blog-highlight-img .gird-cmn-right > a:focus-visible {
+  outline: 3px solid #1C689C !important;
+  outline-offset: 3px !important;
+}
