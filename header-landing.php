@@ -311,4 +311,4 @@ $logo_home_label = $is_spanish
     </header>
     <!-- header sec end-->
 
-    <div id="main-content" role="main"<?php echo (function_exists('is_page_template') && (is_page_template('template-espanol.php') || is_page('espanol'))) ? ' lang="es"' : ''; ?> tabindex="-1">
+    <div id="main-content" role="main"<?php echo (function_exists('is_page_template') && (is_page_template(array('template-espanol.php', 'template-west-hollywood.php')) || is_page('espanol'))) ? ' lang="es"' : ''; ?> tabindex="-1">

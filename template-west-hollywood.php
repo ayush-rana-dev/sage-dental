@@ -174,11 +174,9 @@ if ($offers_section && !empty($offers_section['offer_box_repeater'])):
                                 </svg>
                             </a>
                             </div>
-                            
                     </div>
                 </div>
             </div>
-        </div>
     </section>
 
     
