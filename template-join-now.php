@@ -122,7 +122,7 @@ $button_link = $your_annual_plan_section['button_link'];
           </div>
           <div class="right">
             <div class="card_main">
-              <a href="#" class="wraper">
+              <div class="wraper">
                 <div class="icon_right">
                   <svg
                     width="88"
@@ -155,11 +155,11 @@ $button_link = $your_annual_plan_section['button_link'];
                   >
                   <p><?php echo $price_for_individual_membership_heading;?></p>
                 </div>
-              </a>
+              </div>
             </div>
 
             <div class="card_main">
-              <a href="#" class="wraper" aria-label="cards">
+              <div class="wraper">
                 <div class="icon_right">
                   
 <svg width="146" height="126" viewBox="0 0 146 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -184,7 +184,7 @@ $button_link = $your_annual_plan_section['button_link'];
                   <button>up to 6 people</button>
                   
                 </div>
-              </a>
+              </div>
             </div>
             
             
