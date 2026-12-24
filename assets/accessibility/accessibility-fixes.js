@@ -429,6 +429,18 @@
     }
 
     // ============================================================
+    // RAMP #100190: Ensure Spanish /espanol/ main content carries lang="es" (WCAG 3.1.2)
+    // ============================================================
+    function fixEspanolLanguage() {
+        const htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+        if (!/\/espanol(\/|$)/i.test(window.location.pathname) || htmlLang.indexOf('es') === 0) return;
+        const mainEl = document.getElementById('main-content');
+        if (mainEl && !mainEl.getAttribute('lang')) {
+            mainEl.setAttribute('lang', 'es');
+        }
+    }
+
+    // ============================================================
     // RAMP #100194: Stop infinite SMIL phone animations (WCAG 2.2.2)
     // ============================================================
     function stopInfinitePhoneAnimations() {
@@ -742,6 +754,7 @@
         watchForChanges();
         fixIframeTitles();
         stopInfinitePhoneAnimations();
+        fixEspanolLanguage();
         fixLeaveSiteModal();
     }
 

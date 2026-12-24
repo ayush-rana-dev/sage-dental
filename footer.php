@@ -1550,22 +1550,28 @@ jQuery(document).ready(function ($) {
 
     function replaceText(selector, oldText, newText) {
       $(selector).each(function () {
+        const el = this;
+        let changed = false;
         $(this).contents().filter(function () {
           return this.nodeType === 3 && this.nodeValue.trim().indexOf(oldText) !== -1;
         }).each(function () {
           this.nodeValue = this.nodeValue.replace(oldText, newText);
+          changed = true;
         });
+        if (changed) $(el).attr('lang', 'es');
       });
     }
     
 
   $('section.sage-cta-section-main.globe-section-footer-comman .cta-buttons.with_icons .btn-wpper a span.text:contains("Call: (855) 697-2439")')
-    .text('Llama al: (855) 560-6149');
+    .text('Llama al: (855) 560-6149').attr('lang', 'es');
+
+    $('.main-footer .copy-right p').attr('lang', 'es');
 
     $('.main-footer .copy-right p').text('Copyright � 2026 � Sage Dental Management, LLC. Todos los derechos reservados.');
     
     // Footer description
-    $('.main-footer .col_div.col_1 p').text(
+    $('.main-footer .col_div.col_1 p').attr('lang', 'es').text(
       'En Sage Dental, nuestro equipo de dentistas generales, especialistas e higienistas dentales ofrece una atenci\u00F3n integral, tanto general como especializada, en cada una de nuestras m\u00E1s de 150 cl\u00EDnicas.'
     );
 
