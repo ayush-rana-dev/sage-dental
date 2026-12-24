@@ -1,0 +1,7 @@
+.ftpquota
+.DS_Store
+Thumbs.db
+*.zip
+*.log
+.env
+wp-config.php

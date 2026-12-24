@@ -1,0 +1,78 @@
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-Light.eot');
+    src: url('Circe-Light.eot?#iefix') format('embedded-opentype'),
+        url('Circe-Light.woff2') format('woff2'),
+        url('Circe-Light.woff') format('woff'),
+        url('Circe-Light.ttf') format('truetype'),
+        url('Circe-Light.svg#Circe-Light') format('svg');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-Bold.eot');
+    src: url('Circe-Bold.eot?#iefix') format('embedded-opentype'),
+        url('Circe-Bold.woff2') format('woff2'),
+        url('Circe-Bold.woff') format('woff'),
+        url('Circe-Bold.ttf') format('truetype'),
+        url('Circe-Bold.svg#Circe-Bold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-BoldItalic.eot');
+    src: url('Circe-BoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('Circe-BoldItalic.woff2') format('woff2'),
+        url('Circe-BoldItalic.woff') format('woff'),
+        url('Circe-BoldItalic.ttf') format('truetype'),
+        url('Circe-BoldItalic.svg#Circe-BoldItalic') format('svg');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-Medium.eot');
+    src: url('Circe-Medium.eot?#iefix') format('embedded-opentype'),
+        url('Circe-Medium.woff2') format('woff2'),
+        url('Circe-Medium.woff') format('woff'),
+        url('Circe-Medium.ttf') format('truetype'),
+        url('Circe-Medium.svg#Circe-Medium') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-Regular.eot');
+    src: url('Circe-Regular.eot?#iefix') format('embedded-opentype'),
+        url('Circe-Regular.woff2') format('woff2'),
+        url('Circe-Regular.woff') format('woff'),
+        url('Circe-Regular.ttf') format('truetype'),
+        url('Circe-Regular.svg#Circe-Regular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Circe';
+    src: url('Circe-MediumItalic.eot');
+    src: url('Circe-MediumItalic.eot?#iefix') format('embedded-opentype'),
+        url('Circe-MediumItalic.woff2') format('woff2'),
+        url('Circe-MediumItalic.woff') format('woff'),
+        url('Circe-MediumItalic.ttf') format('truetype'),
+        url('Circe-MediumItalic.svg#Circe-MediumItalic') format('svg');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+

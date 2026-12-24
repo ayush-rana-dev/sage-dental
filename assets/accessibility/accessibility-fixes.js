@@ -1,0 +1,782 @@
+/**
+ * ============================================================
+ * COMPLETE MENU ACCESSIBILITY FIX
+ * ============================================================
+ * Disclosure navigation: links navigate, buttons show/hide
+ * Step 1: Place disclosure buttons after each parent link
+ * Step 2: Buttons - Enter/Space = Toggle ONLY
+ * Step 3: Links - Enter/Space = Navigate ONLY
+ * Step 4: Arrow navigation inside submenus
+ * Step 5: Close on Escape, Tab, Click outside
+ * ============================================================
+ */
+
+(function () {
+    'use strict';
+
+    // ============================================================
+    // STEP 1: INITIALIZE
+    // ============================================================
+    function initAccessibility() {
+        ensureDisclosureStructure();
+        fixIcons();
+        fixLinks();
+        fixSubmenuNavigation();
+        setupGlobalListeners();
+        console.log('✅ Menu accessibility initialized');
+    }
+
+    function getDisclosureButton(parentItem) {
+        if (!parentItem) return null;
+        return parentItem.querySelector(':scope > .icon, :scope > .sub-menu-icon, :scope > button.submenu-disclosure');
+    }
+
+    function disclosureLabelFor(link) {
+        if (!link) return 'Submenu';
+        const clone = link.cloneNode(true);
+        clone.querySelectorAll('.icon, .sub-menu-icon, svg, img').forEach(function(node) {
+            node.remove();
+        });
+        const text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+        return (text || 'Menu') + ' submenu';
+    }
+
+    function ensureDisclosureStructure() {
+        const nav = document.querySelector('header nav.navbar, header #site-navigation');
+        if (nav && !nav.getAttribute('aria-label') && !nav.getAttribute('aria-labelledby')) {
+            nav.setAttribute('aria-label', 'Primary Navigation');
+        }
+
+        document.querySelectorAll('header nav .menu-item-has-children').forEach(function(li) {
+            const link = li.querySelector(':scope > a');
+            const submenu = li.querySelector(':scope > ul.sub-menu');
+            if (!link || !submenu) return;
+
+            link.querySelectorAll('.icon, .sub-menu-icon').forEach(function(ctrl) {
+                li.insertBefore(ctrl, submenu);
+            });
+
+            const nested = !!(li.parentElement && li.parentElement.closest('ul.sub-menu'));
+            let button = li.querySelector(':scope > .icon, :scope > .sub-menu-icon');
+
+            if (!button) {
+                button = document.createElement('span');
+                button.className = nested ? 'sub-menu-icon' : 'icon';
+                button.innerHTML = '<span></span><span></span>';
+                li.insertBefore(button, submenu);
+            }
+
+            li.querySelectorAll(':scope > .menu-toggle-icon').forEach(function(extra) {
+                extra.remove();
+            });
+
+            link.removeAttribute('aria-expanded');
+            link.removeAttribute('aria-haspopup');
+            link.removeAttribute('aria-controls');
+        });
+    }
+
+    // ============================================================
+    // STEP 2: FIX ICONS - Enter/Space = Toggle ONLY
+    // ============================================================
+    function fixIcons() {
+        document.querySelectorAll('.menu-item-has-children .icon, .menu-item-has-children .sub-menu-icon').forEach(function(icon) {
+            // Skip if already fixed
+            if (icon.dataset.iconFixed === 'true') return;
+            icon.dataset.iconFixed = 'true';
+
+            // Make focusable
+            icon.setAttribute('tabindex', '0');
+            icon.setAttribute('role', 'button');
+            icon.style.cursor = 'pointer';
+
+            // Get parent and submenu
+            const parent = icon.closest('.menu-item-has-children');
+            if (!parent) return;
+
+            const submenu = parent.querySelector(':scope > ul.sub-menu');
+            if (!submenu) return;
+
+            // Keep the disclosure control after the link, never inside it
+            if (icon.parentElement && icon.parentElement.closest('a')) {
+                const owner = icon.closest('.menu-item-has-children');
+                const submenuEl = owner ? owner.querySelector(':scope > ul.sub-menu') : null;
+                if (owner && submenuEl) owner.insertBefore(icon, submenuEl);
+            }
+
+            // Set ARIA attributes. The label stays the same when expanded.
+            const link = parent.querySelector(':scope > a');
+            icon.setAttribute('aria-label', disclosureLabelFor(link));
+
+            if (!submenu.id) {
+                submenu.id = 'submenu-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4);
+            }
+            icon.setAttribute('aria-controls', submenu.id);
+
+            // Set initial expanded state from the visible submenu, not only the .open class
+            icon.setAttribute('aria-expanded', isSubmenuOpen(parent, submenu) ? 'true' : 'false');
+
+            // --- EVENT: KEYDOWN on icon ---
+            icon.addEventListener('keydown', function(e) {
+                // Enter or Space = Toggle ONLY (NO redirect)
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    toggleSubmenu(this);
+                    return false;
+                }
+
+                // Escape = Close this submenu only if open (otherwise let it bubble to parent)
+                if (e.key === 'Escape') {
+                    const parentEl = this.closest('.menu-item-has-children');
+                    if (parentEl && (parentEl.classList.contains('open') || parentEl.classList.contains('menu-active'))) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        toggleSubmenu(this, false);
+                    }
+                }
+            }, true); // Capture phase
+
+            // --- EVENT: CLICK on icon ---
+            icon.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                toggleSubmenu(this);
+            });
+        });
+    }
+
+    // ============================================================
+    // STEP 3: FIX LINKS - links navigate and never toggle
+    // ============================================================
+    function fixLinks() {
+        document.querySelectorAll('.menu-item-has-children > a').forEach(function(link) {
+            if (link.dataset.linkFixed === 'true') return;
+            link.dataset.linkFixed = 'true';
+
+            link.removeAttribute('aria-expanded');
+            link.removeAttribute('aria-haspopup');
+            link.removeAttribute('aria-controls');
+
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#' || href.indexOf('javascript:') === 0) {
+                    e.preventDefault();
+                }
+            });
+        });
+    }
+
+    // ============================================================
+    // STEP 4: FIX SUBMENU NAVIGATION - Arrow keys only
+    // ============================================================
+    function fixSubmenuNavigation() {
+        document.querySelectorAll('.sub-menu').forEach(function(submenu) {
+            submenu.querySelectorAll('a, button, [tabindex="0"]').forEach(function(item) {
+                // Skip if already fixed
+                if (item.dataset.arrowNav === 'true') return;
+                item.dataset.arrowNav = 'true';
+
+                item.addEventListener('keydown', function(e) {
+                    const parentSubmenu = this.closest('.sub-menu');
+                    if (!parentSubmenu) return;
+
+                    // Visible focusable items in this submenu ONLY
+                    const items = Array.from(parentSubmenu.querySelectorAll('a, button, [tabindex="0"]')).filter(function(el) {
+                        const st = window.getComputedStyle(el);
+                        const r = el.getBoundingClientRect();
+                        return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+                    });
+                    if (!items.length) return;
+                    const currentIndex = items.indexOf(this);
+                    if (currentIndex === -1) return;
+
+                    // --- Arrow Down ---
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (currentIndex < items.length - 1) {
+                            items[currentIndex + 1].focus();
+                        } else {
+                            items[0].focus();
+                        }
+                    }
+
+                    // --- Arrow Up ---
+                    if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (currentIndex > 0) {
+                            items[currentIndex - 1].focus();
+                        } else {
+                            const parentItem = parentSubmenu.closest('.menu-item-has-children');
+                            const parentLink = parentItem ? parentItem.querySelector(':scope > a') : null;
+                            if (parentLink) {
+                                parentLink.focus();
+                            } else {
+                                items[items.length - 1].focus();
+                            }
+                        }
+                    }
+
+                    // --- Escape ---
+                    if (e.key === 'Escape') {
+                        const openItem = this.closest('.menu-item-has-children.open, .menu-item-has-children.menu-active');
+                        if (openItem) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const icon = getDisclosureButton(openItem);
+                            if (icon) toggleSubmenu(icon, false);
+                        }
+                    }
+
+                    // --- Home ---
+                    if (e.key === 'Home') {
+                        e.preventDefault();
+                        items[0].focus();
+                    }
+
+                    // --- End ---
+                    if (e.key === 'End') {
+                        e.preventDefault();
+                        items[items.length - 1].focus();
+                    }
+                });
+            });
+        });
+    }
+
+    // ============================================================
+    // STEP 5: TOGGLE SUBMENU
+    // ============================================================
+    function isSubmenuOpen(parentItem, submenu) {
+        if (!parentItem || !submenu) return false;
+        if (parentItem.classList.contains('open') || parentItem.classList.contains('menu-active') || parentItem.classList.contains('submenu-open')) {
+            return true;
+        }
+        const button = getDisclosureButton(parentItem);
+        if (button && button.getAttribute('aria-expanded') === 'true') {
+            return true;
+        }
+        if (window.matchMedia('(max-width: 991px)').matches) {
+            const style = window.getComputedStyle(submenu);
+            return style.display !== 'none' && style.visibility !== 'hidden' && parseFloat(style.opacity) > 0 && parseFloat(style.height) > 0;
+        }
+        return false;
+    }
+
+    function syncNestedExpandedState(parentItem) {
+        if (!parentItem) return;
+        parentItem.querySelectorAll(':scope > ul.sub-menu > li.menu-item-has-children').forEach(function(child) {
+            const childSub = child.querySelector(':scope > ul.sub-menu');
+            const childIcon = child.querySelector(':scope > .sub-menu-icon, :scope > .icon');
+            if (!childSub || !childIcon) return;
+            childIcon.setAttribute('aria-expanded', isSubmenuOpen(child, childSub) ? 'true' : 'false');
+        });
+    }
+
+    function closeMenuItem(item) {
+        if (!item) return;
+        item.querySelectorAll('.menu-item-has-children.open, .menu-item-has-children.menu-active, .menu-item-has-children.a11y-kb-open').forEach(closeMenuItem);
+        item.classList.remove('open', 'active', 'menu-active', 'a11y-kb-open', 'submenu-open');
+        const sub = item.querySelector(':scope > ul.sub-menu');
+        if (sub) {
+            sub.style.display = '';
+            sub.style.visibility = '';
+            sub.style.opacity = '';
+            sub.style.height = '';
+            sub.style.maxHeight = '';
+            sub.style.clipPath = '';
+        }
+        const btn = getDisclosureButton(item);
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleSubmenu(trigger, forceOpen) {
+        const parentItem = trigger.closest('.menu-item-has-children');
+        if (!parentItem) return;
+
+        const submenu = parentItem.querySelector(':scope > ul.sub-menu');
+        if (!submenu) return;
+
+        const isOpen = isSubmenuOpen(parentItem, submenu);
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isOpen;
+
+        if (shouldOpen) {
+            // Close other menus at same level (siblings only)
+            document.querySelectorAll('.menu-item-has-children.open').forEach(function(item) {
+                if (item !== parentItem && !item.contains(parentItem)) {
+                    closeMenuItem(item);
+                }
+            });
+
+            // Open this one
+            parentItem.classList.add('open', 'active', 'menu-active', 'a11y-kb-open');
+            submenu.style.display = 'block';
+            submenu.style.visibility = 'visible';
+            submenu.style.opacity = '1';
+            submenu.style.maxHeight = 'none';
+            submenu.style.height = 'auto';
+            submenu.style.clipPath = 'none';
+
+            trigger.setAttribute('aria-expanded', 'true');
+            syncNestedExpandedState(parentItem);
+
+            // Focus first item in submenu
+            const firstItem = submenu.querySelector('a, button, [tabindex="0"]');
+            if (firstItem) {
+                setTimeout(function() {
+                    firstItem.focus();
+                }, 100);
+            }
+        } else {
+            // Close
+            closeMenuItem(parentItem);
+            setTimeout(function() {
+                trigger.focus();
+            }, 50);
+        }
+    }
+
+    // ============================================================
+    // STEP 6: CLOSE ALL SUBMENUS
+    // ============================================================
+    function closeAllSubmenus() {
+        document.querySelectorAll('.menu-item-has-children.open').forEach(closeMenuItem);
+    }
+
+    // ============================================================
+    // STEP 7: GLOBAL LISTENERS
+    // ============================================================
+    function setupGlobalListeners() {
+        // --- Click outside ---
+        document.addEventListener('click', function(e) {
+            const target = e.target;
+            const isInsideMenu = target.closest('.menu-item-has-children') ||
+                               target.closest('.navbar-nav') ||
+                               target.closest('.nav_links') ||
+                               target.closest('.navbar');
+
+            if (!isInsideMenu) {
+                closeAllSubmenus();
+            }
+        }, true);
+
+        // --- Escape key ---
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const openMenus = document.querySelectorAll('.menu-item-has-children.open');
+                if (openMenus.length > 0) {
+                    const openButton = document.querySelector('.menu-item-has-children.open > .icon, .menu-item-has-children.open > .sub-menu-icon, .menu-item-has-children.menu-active > .icon, .menu-item-has-children.menu-active > .sub-menu-icon');
+                    closeAllSubmenus();
+                    if (openButton) openButton.focus();
+                }
+            }
+        });
+
+        // --- Tab key ---
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                setTimeout(function() {
+                    const active = document.activeElement;
+                    document.querySelectorAll('.menu-item-has-children.open').forEach(function(item) {
+                        if (!active || !item.contains(active)) {
+                            closeMenuItem(item);
+                        }
+                    });
+                }, 10);
+            }
+        });
+
+        // --- Window blur ---
+        window.addEventListener('blur', function() {
+            if (window.innerWidth > 991) {
+                closeAllSubmenus();
+            }
+        });
+
+        window.addEventListener('resize', setHeaderOffset);
+        window.addEventListener('orientationchange', setHeaderOffset);
+    }
+
+    function setHeaderOffset() {
+        const header = document.querySelector('header.main-new-header');
+        if (!header) return;
+        const height = Math.ceil(header.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--sage-header-offset', height + 'px');
+    }
+
+    // ============================================================
+    // STEP 8: IFRAME TITLES
+    // Third-party chat widgets inject iframes after load. Give every
+    // untitled iframe a unique, descriptive title.
+    // ============================================================
+    function isSpanishPage() {
+        const lang = (document.documentElement.lang || '').toLowerCase();
+        return lang.indexOf('es') === 0 || /\/es(\/|$)/.test(window.location.pathname);
+    }
+
+    function iframeContext(iframe) {
+        const parent = iframe.parentElement;
+        return [
+            iframe.getAttribute('src') || '',
+            iframe.id || '',
+            iframe.name || '',
+            (iframe.className || '').toString(),
+            parent ? (parent.id || '') : '',
+            parent ? (parent.className || '').toString() : ''
+        ].join(' ').toLowerCase();
+    }
+
+    function describeUntitledIframe(iframe) {
+        const spanish = isSpanishPage();
+        const context = iframeContext(iframe);
+        const parentId = iframe.parentElement ? (iframe.parentElement.id || '') : '';
+        const inPodium = !!(iframe.closest('#podium-website-widget, #podium-google-recaptcha-v3-element, [id*="podium"], [class*="podium"]'));
+        const hidden = iframe.style.display === 'none' || iframe.getAttribute('aria-hidden') === 'true';
+        const src = iframe.getAttribute('src') || '';
+
+        if (parentId === 'podium-google-recaptcha-v3-element' || (inPodium && (context.indexOf('recaptcha') !== -1 || (!src && hidden)))) {
+            return spanish ? 'reCAPTCHA del chat de Podium' : 'Podium chat reCAPTCHA';
+        }
+        if (inPodium || context.indexOf('podium') !== -1 || context.indexOf('webchat') !== -1 || context.indexOf('chat') !== -1) {
+            return spanish ? 'Chat de Sage Dental' : 'Sage Dental chat';
+        }
+        if (context.indexOf('recaptcha') !== -1) {
+            return 'reCAPTCHA';
+        }
+        if (context.indexOf('youtube') !== -1) {
+            return spanish ? 'Reproductor de video de YouTube' : 'YouTube video player';
+        }
+        if (context.indexOf('vimeo') !== -1) {
+            return spanish ? 'Reproductor de video de Vimeo' : 'Vimeo video player';
+        }
+        if (context.indexOf('google.com/maps') !== -1 || context.indexOf('maps.google') !== -1) {
+            return spanish ? 'Mapa de ubicacion de Sage Dental' : 'Sage Dental location map';
+        }
+        if (context.indexOf('icims') !== -1) {
+            return spanish ? 'Ofertas de empleo de Sage Dental' : 'Sage Dental job listings';
+        }
+        return spanish ? 'Contenido incrustado' : 'Embedded content';
+    }
+
+    function uniqueIframeTitle(baseTitle, iframe) {
+        const used = [];
+        document.querySelectorAll('iframe').forEach(function(other) {
+            if (other === iframe) return;
+            const title = (other.getAttribute('title') || '').trim().toLowerCase();
+            if (title) used.push(title);
+        });
+        if (used.indexOf(baseTitle.toLowerCase()) === -1) return baseTitle;
+        let n = 2;
+        while (used.indexOf((baseTitle + ' ' + n).toLowerCase()) !== -1) n += 1;
+        return baseTitle + ' ' + n;
+    }
+
+    function fixIframeTitles() {
+        document.querySelectorAll('iframe').forEach(function(iframe) {
+            const current = (iframe.getAttribute('title') || '').trim();
+            if (current) return;
+            iframe.setAttribute('title', uniqueIframeTitle(describeUntitledIframe(iframe), iframe));
+        });
+    }
+
+    // ============================================================
+    // LEAVE-SITE MODAL (#sagePopup): Disable auto-redirect timer
+    // and ensure proper dialog focus management
+    // ============================================================
+    let leaveSiteClickBound = false;
+    let lastPopupTrigger = null;
+
+    function resolvePopupSite(link) {
+        const clone = link.cloneNode(true);
+        clone.querySelectorAll('svg, img').forEach(function(node) { node.remove(); });
+        const text = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+        const attr = (link.getAttribute('data-website-name') || '').trim();
+        const href = (link.getAttribute('href') || '').toLowerCase();
+
+        if (text === 'Espanol' || attr === 'Sage Dental Espanol') return 'Espanol';
+        if (text === 'Careers' || /careers/i.test(attr) || href.indexOf('sage-careers') !== -1) return 'Careers';
+        if (text === 'Transitions' || /transitions/i.test(attr) || href.indexOf('/transitions') !== -1) return 'Transitions';
+        if (text === 'Kids' || /kids/i.test(attr) || href.indexOf('/kids') !== -1) return 'Kids';
+        return text;
+    }
+
+    function openAccessibleLeavePopup(link) {
+        const site = resolvePopupSite(link);
+        const url = link.href;
+
+        if (site === 'Espanol') {
+            window.location.href = url;
+            return;
+        }
+
+        const sites = {
+            Careers: 'Sage Dental Careers',
+            Transitions: 'Sage Dental Transitions',
+            Kids: 'Sage Dental Kids'
+        };
+        const siteTitle = sites[site];
+        const modalEl = document.getElementById('sagePopup');
+        const titleEl = document.getElementById('sagePopupLabel');
+        const bodyEl = document.getElementById('sagePopupBody');
+        const continueBtn = document.getElementById('continueBtn');
+
+        if (!siteTitle || !modalEl || !titleEl || !bodyEl || !continueBtn || typeof bootstrap === 'undefined' || !bootstrap.Modal) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        fixLeaveSiteModal();
+        lastPopupTrigger = link;
+        titleEl.textContent = siteTitle;
+        bodyEl.innerHTML = '';
+
+        const msgP = document.createElement('p');
+        msgP.className = 'mb-0';
+        msgP.textContent = 'You are leaving the Sage Dental website regarding the patient experience to visit the ' +
+            siteTitle + ' site. If you are looking for information about our practices, procedures, or the patient experience, ' +
+            'please click "Cancel" below. Otherwise, click "Continue" to open the ' + siteTitle + ' site in a new tab.';
+        bodyEl.appendChild(msgP);
+
+        continueBtn.href = url;
+        continueBtn.setAttribute('rel', 'noopener noreferrer');
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+    }
+
+    function fixLeaveSiteModal() {
+        if (!leaveSiteClickBound) {
+            leaveSiteClickBound = true;
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('.popup-link a, #menu-item-41780 a, #menu-item-41781 a');
+                if (!link) return;
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                openAccessibleLeavePopup(link);
+            }, true);
+        }
+
+        const modalEl = document.getElementById('sagePopup');
+        if (!modalEl || modalEl.dataset.timeLimitFixed === 'true') return;
+        modalEl.dataset.timeLimitFixed = 'true';
+
+        modalEl.setAttribute('tabindex', '-1');
+        modalEl.setAttribute('role', 'dialog');
+        modalEl.setAttribute('aria-modal', 'true');
+        modalEl.setAttribute('aria-describedby', 'sagePopupBody');
+
+        modalEl.addEventListener('shown.bs.modal', function() {
+            if (!modalEl.contains(document.activeElement)) {
+                modalEl.focus();
+            }
+        });
+
+        modalEl.addEventListener('hide.bs.modal', function() {
+            if (modalEl.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+        });
+
+        modalEl.addEventListener('hidden.bs.modal', function() {
+            if (lastPopupTrigger && document.contains(lastPopupTrigger)) {
+                setTimeout(function() { lastPopupTrigger.focus(); }, 0);
+            }
+        });
+
+        const continueBtn = document.getElementById('continueBtn');
+        if (continueBtn) {
+            continueBtn.addEventListener('click', function() {
+                if (typeof bootstrap === 'undefined' || !bootstrap.Modal) return;
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if (modal) setTimeout(function() { modal.hide(); }, 100);
+            });
+        }
+    }
+
+    // ============================================================
+    // STEP 9: WATCH FOR DYNAMIC CHANGES
+    // ============================================================
+    function watchForChanges() {
+        const observer = new MutationObserver(function() {
+            // Re-fix icons
+            ensureDisclosureStructure();
+            document.querySelectorAll('.menu-item-has-children .icon:not([data-icon-fixed="true"]), .menu-item-has-children .sub-menu-icon:not([data-icon-fixed="true"])').forEach(function() {
+                fixIcons();
+                fixLinks();
+                fixSubmenuNavigation();
+            });
+            fixIframeTitles();
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    }
+
+    // ============================================================
+    // STEP 10: RUN
+    // ============================================================
+    function run() {
+        setHeaderOffset();
+        initAccessibility();
+        watchForChanges();
+        fixIframeTitles();
+        fixLeaveSiteModal();
+    }
+
+    fixLeaveSiteModal();
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(run, 100);
+        });
+    } else {
+        setTimeout(run, 100);
+    }
+
+    window.addEventListener('load', function() {
+        setTimeout(run, 300);
+        setTimeout(run, 1000);
+        setTimeout(fixIframeTitles, 2000);
+        setTimeout(fixIframeTitles, 4000);
+        setTimeout(fixIframeTitles, 7000);
+    });
+
+    // ============================================================
+    // STEP 10: MODAL CLOSE FIX (Existing code)
+    // ============================================================
+    if (typeof jQuery !== 'undefined') {
+        jQuery('.insurance-modal-close').on('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                jQuery(this).trigger('click');
+            }
+        });
+    }
+
+
+jQuery(document).ready(function($) {
+    var $modal = $('#insurance-result-modal');
+    var $dialog = $('#insurance-modal-dialog');
+    var $focusable = null;
+
+    // Get all focusable elements
+    function getFocusable() {
+        return $dialog.find('button, a, input, [tabindex]:not([tabindex="-1"])').filter(':visible');
+    }
+
+    // Open modal
+    $(document).on('insurance:open', function() {
+        $modal.show();
+        $('body').addClass('modal-open');
+        // Store previous focus
+        var $prev = $(document.activeElement);
+        $modal.data('prevFocus', $prev);
+        // Focus first element
+        $focusable = getFocusable();
+        if ($focusable.length) $focusable.first().focus();
+    });
+
+    // Close modal
+    $(document).on('insurance:close', function() {
+        $modal.hide();
+        $('body').removeClass('modal-open');
+        // Return focus
+        var $prev = $modal.data('prevFocus');
+        if ($prev && $prev.length) setTimeout(function() { $prev.focus(); }, 50);
+    });
+
+    // Tab trap
+    $(document).on('keydown', function(e) {
+        if (!$modal.is(':visible')) return;
+
+        if (e.key === 'Escape') {
+            $(document).trigger('insurance:close');
+            return;
+        }
+
+        if (e.key === 'Tab') {
+            $focusable = getFocusable();
+            if (!$focusable.length) return;
+
+            var $focused = $(document.activeElement);
+            var first = $focusable.first();
+            var last = $focusable.last();
+
+            if (e.shiftKey && $focused.is(first)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && $focused.is(last)) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    // Close button
+    $('.insurance-modal-close').on('click', function() {
+        $(document).trigger('insurance:close');
+    });
+
+    // Click outside
+    $modal.on('click', function(e) {
+        if ($(e.target).is($modal)) {
+            $(document).trigger('insurance:close');
+        }
+    });
+});
+
+// Update your showResultModal
+function showResultModal(response, found) {
+    $('#insurance-result-content').html(`
+        <h2>${found ? "Let's Book An Appointment!" : "Let's Get Some More Details"}</h2>
+        <div class='sage-p'><p>${response.message || ''}</p></div>
+    `);
+    $(document).trigger('insurance:open');
+}
+
+// Update your hideModal
+function hideModal() {
+    $(document).trigger('insurance:close');
+    lastLoggedSearch = '';
+}
+
+// Get elements
+const input = document.getElementById('insurance-search-input');
+const suggestionsList = document.getElementById('suggestions-list');
+
+// When Enter is pressed on any suggestion item
+if (input && suggestionsList) {
+    suggestionsList.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const activeItem = document.activeElement;
+            if (activeItem && activeItem.classList.contains('suggestion-item')) {
+                // Put the text in the input
+                input.value = activeItem.textContent.trim();
+                
+                // TRIGGER THE CLICK EVENT - this will run your existing processing
+                activeItem.click();
+                
+                // Focus back to input
+                input.focus();
+            }
+        }
+    });
+}
+
+
+
+
+})();
