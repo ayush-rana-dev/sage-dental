@@ -900,3 +900,53 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
   outline: 3px solid #1C689C !important;
   outline-offset: 2px !important;
 }
+
+/* ============================================================
+   RAMP #100186: Breadcrumbs & .animate-btn-main hover/focus contrast (WCAG 1.4.3)
+   ============================================================ */
+.inner-banner-main .custom-breadcrumbs > a,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator) {
+  background-image: linear-gradient(257.52deg, #1C689C -14.59%, #086888 51.19%, #2F622D 119.25%);
+}
+
+.inner-banner-main .custom-breadcrumbs a::after,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator)::after {
+  background: linear-gradient(257.52deg, #1C689C -14.59%, #086888 51.19%, #2F622D 119.25%);
+}
+
+.inner-banner-main .custom-breadcrumbs > a:hover,
+.inner-banner-main .custom-breadcrumbs > a:focus-visible,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible {
+  background: linear-gradient(257.52deg, #1C689C -14.59%, #086888 51.19%, #2F622D 119.25%) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover span.span-test-bredcrum svg path,
+.inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible span.span-test-bredcrum svg path {
+  stroke: #ffffff !important;
+}
+
+.btn-wpper:not(.white_wraper) > a.animate-btn-main span {
+  background: linear-gradient(90deg, #086888 0%, #1C689C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
+  background: linear-gradient(90deg, #086888 0%, #1C689C 100%) !important;
+  color: #ffffff !important;
+}
+
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
