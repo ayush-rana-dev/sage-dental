@@ -954,3 +954,15 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
   -webkit-text-fill-color: #ffffff !important;
   color: #ffffff !important;
 }
+
+/* ============================================================
+   RAMP #100179: Join Now intro header & breadcrumb contrast (WCAG 1.4.3)
+   ============================================================ */
+.join_now-main .wrrper_sec .top {
+  background: linear-gradient(97.08deg, #1C689C 6.77%, #2F622D 100.14%);
+}
+
+.inner-banner-main .custom-breadcrumbs a::after,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator)::after {
+  opacity: 0.12;
+}
