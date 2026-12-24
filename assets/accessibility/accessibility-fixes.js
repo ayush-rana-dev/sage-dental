@@ -581,7 +581,7 @@
         continueBtn.setAttribute('rel', 'noopener noreferrer');
 
         const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-        modal.show();
+        modal.show(link);
     }
 
     function fixLeaveSiteModal() {
@@ -606,6 +606,12 @@
         modalEl.setAttribute('aria-modal', 'true');
         modalEl.setAttribute('aria-describedby', 'sagePopupBody');
 
+        modalEl.addEventListener('show.bs.modal', function(e) {
+            if (!lastPopupTrigger && e.relatedTarget && typeof e.relatedTarget.focus === 'function') {
+                lastPopupTrigger = e.relatedTarget;
+            }
+        });
+
         modalEl.addEventListener('shown.bs.modal', function() {
             if (!modalEl.contains(document.activeElement)) {
                 modalEl.focus();
@@ -619,8 +625,15 @@
         });
 
         modalEl.addEventListener('hidden.bs.modal', function() {
-            if (lastPopupTrigger && document.contains(lastPopupTrigger)) {
-                setTimeout(function() { lastPopupTrigger.focus(); }, 0);
+            const trigger = lastPopupTrigger;
+            lastPopupTrigger = null;
+            if (trigger && document.contains(trigger)) {
+                trigger.focus();
+                setTimeout(function() {
+                    if (document.contains(trigger) && document.activeElement !== trigger) {
+                        trigger.focus();
+                    }
+                }, 0);
             }
         });
 
