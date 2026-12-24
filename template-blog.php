@@ -112,7 +112,7 @@ if ($latest_post_query->have_posts()) {
                         </p>
                         <a href="<?php echo esc_url(get_permalink($latest_post_id)); ?>" class="read-more-link" aria-label="Read full blog">
                             Read Full Blog
-                            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15" fill="none">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15" fill="none">
                                 <path
                                     d="M20.7071 8.07112C21.0976 7.6806 21.0976 7.04743 20.7071 6.65691L14.3431 0.292947C13.9526 -0.0975773 13.3195 -0.0975774 12.9289 0.292947C12.5384 0.683471 12.5384 1.31664 12.9289 1.70716L18.5858 7.36402L12.9289 13.0209C12.5384 13.4114 12.5384 14.0446 12.9289 14.4351C13.3195 14.8256 13.9526 14.8256 14.3431 14.4351L20.7071 8.07112ZM0 7.36401L-8.74228e-08 8.36401L20 8.36402L20 7.36402L20 6.36402L8.74228e-08 6.36401L0 7.36401Z"
                                     fill="white" />
@@ -224,11 +224,11 @@ if ($latest_post_query->have_posts()) {
                                     <?php echo wp_trim_words(get_the_content(), 37, '...'); ?>
                                 </p>
                                 <a href="<?php the_permalink(); ?>" aria-label="Read full blog: <?php echo esc_attr(get_the_title()); ?>" class="read-more-link">Read Full Blog 
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15" fill="none">
-                                        <path d="M20.7071 8.07112C21.0976 7.6806 21.0976 7.04743 20.7071 6.65691L14.3431 0.292947C13.9526 -0.0975773 13.3195 -0.0975774 12.9289 0.292947C12.5384 0.683471 12.5384 1.31664 12.9289 1.70716L18.5858 7.36402L12.9289 13.0209C12.5384 13.4114 12.5384 14.0446 12.9289 14.4351C13.3195 14.8256 13.9526 14.8256 14.3431 14.4351L20.7071 8.07112ZM0 7.36401L-8.74228e-08 8.36401L20 8.36402L20 7.36402L20 6.36402L8.74228e-08 6.36401L0 7.36401Z" fill="url(#paint0_linear_129_1975)"/>
+                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15" fill="none">
+                                        <path d="M20.7071 8.07112C21.0976 7.6806 21.0976 7.04743 20.7071 6.65691L14.3431 0.292947C13.9526 -0.0975773 13.3195 -0.0975774 12.9289 0.292947C12.5384 0.683471 12.5384 1.31664 12.9289 1.70716L18.5858 7.36402L12.9289 13.0209C12.5384 13.4114 12.5384 14.0446 12.9289 14.4351C13.3195 14.8256 13.9526 14.8256 14.3431 14.4351L20.7071 8.07112ZM0 7.36401L-8.74228e-08 8.36401L20 8.36402L20 7.36402L20 6.36402L8.74228e-08 6.36401L0 7.36401Z" fill="url(#paint0_linear_129_1975_<?php echo esc_attr($current_post_id); ?>)"/>
                                         <defs>
-                                            <linearGradient id="paint0_linear_129_1975" x1="-4.37114e-08" y1="7.86401" x2="20" y2="7.86402" gradientUnits="userSpaceOnUse">
-                                                <stop stop-color="#0D9DCD"/>
+                                            <linearGradient id="paint0_linear_129_1975_<?php echo esc_attr($current_post_id); ?>" x1="-4.37114e-08" y1="7.86401" x2="20" y2="7.86402" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#086888"/>
                                                 <stop offset="1" stop-color="#1C689C"/>
                                             </linearGradient>
                                         </defs>
