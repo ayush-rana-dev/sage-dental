@@ -444,7 +444,7 @@
         });
 
         document.querySelectorAll(
-            '.main-footer .col_div.col_1 p, .main-footer h3, .main-footer h4, .main-footer .cta-btn, ' +
+            '.main-footer .col_div.col_1 p, .main-footer h2, .main-footer h3, .main-footer h4, .main-footer .cta-btn, ' +
             '.main-footer .copy-right p, .main-footer .col_div.col_4 .contact-item'
         ).forEach(function(el) {
             const txt = (el.textContent || '').trim();
