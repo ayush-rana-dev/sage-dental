@@ -929,6 +929,19 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
   color: #ffffff !important;
 }
 
+/* RAMP #100167: Keep breadcrumb label text unoccluded on hover/focus */
+.inner-banner-main .custom-breadcrumbs > a:hover::after,
+.inner-banner-main .custom-breadcrumbs > a:focus-visible::after,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover::after,
+.inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible::after {
+  opacity: 0 !important;
+}
+
+.inner-banner-main .custom-breadcrumbs .main-parent-text {
+  position: relative;
+  z-index: 2;
+}
+
 .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover span.span-test-bredcrum svg path,
 .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible span.span-test-bredcrum svg path {
   stroke: #ffffff !important;
