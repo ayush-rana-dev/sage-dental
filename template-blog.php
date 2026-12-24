@@ -254,10 +254,10 @@ if ($latest_post_query->have_posts()) {
 'type' => 'list',
                     ));
 
-                    // Wrap CURRENT page number
+                    // Expose current page state as a native disabled button widget
                     $pagination = preg_replace(
-                        '/<span([^>]*)class="([^"]*page-numbers current[^"]*)"([^>]*)>(\d+)<\/span>/',
-                        '<span$1class="$2"$3><span>$4</span></span>',
+                        '/<span\b([^>]*)class="([^"]*page-numbers current[^"]*)"([^>]*)>(?:<span>)?(\d+)(?:<\/span>)?<\/span>/i',
+                        '<button type="button" disabled $1 class="$2"$3 aria-label="Page $4"><span>$4</span></button>',
                         $pagination
                     );
 
@@ -295,9 +295,9 @@ if ($latest_post_query->have_posts()) {
         $pagination
     );
     
-    // Add aria-hidden to SVGs (already have it, but just in case)
-    $pagination = str_replace(
-        '<svg',
+    // Add aria-hidden to SVGs only when missing
+    $pagination = preg_replace(
+        '/<svg(?![^>]*aria-hidden)/i',
         '<svg aria-hidden="true"',
         $pagination
     );

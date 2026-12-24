@@ -243,10 +243,10 @@ if (!empty($category) && isset($category->slug)) {
                         'type' => 'list',
                     ));
 
-                    // Wrap CURRENT page number
+                    // Expose current page state as a native disabled button widget
                     $pagination = preg_replace(
-                        '/<span([^>]*)class="([^"]*page-numbers current[^"]*)"([^>]*)>(\d+)<\/span>/',
-                        '<span$1class="$2"$3><span>$4</span></span>',
+                        '/<span\b([^>]*)class="([^"]*page-numbers current[^"]*)"([^>]*)>(?:<span>)?(\d+)(?:<\/span>)?<\/span>/i',
+                        '<button type="button" disabled $1 class="$2"$3 aria-label="Page $4"><span>$4</span></button>',
                         $pagination
                     );
 
