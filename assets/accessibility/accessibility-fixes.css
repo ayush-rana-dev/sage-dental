@@ -785,9 +785,11 @@ footer.main-footer .soc > h3 {
 /* ============================================================
    RAMP #100188: Global Navigation Hover & Focus Contrast (WCAG 1.4.3)
    ============================================================ */
-header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:hover,
-header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:focus-visible {
-  color: #2F622D !important;
+@media (min-width: 992px) {
+  header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:focus-visible {
+    color: #2F622D !important;
+  }
 }
 
 .language-switcher .language-dropdown a:hover,
@@ -811,6 +813,8 @@ header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav
 }
 
 @media (max-width: 991px) {
+  header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:hover,
+  header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav-link:focus-visible,
   header.main-new-header nav.navbar > .nav_links .navbar-nav a.nav-link:hover,
   header.main-new-header nav.navbar > .nav_links .navbar-nav a.nav-link:focus-visible {
     color: #ffffff !important;
