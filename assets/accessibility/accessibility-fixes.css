@@ -1095,3 +1095,46 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
 .single-category .post-content p strong {
   color: #000000;
 }
+
+/* ============================================================
+   RAMP #100175: Similar Posts From Sage Dental heading hierarchy (WCAG 1.3.1)
+   ============================================================ */
+.single-category .latest-posts.post-all-content h2.similar-posts-heading {
+  font-size: 55px;
+  line-height: 1.2;
+  font-family: var(--circe_font);
+  margin: 0 0 32px;
+  text-align: center;
+  font-weight: 300;
+  color: #000000;
+}
+
+@media (max-width: 1439px) {
+  .single-category .latest-posts.post-all-content h2.similar-posts-heading {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 991px) {
+  .single-category .latest-posts.post-all-content h2.similar-posts-heading {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .single-category .latest-posts.post-all-content h2.similar-posts-heading {
+    font-size: 30px;
+  }
+}
+
+.single-category .latest-posts.post-all-content h3.cat-title {
+  margin: 0;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.single-category .latest-posts.post-all-content h3.cat-title a {
+  display: inline-block;
+  text-decoration: none;
+  transition: all ease 0.3s;
+}

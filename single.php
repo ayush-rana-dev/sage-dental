@@ -122,7 +122,7 @@ get_header(); ?>
         <div class="container"> 
         <div class="row latest-posts post-all-content">
             <div class="col-12">
-                <h3>Similar Posts From Sage Dental</h3>
+                <h2 class="similar-posts-heading">Similar Posts From Sage Dental</h2>
             </div>
 
             <?php
@@ -182,9 +182,9 @@ get_header(); ?>
                                         </span>
                                                 </div>
                                                 <div class="cat-heading">
-                                                    <h2 class="cat-title">
+                                                    <h3 class="cat-title">
                                                         <a href="<?php the_permalink(); ?>" aria-label="<?php the_title(); ?>"><?php the_title(); ?></a>
-                                                    </h2>
+                                                    </h3>
                                                     <p class="small-p">
                                                 <?php echo wp_trim_words(get_the_content(), 37, ''); ?>
                                             </p>
