@@ -865,3 +865,25 @@ header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav
     justify-content: center;
   }
 }
+
+/* ============================================================
+   RAMP #100187: Join Now static badge instead of <button>
+   ============================================================ */
+.join_now-main .intro .join-badge {
+  display: inline-block;
+  background-color: rgba(35, 124, 225, 0.1);
+  border: 0;
+  padding: 7px 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  color: #1C689C;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (max-width: 991px) {
+  .join_now-main .intro .join-badge {
+    font-size: 20px;
+  }
+}

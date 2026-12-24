@@ -177,7 +177,7 @@ $button_link = $your_annual_plan_section['button_link'];
                 <div class="intro">
                   <div class="join-price"><sup>$</sup><span class="price"><?php echo $price_for_family;?></span></div>
                   <p><?php echo $price_for_family_heading;?></p>
-                  <button>up to 6 people</button>
+                  <span class="join-badge">up to 6 people</span>
                   
                 </div>
               </div>
