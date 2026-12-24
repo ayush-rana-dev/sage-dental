@@ -150,9 +150,7 @@ $button_link = $your_annual_plan_section['button_link'];
                   </svg>
                 </div>
                 <div class="intro">
-                  <h3
-                    ><sup>$</sup><span class="price"><?php echo $price;?></span></h3
-                  >
+                  <div class="join-price"><sup>$</sup><span class="price"><?php echo $price;?></span></div>
                   <p><?php echo $price_for_individual_membership_heading;?></p>
                 </div>
               </div>
@@ -177,9 +175,7 @@ $button_link = $your_annual_plan_section['button_link'];
 
                 </div>
                 <div class="intro">
-                  <h3
-                    ><sup>$</sup><span class="price"><?php echo $price_for_family;?><span></h3
-                  >
+                  <div class="join-price"><sup>$</sup><span class="price"><?php echo $price_for_family;?></span></div>
                   <p><?php echo $price_for_family_heading;?></p>
                   <button>up to 6 people</button>
                   

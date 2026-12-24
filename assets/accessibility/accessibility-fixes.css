@@ -824,3 +824,44 @@ header.main-new-header nav.navbar > .nav_links .navbar-nav > li.nav-item > a.nav
     outline-color: #ffffff !important;
   }
 }
+
+/* ============================================================
+   RAMP #100182: Join Now non-heading price display styles
+   ============================================================ */
+.join_now-main .intro .join-price {
+  font-size: 85px;
+  line-height: 1;
+  font-weight: 700;
+  display: flex;
+  align-items: flex-start;
+  font-family: system-ui;
+  margin: 0;
+}
+
+.join_now-main .intro .join-price span.price {
+  background: linear-gradient(80.44deg, #6CAA43 2.48%, #257CE1 123.23%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.join_now-main .intro .join-price sup {
+  font-size: 35px;
+  line-height: 1;
+  color: #6DBB69;
+  top: 10px;
+  margin-right: 7px;
+}
+
+@media (max-width: 1439px) {
+  .join_now-main .intro .join-price {
+    font-size: 65px;
+  }
+}
+
+@media (max-width: 767px) {
+  .join_now-main .intro .join-price {
+    font-size: 60px;
+    justify-content: center;
+  }
+}
