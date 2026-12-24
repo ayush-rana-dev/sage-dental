@@ -429,6 +429,21 @@
     }
 
     // ============================================================
+    // RAMP #100185: Mark Join Now section icons decorative (WCAG 1.1.1)
+    // ============================================================
+    function fixJoinNowDecorativeImages() {
+        document.querySelectorAll('.join_now-main .row_main .icon img').forEach(function(img) {
+            img.setAttribute('alt', '');
+            img.setAttribute('aria-hidden', 'true');
+        });
+        document.querySelectorAll('.join_now-main .row_main .icon svg, .join_now-main .card_main .icon_right svg').forEach(function(svg) {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.removeAttribute('role');
+            svg.removeAttribute('aria-label');
+        });
+    }
+
+    // ============================================================
     // RAMP #100190: Ensure Spanish /espanol/ main content carries lang="es" (WCAG 3.1.2)
     // ============================================================
     function fixEspanolLanguage() {
@@ -755,6 +770,7 @@
             });
             fixIframeTitles();
             stopInfinitePhoneAnimations();
+            fixJoinNowDecorativeImages();
             setHeaderOffset();
         });
 
@@ -775,6 +791,7 @@
         watchForChanges();
         fixIframeTitles();
         stopInfinitePhoneAnimations();
+        fixJoinNowDecorativeImages();
         fixEspanolLanguage();
         fixLeaveSiteModal();
     }
