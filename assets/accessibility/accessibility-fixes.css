@@ -1129,6 +1129,9 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
 
 .single-category .latest-posts.post-all-content h3.cat-title {
   margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
   line-height: 1.2;
   color: #000000;
 }
