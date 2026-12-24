@@ -998,3 +998,21 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
     font-size: 24px;
   }
 }
+
+/* ============================================================
+   RAMP #100172: Visible focus indicator on Similar Posts image links (WCAG 2.4.7)
+   ============================================================ */
+.cat-image {
+  overflow: visible !important;
+}
+
+.cat-image > a {
+  display: block;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cat-image > a:focus-visible {
+  outline: 3px solid #1C689C !important;
+  outline-offset: 3px !important;
+}
