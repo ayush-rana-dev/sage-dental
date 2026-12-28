@@ -1856,3 +1856,38 @@ body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li[aria-selecte
   color: #B71C1C !important;
   -webkit-text-fill-color: #B71C1C !important;
 }
+
+/* ============================================================
+ * ADA-100024: HOMEPAGE TEXT CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body .technology_sec {
+  background: linear-gradient(-90deg, #2F622D 2.48%, #1C689C 123.23%) !important;
+}
+
+body .technology_sec .wrapper .right,
+body .technology_sec .wrapper .right h2,
+body .technology_sec .wrapper .right p {
+  color: #ffffff !important;
+}
+
+body .testimonial_sec {
+  background: linear-gradient(-80.61deg, #1C689C -22.05%, #2F622D 123.29%) !important;
+}
+
+body .testimonial_sec .infor .wrapper .disc h6 {
+  color: #EAF2F6 !important;
+}
+
+body .counter_sec .counter_main {
+  background-color: #116A91 !important;
+  background-blend-mode: multiply;
+}
+
+body .insurance_box .search-container input::placeholder,
+body .insurance_box .search-container input::-webkit-input-placeholder,
+body #insurance-search-input::placeholder,
+body #insurance-search-input::-webkit-input-placeholder {
+  color: #595959 !important;
+  -webkit-text-fill-color: #595959 !important;
+  opacity: 1 !important;
+}
