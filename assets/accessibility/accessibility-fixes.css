@@ -947,21 +947,40 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
   stroke: #ffffff !important;
 }
 
-.btn-wpper:not(.white_wraper) > a.animate-btn-main span {
-  background: linear-gradient(90deg, #086888 0%, #1C689C 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+.btn-wpper:not(.white_wraper) > a.animate-btn-main,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:visited {
+  color: #1C689C !important;
+  -webkit-text-fill-color: #1C689C !important;
 }
 
-/* RAMP #100186 / #100170: CTA button hover, focus & active contrast (WCAG 1.4.3) */
+.btn-wpper:not(.white_wraper) > a.animate-btn-main span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #1C689C !important;
+  color: #1C689C !important;
+}
+
+/* RAMP #100186 / #100170 / #100163: CTA button hover, focus & active contrast (WCAG 1.4.3) */
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:active {
-  background: linear-gradient(90deg, #086888 0%, #1C689C 100%) !important;
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  background-image: none !important;
   color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
 }
 
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus span,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:active span {
   background: none !important;
@@ -972,6 +991,7 @@ body.page-template-template-join-now .join_now-main button:focus-visible,
 }
 
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg path,
+.btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg path,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg path,
 .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg path {
   fill: #ffffff !important;
