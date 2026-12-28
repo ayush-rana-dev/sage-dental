@@ -1208,6 +1208,55 @@
         }
     }
 
+    function ensureBookNowStatusAlert() {
+        const form = document.getElementById('sage-form');
+        if (!form) return null;
+
+        let alertEl = document.getElementById('sage-status-alert');
+        if (!alertEl) {
+            alertEl = document.createElement('div');
+            alertEl.id = 'sage-status-alert';
+            alertEl.className = 'sage-sr-only';
+            alertEl.setAttribute('role', 'alert');
+            alertEl.setAttribute('aria-live', 'assertive');
+            alertEl.setAttribute('aria-atomic', 'true');
+            form.appendChild(alertEl);
+        }
+
+        if (form.dataset.statusAlertFixed !== 'true') {
+            form.dataset.statusAlertFixed = 'true';
+            form.addEventListener('click', function(e) {
+                const trigger = e.target.closest('#check-availability, #submit-guarantor, #book-now');
+                if (!trigger) return;
+
+                setTimeout(function() {
+                    syncBookNowStepState();
+                    const seen = new Set();
+                    const msgs = [];
+                    form.querySelectorAll('.field-error-message, #step2-error-message, #error-message, .error-message, #form-error-message').forEach(function(el) {
+                        if (el.id === 'sage-status-alert') return;
+                        const st = window.getComputedStyle(el);
+                        if (st.display === 'none' || st.visibility === 'hidden') return;
+                        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (txt && !seen.has(txt)) {
+                            seen.add(txt);
+                            msgs.push(txt);
+                        }
+                    });
+
+                    alertEl.textContent = '';
+                    if (msgs.length) {
+                        setTimeout(function() {
+                            alertEl.textContent = 'Error: ' + msgs.join('. ');
+                        }, 40);
+                    }
+                }, 60);
+            });
+        }
+
+        return alertEl;
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -1221,6 +1270,7 @@
             fixBookNowDateAccessibleName();
             fixBookNowTimeRadioGroup();
             syncBookNowStepState();
+            ensureBookNowStatusAlert();
         } finally {
             bookNowSyncing = false;
         }
