@@ -1519,12 +1519,18 @@
     }
 
     function fixHomepageOfferLinks() {
+        let offersChanged = false;
         document.querySelectorAll('.slider-sec .swiper-slide a').forEach(function(link, i) {
             const label = (link.getAttribute('aria-label') || '').trim();
             const img = link.querySelector('img');
             const imgAlt = img ? (img.getAttribute('alt') || '').trim() : '';
             const cleanSlug = function(s) {
-                return (s && s.indexOf(' ') === -1 && /[-_]/.test(s)) ? s.replace(/[-_]+/g, ' ').trim() : s;
+                if (!s) return s;
+                let cleaned = s.replace(/\s*\(\d+\)\s*$/g, '').trim();
+                if (/[-_]/.test(cleaned) && (cleaned.indexOf(' ') === -1 || /[-_].*[-_]/.test(cleaned) || /\s*\(\d+\)/.test(s))) {
+                    cleaned = cleaned.replace(/([A-Za-z0-9])[-_]+([A-Za-z0-9])/g, '$1 $2').trim();
+                }
+                return cleaned;
             };
             const generic = !label || /^cta click$/i.test(label) || /^learn more$/i.test(label);
             let finalLabel = cleanSlug(label);
@@ -1535,21 +1541,28 @@
                 finalLabel = better;
             }
             if (finalLabel && finalLabel !== label) link.setAttribute('aria-label', finalLabel);
-            if (img && (!imgAlt || /^cta click$/i.test(imgAlt) || imgAlt.indexOf('-') !== -1)) {
+            if (img && (!imgAlt || /^cta click$/i.test(imgAlt) || imgAlt.indexOf('-') !== -1 || /\(\d+\)\s*$/.test(imgAlt))) {
                 img.setAttribute('alt', finalLabel || cleanSlug(imgAlt));
             }
             if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
             const existingCap = link.querySelector('.sage-offer-card-label');
             const nextCap = finalLabel || 'View Special Offer';
             if (existingCap) {
-                if (existingCap.textContent !== nextCap) existingCap.textContent = nextCap;
+                if (existingCap.textContent !== nextCap) {
+                    existingCap.textContent = nextCap;
+                    offersChanged = true;
+                }
             } else {
                 const cap = document.createElement('span');
                 cap.className = 'sage-offer-card-label';
                 cap.textContent = nextCap;
                 link.appendChild(cap);
+                offersChanged = true;
             }
         });
+        if (offersChanged && window.__sageOffersSwiper && typeof window.__sageOffersSwiper.update === 'function') {
+            window.__sageOffersSwiper.update();
+        }
 
         document.querySelectorAll('.tips_sec .loop-card').forEach(function(card) {
             const h3 = card.querySelector('.right_sec h3');

@@ -368,23 +368,27 @@ $offers_heading = $is_spanish
             setup_postdata($post);
             $img = get_field('offer_image');
             $offer_url = get_field('offer-url');
-            $raw_alt = is_array($img) ? trim((string)($img['alt'] ?? '')) : '';
-            $raw_title = is_array($img) ? trim((string)($img['title'] ?? '')) : '';
+            if (!is_array($img) || empty($img['url'])) continue;
+            $raw_alt = trim((string)($img['alt'] ?? ''));
+            $raw_title = trim((string)($img['title'] ?? ''));
             $post_title = trim((string)get_the_title($post));
             $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
-            if (!$is_generic_alt) {
-                $offer_label = (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt))
-                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_alt)))
-                    : $raw_alt;
+            $is_file_alt = preg_match('/\s*\(\d+\)\s*$/', $raw_alt) || (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt)) || preg_match('/[-_].*[-_]/', $raw_alt);
+            $clean_text = function($s) {
+                $s = preg_replace('/\s*\(\d+\)\s*$/', '', (string)$s);
+                return ucwords(trim(preg_replace('/(?<=[A-Za-z0-9])[-_]+(?=[A-Za-z0-9])/', ' ', $s)));
+            };
+            if (!$is_generic_alt && !$is_file_alt) {
+                $offer_label = $raw_alt;
+            } elseif ($post_title !== '' && strcasecmp($post_title, 'CTA Click') !== 0 && !preg_match('/^view\s/i', $post_title)) {
+                $offer_label = $clean_text($post_title);
+            } elseif (!$is_generic_alt) {
+                $offer_label = $clean_text($raw_alt);
             } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
-                $offer_label = (strpos($raw_title, ' ') === false && preg_match('/[-_]/', $raw_title))
-                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_title)))
-                    : $raw_title;
-            } elseif ($post_title !== '' && strcasecmp($post_title, 'CTA Click') !== 0) {
-                $offer_label = $post_title;
+                $offer_label = $clean_text($raw_title);
             } else {
                 $slug = basename(parse_url((string)$offer_url, PHP_URL_PATH) ?: '');
-                $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
+                $clean = $clean_text($slug);
                 $offer_label = $clean ? ('View ' . $clean . ' special offer') : ('View Sage Dental special offer ' . $counts);
             }
           ?>
@@ -396,7 +400,6 @@ $offers_heading = $is_spanish
                 </a>
               </div>
             </div>
-            <?php $counts++; ?>
 
         <?php
             $counts++;
@@ -1304,7 +1307,7 @@ $view_location_aria = $is_spanish
     : $location->post_title . ' Sage Dental Location';
 ?>
             <div class="cta-btn-location btn-wpper">
-                <a class="animate-btn-main" href="<?php echo esc_url(get_permalink($location->ID)); ?>" aria-label="<?php echo esc_attr($view_location_aria); ?> Sage Dental Location">
+                <a class="animate-btn-main" href="<?php echo esc_url(get_permalink($location->ID)); ?>" aria-label="<?php echo esc_attr($view_location_aria); ?>">
                     <span><?php echo esc_html($view_location_text); ?></span>
                 </a>
             </div>

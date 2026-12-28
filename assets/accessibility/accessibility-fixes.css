@@ -1989,6 +1989,33 @@ body .technology_sec .sage-about-eyebrow {
   line-height: 1.4;
 }
 
+body .slider-sec .my-carousel__swiper {
+  padding-bottom: 175px !important;
+}
+
+body .slider-sec .my-carousel__swiper .swiper-wrapper {
+  height: auto !important;
+  margin-bottom: 20px !important;
+}
+
+body .slider-sec .my-carousel__swiper .swiper-slide {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+body .slider-sec .my-carousel__swiper > p {
+  position: relative;
+  z-index: 20;
+  margin-top: 16px !important;
+  padding-top: 12px !important;
+}
+
+@media (max-width: 767px) {
+  body .slider-sec .my-carousel__swiper {
+    padding-bottom: 115px !important;
+  }
+}
+
 body .slider-sec .swiper-slide a {
   position: relative;
   display: block;
@@ -2799,6 +2826,25 @@ body .location-card.dma-first-card .cta-btn-location.btn-wpper > a.animate-btn-m
   outline: 3px solid #ffffff !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 5px #0B253A !important;
+}
+
+body .modal.custm-popup .modal-footer a#continueBtn,
+body .modal.custm-popup .modal-footer a#continueBtn:visited {
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  background-image: none !important;
+  border: 2px solid #1C689C !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body .modal.custm-popup .modal-footer a#continueBtn:hover,
+body .modal.custm-popup .modal-footer a#continueBtn:focus,
+body .modal.custm-popup .modal-footer a#continueBtn:focus-visible {
+  background: #164B6E !important;
+  background-color: #164B6E !important;
+  border-color: #164B6E !important;
+  color: #ffffff !important;
 }
 
 /* ============================================================
