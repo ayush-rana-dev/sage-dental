@@ -1923,3 +1923,17 @@ body .testimonial_sec .infor .wrapper .disc p.testimonial-author {
   line-height: 1.2 !important;
   margin-bottom: 15px !important;
 }
+
+/* ============================================================
+ * ADA-100036: BLOCKQUOTE SEMANTICS IN TESTIMONIALS
+ * ============================================================ */
+body .testimonial_sec .infor .wrapper blockquote.testimonial-quote {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+}

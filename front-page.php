@@ -2306,9 +2306,7 @@ while ($reviews->have_posts()) : $reviews->the_post();
 
           </div>
                   <div class="disc">
-                    <p
-                      ><?php echo $review_content; ?></p
-                    >
+                    <blockquote class="testimonial-quote"><p><?php echo $review_content; ?></p></blockquote>
                     <div class="start">
                         <?php
             $rating = is_numeric($rating) ? (int)$rating : 0;
