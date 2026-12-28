@@ -2765,3 +2765,19 @@ body .location-card.dma-first-card .cta-btn-location.btn-wpper > a.animate-btn-m
   outline-offset: 2px !important;
   box-shadow: 0 0 0 5px #0B253A !important;
 }
+
+/* ============================================================
+ * ADA-100157: NEARBY LOCATIONS ADDRESS BANNER CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body .nearby-location-section span.counting-area {
+  border-bottom-color: #2F622D !important;
+}
+
+body .nearby-location-section span.counting-area p {
+  background-color: #2F622D !important;
+  color: #ffffff !important;
+}
+
+body .nearby-location-section span.counting-area p::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 32' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 25,32 0,32' fill='%232F622D'/%3E%3C/svg%3E") !important;
+}
