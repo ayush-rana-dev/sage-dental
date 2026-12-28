@@ -832,12 +832,24 @@
         setReq(document.querySelector('#sage-form input.custom-date-display'), true);
     }
 
+    function fixBookNowDecorativeImages() {
+        document.querySelectorAll('.book-an-appointmen-new .img-wrap-appointment img, #sage-form #loading img').forEach(function(img) {
+            if (img.getAttribute('alt') !== '') img.setAttribute('alt', '');
+            if (img.getAttribute('aria-hidden') !== 'true') img.setAttribute('aria-hidden', 'true');
+        });
+        document.querySelectorAll('#sage-form svg:not([role="img"])').forEach(function(svg) {
+            if (svg.getAttribute('aria-hidden') !== 'true') svg.setAttribute('aria-hidden', 'true');
+            if (svg.getAttribute('focusable') !== 'false') svg.setAttribute('focusable', 'false');
+        });
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
         try {
             addBookNowAutocomplete();
             addBookNowRequiredStates();
+            fixBookNowDecorativeImages();
         } finally {
             bookNowSyncing = false;
         }
