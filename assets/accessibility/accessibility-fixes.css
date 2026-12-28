@@ -3206,3 +3206,71 @@ body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-ma
   outline-offset: 2px !important;
   border-radius: 3px;
 }
+
+/* ============================================================
+ * ADA-100136: DENTAL SERVICES 400% REFLOW (320px) VISIBILITY
+ * ============================================================ */
+@media (max-width: 991px) {
+  body section.accordian-sec.faq-global-sec .row {
+    position: relative !important;
+    top: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    z-index: auto !important;
+    will-change: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 0 24px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body section.accordian-sec.faq-global-sec,
+  body section.smile-sec.dentistry_sec_2,
+  body section.service-page-scroll-sec.secroll_sec_new.preventative-dentistry {
+    margin-top: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  body section.smile-sec.dentistry_sec_2,
+  body section.service-page-scroll-sec.secroll_sec_new.preventative-dentistry {
+    padding: 48px 0 !important;
+  }
+
+  body section.smile-sec .row.smile-wrap > .col-md-6 {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body section.accordian-sec.faq-global-sec .row {
+    grid-template-columns: 1fr !important;
+    padding: 28px 18px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  body section.inner-banner-main.dental_services,
+  body section.sage-cta-section-main.services-pages-new,
+  body section.accordian-sec.faq-global-sec,
+  body section.smile-sec.dentistry_sec_2,
+  body section.service-page-scroll-sec.secroll_sec_new.preventative-dentistry {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+
+  body .inner-banner-main .custom-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  body .inner-banner-main.dental_services h1 {
+    font-size: clamp(28px, 8.5vw, 40px) !important;
+    line-height: 1.15 !important;
+    word-break: break-word;
+  }
+}

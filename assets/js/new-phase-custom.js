@@ -694,20 +694,24 @@ const wrapHeight = wrap.offsetHeight;
     
       gsap.registerPlugin(ScrollTrigger);
 
-    document.querySelectorAll('.accordian-sec.faq-global-sec .row')
-        .forEach(card => {
-            gsap.to(card, {
-                scale: 0.7,
-                opacity: 0,
-                scrollTrigger: {
-                    trigger: card,
-                    start: "top 30%",
-                    end: "bottom 10%",
-                    scrub: 1,
-                    // markers: true
-                }
-            });
+    if (typeof gsap !== 'undefined' && typeof gsap.matchMedia === 'function') {
+        var sageAccordionMM = gsap.matchMedia();
+        sageAccordionMM.add('(min-width: 992px) and (prefers-reduced-motion: no-preference)', function () {
+            document.querySelectorAll('.accordian-sec.faq-global-sec .row')
+                .forEach(function (card) {
+                    gsap.to(card, {
+                        scale: 0.7,
+                        opacity: 0,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 30%",
+                            end: "bottom 10%",
+                            scrub: 1
+                        }
+                    });
+                });
         });
+    }
             // acordion tabs animation gsap end
 
 
