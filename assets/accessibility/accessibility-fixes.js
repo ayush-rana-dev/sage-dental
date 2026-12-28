@@ -969,6 +969,35 @@
         });
     }
 
+    function setComboboxActiveOption(customInput, list, opts, nextIdx) {
+        if (!customInput || !list || !opts.length) return;
+        const idx = Math.max(0, Math.min(nextIdx, opts.length - 1));
+        opts.forEach(function(opt, i) {
+            opt.classList.toggle('is-active-option', i === idx);
+        });
+        const active = opts[idx];
+        if (active && active.id) {
+            customInput.setAttribute('aria-activedescendant', active.id);
+            active.scrollIntoView({ block: 'nearest' });
+        }
+    }
+
+    function syncComboboxSelectedOptions(list, selectedDate) {
+        if (!list) return [];
+        const currentVal = selectedDate ? selectedDate.value : '';
+        const opts = Array.from(list.querySelectorAll('li, .custom-date-option, .figma-date-option'));
+        opts.forEach(function(opt, i) {
+            if (!opt.id) opt.id = 'figma-date-opt-' + i;
+            if (opt.getAttribute('role') !== 'option') opt.setAttribute('role', 'option');
+            if (opt.getAttribute('tabindex') !== '-1') opt.setAttribute('tabindex', '-1');
+            const isSel = !!(currentVal && opt.getAttribute('data-value') === currentVal);
+            if (opt.getAttribute('aria-selected') !== String(isSel)) {
+                opt.setAttribute('aria-selected', String(isSel));
+            }
+        });
+        return opts;
+    }
+
     function fixBookNowDateAccessibleName() {
         const wrapper = document.getElementById('date-input-wrapper');
         const selectedDate = document.getElementById('selected-date');
@@ -986,13 +1015,11 @@
         }
 
         const listOpen = !!(list && window.getComputedStyle(list).display !== 'none');
+        let opts = [];
         if (list) {
             if (list.getAttribute('role') !== 'listbox') list.setAttribute('role', 'listbox');
             if (label && list.getAttribute('aria-labelledby') !== label.id) list.setAttribute('aria-labelledby', label.id);
-            list.querySelectorAll('li, .custom-date-option, .figma-date-option').forEach(function(opt) {
-                if (opt.getAttribute('role') !== 'option') opt.setAttribute('role', 'option');
-                if (opt.getAttribute('tabindex') !== '-1') opt.setAttribute('tabindex', '-1');
-            });
+            opts = syncComboboxSelectedOptions(list, selectedDate);
         }
 
         if (customInput) {
@@ -1004,9 +1031,14 @@
             if (customInput.hasAttribute('aria-label')) customInput.removeAttribute('aria-label');
             if (customInput.getAttribute('role') !== 'combobox') customInput.setAttribute('role', 'combobox');
             if (customInput.getAttribute('aria-haspopup') !== 'listbox') customInput.setAttribute('aria-haspopup', 'listbox');
+            if (customInput.getAttribute('aria-autocomplete') !== 'none') customInput.setAttribute('aria-autocomplete', 'none');
             if (list && customInput.getAttribute('aria-controls') !== list.id) customInput.setAttribute('aria-controls', list.id);
             if (customInput.getAttribute('aria-expanded') !== String(listOpen)) {
                 customInput.setAttribute('aria-expanded', String(listOpen));
+            }
+            if (!listOpen && customInput.hasAttribute('aria-activedescendant')) {
+                customInput.removeAttribute('aria-activedescendant');
+                opts.forEach(function(o) { o.classList.remove('is-active-option'); });
             }
 
             if (wrapper) {
@@ -1017,25 +1049,81 @@
 
             if (customInput.dataset.dateKbFixed !== 'true') {
                 customInput.dataset.dateKbFixed = 'true';
-                customInput.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        customInput.click();
-                        if (list) {
-                            setTimeout(function() {
-                                const firstOpt = list.querySelector('[role="option"], li, button');
-                                if (firstOpt) {
-                                    if (!firstOpt.hasAttribute('tabindex')) firstOpt.setAttribute('tabindex', '-1');
-                                    firstOpt.focus();
-                                }
-                            }, 30);
+
+                customInput.addEventListener('click', function() {
+                    setTimeout(function() {
+                        const open = !!(list && window.getComputedStyle(list).display !== 'none');
+                        customInput.setAttribute('aria-expanded', String(open));
+                        const curOpts = syncComboboxSelectedOptions(list, selectedDate);
+                        if (open && curOpts.length) {
+                            const selIdx = Math.max(0, curOpts.findIndex(function(o) { return o.getAttribute('aria-selected') === 'true'; }));
+                            setComboboxActiveOption(customInput, list, curOpts, selIdx);
+                        } else {
+                            customInput.removeAttribute('aria-activedescendant');
                         }
-                    } else if (e.key === 'Escape' && list && window.getComputedStyle(list).display !== 'none') {
+                    }, 0);
+                });
+
+                customInput.addEventListener('keydown', function(e) {
+                    if (!list) return;
+                    const isOpen = window.getComputedStyle(list).display !== 'none';
+                    const curOpts = syncComboboxSelectedOptions(list, selectedDate);
+                    if (!curOpts.length) return;
+                    const activeId = customInput.getAttribute('aria-activedescendant');
+                    let curIdx = activeId ? curOpts.findIndex(function(o) { return o.id === activeId; }) : -1;
+
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                         e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        if (!isOpen) {
+                            list.style.display = 'block';
+                            customInput.setAttribute('aria-expanded', 'true');
+                            const selIdx = curOpts.findIndex(function(o) { return o.getAttribute('aria-selected') === 'true'; });
+                            setComboboxActiveOption(customInput, list, curOpts, selIdx >= 0 ? selIdx : (e.key === 'ArrowUp' ? curOpts.length - 1 : 0));
+                        } else if (e.key === 'ArrowDown') {
+                            setComboboxActiveOption(customInput, list, curOpts, curIdx < curOpts.length - 1 ? curIdx + 1 : 0);
+                        } else {
+                            setComboboxActiveOption(customInput, list, curOpts, curIdx > 0 ? curIdx - 1 : curOpts.length - 1);
+                        }
+                    } else if (e.key === 'Home' && isOpen) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setComboboxActiveOption(customInput, list, curOpts, 0);
+                    } else if (e.key === 'End' && isOpen) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setComboboxActiveOption(customInput, list, curOpts, curOpts.length - 1);
+                    } else if (e.key === 'Enter' || e.key === ' ') {
+                        if (!isOpen) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            list.style.display = 'block';
+                            customInput.setAttribute('aria-expanded', 'true');
+                            const selIdx = curOpts.findIndex(function(o) { return o.getAttribute('aria-selected') === 'true'; });
+                            setComboboxActiveOption(customInput, list, curOpts, selIdx >= 0 ? selIdx : 0);
+                        } else if (e.key === 'Enter' && curIdx >= 0) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            curOpts[curIdx].click();
+                            list.style.display = 'none';
+                            customInput.setAttribute('aria-expanded', 'false');
+                            customInput.removeAttribute('aria-activedescendant');
+                            syncComboboxSelectedOptions(list, selectedDate);
+                            customInput.focus();
+                        }
+                    } else if (e.key === 'Escape' && isOpen) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
                         list.style.display = 'none';
                         customInput.setAttribute('aria-expanded', 'false');
+                        customInput.removeAttribute('aria-activedescendant');
+                        customInput.focus();
                     }
-                });
+                }, true);
             }
         } else if (wrapper) {
             if (wrapper.hasAttribute('aria-label')) wrapper.removeAttribute('aria-label');
@@ -1048,30 +1136,15 @@
 
         if (list && list.dataset.listKbFixed !== 'true') {
             list.dataset.listKbFixed = 'true';
-            list.addEventListener('keydown', function(e) {
-                const opts = Array.from(list.querySelectorAll('[role="option"], li, button'));
-                if (!opts.length) return;
-                const idx = opts.indexOf(document.activeElement);
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    opts[idx < opts.length - 1 ? idx + 1 : 0].focus();
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    opts[idx > 0 ? idx - 1 : opts.length - 1].focus();
-                } else if (e.key === 'Enter' || e.key === ' ') {
-                    if (idx >= 0) {
-                        e.preventDefault();
-                        opts[idx].click();
-                        if (customInput) customInput.focus();
-                    }
-                } else if (e.key === 'Escape') {
-                    e.preventDefault();
-                    list.style.display = 'none';
+            list.addEventListener('click', function() {
+                setTimeout(function() {
+                    syncComboboxSelectedOptions(list, selectedDate);
                     if (customInput) {
                         customInput.setAttribute('aria-expanded', 'false');
+                        customInput.removeAttribute('aria-activedescendant');
                         customInput.focus();
                     }
-                }
+                }, 0);
             });
         }
     }

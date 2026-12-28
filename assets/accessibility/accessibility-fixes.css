@@ -1814,3 +1814,35 @@ body .inner-banner-main .custom-breadcrumbs > span.breadcrumb-current:hover {
   -webkit-text-fill-color: #164B6E !important;
   cursor: default !important;
 }
+
+/* ============================================================
+ * ADA-100039: APPOINTMENT DATE COMBOBOX WITH LISTBOX POPUP
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new #custom-date-dropdown {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+}
+
+body #sage-form.book-an-appointmen-new #date-error {
+  min-width: 0 !important;
+}
+
+body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li {
+  padding: 10px 14px !important;
+  cursor: pointer;
+  color: #1A1A1A;
+}
+
+body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li.is-active-option,
+body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li[aria-selected="true"]:hover {
+  background-color: #1C689C !important;
+  color: #ffffff !important;
+  outline: 2px solid #0B253A !important;
+  outline-offset: -2px !important;
+}
+
+body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li[aria-selected="true"] {
+  background-color: #E8F3E8;
+  color: #1F4A1E;
+  font-weight: 700;
+}
