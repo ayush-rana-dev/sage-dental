@@ -2106,3 +2106,61 @@ body .tabs-sec .content-right-svg-only[hidden] {
 .green_svg div.wave-btn::after { border-left: 10px solid #6CAA43; }
 .blue_svg div.wave-btn { border-right: 4px solid #257CE1; background-color: hsl(212deg 76% 51% / 30%); }
 .blue_svg div.wave-btn::after { border-left: 10px solid #257CE1; }
+
+/* ============================================================
+ * ADA-100030: VISIBLE FOCUS STATES ON HOMEPAGE CONTROLS (>= 3:1)
+ * ============================================================ */
+body .slider-sec .swiper-slide a:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 3px #ffffff !important;
+  border-radius: 12px !important;
+}
+
+body .slider-sec .slider_arrow:focus-visible,
+body .all_services_sec .slider_btn_new .slider_arrow:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+  border-radius: 8px !important;
+}
+
+body .insurance_box .search-container:focus-within {
+  outline: 2px solid #0B253A;
+  outline-offset: 2px;
+}
+
+body .few_dental #insurance-search-input:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: -3px !important;
+}
+
+body .few_dental .search-container button.search-button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 3px #ffffff !important;
+  background-color: #1C689C !important;
+}
+
+body .testimonial_sec .slider_btn .slick_btn:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #0B253A !important;
+  border-radius: 10px !important;
+}
+
+body .tips_sec .slider_btn_card .slick_btn {
+  background-color: #1C689C !important;
+  border-radius: 10px !important;
+}
+
+body .tips_sec .slider_btn_card .slick_btn:focus-visible,
+body .tips_sec .loop-card a:focus-visible,
+body .tabs-sec .sage-wheel-tab:focus-visible,
+body .all_services_sec a.card_main:focus-visible,
+body .sage-carousel-controls button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}

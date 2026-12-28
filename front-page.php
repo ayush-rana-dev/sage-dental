@@ -2551,10 +2551,10 @@ $read_more_text = $is_spanish
 
         
         <div class="slider_btn_card desktop-btn">
-           <button class="left_arrow slick_btn slick-arrow arrow-prev"" aria-label="slick left arrow" style=""><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+           <button class="left_arrow slick_btn slick-arrow arrow-prev" aria-label="Previous tip"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
               <rect x="0.5" y="0.5" width="59" height="59" rx="9.5" stroke="white"></rect>
               <path d="M34.6208 39.2412L25.3792 29.9995L34.6208 20.7578" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-          <button class="right_arrow slick_btn slick-arrow arrow-next" aria-label="slick right arrow" style=""><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <button class="right_arrow slick_btn slick-arrow arrow-next" aria-label="Next tip"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
               <rect x="0.5" y="0.5" width="59" height="59" rx="9.5" stroke="white"></rect>
               <path d="M25.3792 39.2412L34.6208 29.9995L25.3792 20.7578" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         </div>
