@@ -151,7 +151,7 @@ if ( $has_rows || !empty($accordin_link['url']) ) :
             <div class="col-md-9">
                 <div class="conatent-accord">
                     <?php if(!empty($accordion_title)): ?>
-                        <h4><?php echo esc_html($accordion_title); ?></h4>
+                        <h3 class="accordian-heading"><?php echo esc_html($accordion_title); ?></h3>
                     <?php endif; ?>
 
                     <?php if(!empty($accordion_text)): ?>
@@ -225,7 +225,7 @@ if ( $has_rows || !empty($accordin_link['url']) ) :
                     <img src="<?php echo $smile_image['url']; ?>" alt="Simple Doctor" class="img-fluid" aria-hidden="true">
                      <?php endif; ?>
                     <?php if(!empty($smile_title)) : ?>
-                    <h4><?php echo $smile_title; ?></h4>
+                    <h3 class="smile-item-heading"><?php echo $smile_title; ?></h3>
                      <?php endif; ?>
                     <?php if(!empty($smile_content)) : ?>
                     <p class="small-p"><?php echo $smile_content; ?></p>
