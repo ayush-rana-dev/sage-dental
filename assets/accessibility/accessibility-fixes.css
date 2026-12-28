@@ -3299,3 +3299,57 @@ body section.service-page-scroll-sec .inro a:not(.animate-btn-main):focus-visibl
   outline-offset: 2px !important;
   border-radius: 3px;
 }
+
+/* ============================================================
+ * ADA-100132: SAGECARE SAVINGS REST-STATE CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body.page-template-sagecare-savings-template .inner-banner-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.90) 54%, rgba(255, 255, 255, 0.16) 100%) !important;
+  opacity: 1 !important;
+  z-index: 1;
+}
+
+@media (max-width: 991px) {
+  body.page-template-sagecare-savings-template .inner-banner-main::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.90) 100%) !important;
+  }
+}
+
+body.page-template-sagecare-savings-template .inner-banner-main .container_main {
+  position: relative;
+  z-index: 2;
+}
+
+body.page-template-sagecare-savings-template .inner-banner-main h1 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-sagecare-savings-template .inner-banner-main p.small-p {
+  color: #164B6E !important;
+}
+
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main svg,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main svg path,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main svg .cls-1 {
+  fill: #1C689C !important;
+}
+
+body.page-template-sagecare-savings-template section.orthodontic-savings thead tr,
+body.page-template-sagecare-savings-template section.orthodontic-savings thead tr th {
+  background: #276A3C !important;
+  background-color: #276A3C !important;
+  color: #FFFFFF !important;
+}
+
+body.page-template-sagecare-savings-template section.disclimer-saving p a {
+  color: #002E12 !important;
+  text-decoration: underline !important;
+}
