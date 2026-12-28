@@ -1652,3 +1652,20 @@ body #sage-form.book-an-appointmen-new #time-slots .time-slot:focus-visible {
   outline-offset: 2px !important;
   box-shadow: 0 0 0 2px #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100053: STEP 1 INDICATOR LINK FOCUS & INTERACTION
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new .step-indicator .step-item[role="link"] {
+  cursor: pointer !important;
+}
+
+body #sage-form.book-an-appointmen-new .step-indicator .step-item[role="link"]:hover .step-label {
+  text-decoration: underline !important;
+}
+
+body #sage-form.book-an-appointmen-new .step-indicator .step-item[role="link"]:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}

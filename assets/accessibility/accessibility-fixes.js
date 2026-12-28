@@ -1137,6 +1137,77 @@
         }
     }
 
+    function syncBookNowStepState() {
+        const form = document.getElementById('sage-form');
+        if (!form) return;
+
+        const root = form.closest('.book-an-appointmen-new') || form;
+        root.querySelectorAll('.step-indicator .step-label[tabindex]').forEach(function(lbl) {
+            lbl.removeAttribute('tabindex');
+        });
+
+        const step2 = document.getElementById('step-2');
+        const step2Visible = !!(step2 && window.getComputedStyle(step2).display !== 'none');
+        const step1Item = root.querySelector('.step-indicator .step-item[data-step="1"]');
+        const step2Item = root.querySelector('.step-indicator .step-item[data-step="2"]');
+
+        root.querySelectorAll('.step-header-first').forEach(function(el) {
+            const want = step2Visible ? 'none' : '';
+            if (el.style.display !== want) el.style.display = want;
+        });
+        root.querySelectorAll('.step-header-second').forEach(function(el) {
+            if (!step2Visible && el.style.display !== 'none') {
+                el.style.display = 'none';
+            } else if (step2Visible && el.style.display === 'none') {
+                el.style.display = '';
+            }
+        });
+
+        if (step1Item) {
+            if (step2Visible) {
+                if (!step1Item.classList.contains('external-step-class')) step1Item.classList.add('external-step-class');
+                if (step1Item.getAttribute('role') !== 'link') step1Item.setAttribute('role', 'link');
+                if (step1Item.getAttribute('tabindex') !== '0') step1Item.setAttribute('tabindex', '0');
+                if (step1Item.getAttribute('aria-label') !== 'Your Information, Return to Step 1') {
+                    step1Item.setAttribute('aria-label', 'Your Information, Return to Step 1');
+                }
+                if (step1Item.hasAttribute('aria-current')) step1Item.removeAttribute('aria-current');
+            } else {
+                if (step1Item.classList.contains('external-step-class')) step1Item.classList.remove('external-step-class');
+                if (step1Item.getAttribute('role') === 'link') step1Item.removeAttribute('role');
+                if (step1Item.hasAttribute('tabindex')) step1Item.removeAttribute('tabindex');
+                if (step1Item.hasAttribute('aria-label')) step1Item.removeAttribute('aria-label');
+                if (step1Item.getAttribute('aria-current') !== 'step') step1Item.setAttribute('aria-current', 'step');
+            }
+
+            if (step1Item.dataset.stepLinkFixed !== 'true') {
+                step1Item.dataset.stepLinkFixed = 'true';
+                step1Item.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && step1Item.getAttribute('role') === 'link') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const backBtn = document.getElementById('back-button');
+                        if (backBtn) {
+                            backBtn.click();
+                            setTimeout(function() {
+                                const firstInput = document.getElementById('first_name');
+                                if (firstInput) firstInput.focus();
+                            }, 80);
+                        }
+                    }
+                });
+            }
+        }
+
+        if (step2Item) {
+            if (step2Visible) {
+                if (step2Item.getAttribute('aria-current') !== 'step') step2Item.setAttribute('aria-current', 'step');
+            } else if (step2Item.hasAttribute('aria-current')) {
+                step2Item.removeAttribute('aria-current');
+            }
+        }
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -1149,6 +1220,7 @@
             fixBookNowCalendarStates();
             fixBookNowDateAccessibleName();
             fixBookNowTimeRadioGroup();
+            syncBookNowStepState();
         } finally {
             bookNowSyncing = false;
         }
