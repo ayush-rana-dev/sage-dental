@@ -843,6 +843,40 @@
         });
     }
 
+    function fixBookNowCalendarResponsive() {
+        const openCalBtn = document.getElementById('open-calendar');
+        if (openCalBtn) {
+            if (openCalBtn.getAttribute('role') !== 'button') openCalBtn.setAttribute('role', 'button');
+            if (openCalBtn.getAttribute('tabindex') !== '0') openCalBtn.setAttribute('tabindex', '0');
+            if (!openCalBtn.getAttribute('aria-label')) openCalBtn.setAttribute('aria-label', 'Jump to appointment calendar');
+            if (openCalBtn.dataset.kbCalFixed !== 'true') {
+                openCalBtn.dataset.kbCalFixed = 'true';
+                openCalBtn.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const calSection = document.querySelector('#sage-form .calendar-section');
+                        if (calSection) calSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        const fcBtn = document.querySelector('#fc-calendar button, #fc-calendar a.fc-daygrid-day-number');
+                        if (fcBtn) fcBtn.focus();
+                    }
+                });
+            }
+        }
+
+        const step2 = document.getElementById('step-2');
+        if (step2) {
+            const visible = window.getComputedStyle(step2).display !== 'none';
+            if (visible && step2.dataset.step2Sized !== 'true') {
+                step2.dataset.step2Sized = 'true';
+                setTimeout(function() {
+                    window.dispatchEvent(new Event('resize'));
+                }, 60);
+            } else if (!visible && step2.dataset.step2Sized === 'true') {
+                delete step2.dataset.step2Sized;
+            }
+        }
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -850,6 +884,7 @@
             addBookNowAutocomplete();
             addBookNowRequiredStates();
             fixBookNowDecorativeImages();
+            fixBookNowCalendarResponsive();
         } finally {
             bookNowSyncing = false;
         }
