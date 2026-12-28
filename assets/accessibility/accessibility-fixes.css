@@ -1536,3 +1536,44 @@ body #sage-form.book-an-appointmen-new .step-indicator {
   flex-wrap: wrap !important;
   gap: 10px !important;
 }
+
+/* ============================================================
+ * ADA-100041: NON-INTERACTIVE CALENDAR LEGEND ITEMS
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #1F4A1E !important;
+  cursor: default !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-item--not-available {
+  color: #333333 !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-item--available .calendar-legend-swatch {
+  background-color: #EAF6EA !important;
+  border: 2px solid #2F622D !important;
+  color: #1F4A1E !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-item--not-available .calendar-legend-swatch {
+  background: repeating-linear-gradient(-45deg, #EEEEEE, #EEEEEE 4px, #D8D8D8 4px, #D8D8D8 8px) !important;
+  border: 1px dashed #595959 !important;
+  color: #333333 !important;
+}

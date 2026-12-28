@@ -877,6 +877,42 @@
         }
     }
 
+    function fixBookNowCalendarLegend() {
+        const group = document.querySelector('#sage-form .calendar-section .checkbox-group');
+        if (!group) return;
+
+        [
+            { id: 'available', symbol: '\u2713', fallback: 'Available' },
+            { id: 'not-available', symbol: '\u00D7', fallback: 'Not-Available' }
+        ].forEach(function(item) {
+            const cb = group.querySelector('input[type="checkbox"]#' + item.id);
+            if (!cb) return;
+            const lbl = group.querySelector('label[for="' + item.id + '"]') ||
+                (cb.nextElementSibling && cb.nextElementSibling.tagName === 'LABEL' ? cb.nextElementSibling : null);
+            const text = (lbl ? lbl.textContent.replace(/\s+/g, ' ').trim() : '') || item.fallback;
+
+            const legend = document.createElement('span');
+            legend.className = 'calendar-legend-item calendar-legend-item--' + item.id;
+            legend.id = item.id;
+
+            const swatch = document.createElement('span');
+            swatch.className = 'calendar-legend-swatch';
+            swatch.setAttribute('aria-hidden', 'true');
+            swatch.textContent = item.symbol;
+
+            const textNode = document.createElement('span');
+            textNode.className = 'calendar-legend-text';
+            textNode.textContent = text;
+
+            legend.appendChild(swatch);
+            legend.appendChild(textNode);
+
+            cb.parentNode.insertBefore(legend, cb);
+            cb.remove();
+            if (lbl) lbl.remove();
+        });
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -885,6 +921,7 @@
             addBookNowRequiredStates();
             fixBookNowDecorativeImages();
             fixBookNowCalendarResponsive();
+            fixBookNowCalendarLegend();
         } finally {
             bookNowSyncing = false;
         }
