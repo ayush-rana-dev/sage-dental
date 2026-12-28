@@ -1452,3 +1452,31 @@ body #sage-form.book-an-appointmen-new a#back-button:hover {
   -webkit-text-fill-color: #0B253A !important;
   text-decoration: underline !important;
 }
+
+/* ============================================================
+ * ADA-100049: NON-TEXT CONTRAST ON BUTTON FOCUS RINGS (>= 3:1)
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new button#check-availability,
+body #sage-form.book-an-appointmen-new button#book-now,
+body #sage-form.book-an-appointmen-new button#submit-guarantor,
+header.main-new-header nav.navbar a.main-btn {
+  transition: background-color 0.25s ease, color 0.25s ease, gap 0.25s ease !important;
+}
+
+body #sage-form.book-an-appointmen-new button#check-availability:focus-visible,
+body #sage-form.book-an-appointmen-new button#book-now:focus-visible,
+body #sage-form.book-an-appointmen-new button#submit-guarantor:focus-visible,
+header.main-new-header nav.navbar a.main-btn:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}
+
+body #sage-form.book-an-appointmen-new a:focus-visible,
+body #sage-form.book-an-appointmen-new button:focus-visible,
+body #sage-form.book-an-appointmen-new input:focus-visible,
+body #sage-form.book-an-appointmen-new select:focus-visible,
+body #sage-form.book-an-appointmen-new [tabindex="0"]:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
