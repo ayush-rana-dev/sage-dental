@@ -767,18 +767,30 @@ jQuery(window).on('load', () => ScrollTrigger.refresh());
 
 jQuery(document).ready(function ($) {
 
-  $('a.img[href^="#"]').on('click', function (e) {
+  $(document).on('click', 'a.img[href^="#"]', function (e) {
 
     e.preventDefault();
     e.stopPropagation();
 
     var target = $(this).attr('href');
+    var $target = $(target);
 
-    if ($(target).length) {
+    if ($target.length) {
+      var targetEl = $target.get(0);
+      var focusTarget = targetEl.querySelector('.img_wraper a.img, a[href]') || targetEl;
+      if (focusTarget === targetEl && !targetEl.hasAttribute('tabindex')) {
+        targetEl.setAttribute('tabindex', '-1');
+      }
 
-      $('html, body').animate({
-        scrollTop: $(target).offset().top - 100
-      }, 500); // slower smooth scroll
+      $('html, body').stop(true).animate({
+        scrollTop: $target.offset().top - 100
+      }, 500);
+
+      setTimeout(function () {
+        if (focusTarget && typeof focusTarget.focus === 'function') {
+          focusTarget.focus({ preventScroll: true });
+        }
+      }, 0);
 
     }
 
