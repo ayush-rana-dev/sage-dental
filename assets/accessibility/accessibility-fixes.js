@@ -962,6 +962,114 @@
         });
     }
 
+    function fixBookNowDateAccessibleName() {
+        const wrapper = document.getElementById('date-input-wrapper');
+        const selectedDate = document.getElementById('selected-date');
+        const customInput = document.querySelector('#sage-form input.custom-date-display');
+        const list = document.getElementById('figma-date-dropdown-list');
+        if (!wrapper && !selectedDate && !customInput) return;
+
+        const fieldRoot = (wrapper || customInput || selectedDate).closest('.form-group, .date-group, .selection-inner-div') ||
+            (wrapper || customInput || selectedDate).parentElement;
+        let label = document.getElementById('date-label') || (fieldRoot ? fieldRoot.querySelector('label') : null);
+        if (label && !label.id) label.id = 'date-label';
+
+        if (selectedDate && selectedDate.getAttribute('aria-label') === 'Date selection dropdown') {
+            selectedDate.removeAttribute('aria-label');
+        }
+
+        const listOpen = !!(list && window.getComputedStyle(list).display !== 'none');
+        if (list) {
+            if (list.getAttribute('role') !== 'listbox') list.setAttribute('role', 'listbox');
+            if (label && list.getAttribute('aria-labelledby') !== label.id) list.setAttribute('aria-labelledby', label.id);
+            list.querySelectorAll('li, .custom-date-option, .figma-date-option').forEach(function(opt) {
+                if (opt.getAttribute('role') !== 'option') opt.setAttribute('role', 'option');
+                if (opt.getAttribute('tabindex') !== '-1') opt.setAttribute('tabindex', '-1');
+            });
+        }
+
+        if (customInput) {
+            if (!customInput.id) customInput.id = 'custom-date-display';
+            if (label) {
+                if (label.getAttribute('for') !== customInput.id) label.setAttribute('for', customInput.id);
+                if (customInput.getAttribute('aria-labelledby') !== label.id) customInput.setAttribute('aria-labelledby', label.id);
+            }
+            if (customInput.hasAttribute('aria-label')) customInput.removeAttribute('aria-label');
+            if (customInput.getAttribute('role') !== 'combobox') customInput.setAttribute('role', 'combobox');
+            if (customInput.getAttribute('aria-haspopup') !== 'listbox') customInput.setAttribute('aria-haspopup', 'listbox');
+            if (list && customInput.getAttribute('aria-controls') !== list.id) customInput.setAttribute('aria-controls', list.id);
+            if (customInput.getAttribute('aria-expanded') !== String(listOpen)) {
+                customInput.setAttribute('aria-expanded', String(listOpen));
+            }
+
+            if (wrapper) {
+                if (wrapper.hasAttribute('aria-label')) wrapper.removeAttribute('aria-label');
+                if (wrapper.hasAttribute('aria-labelledby')) wrapper.removeAttribute('aria-labelledby');
+                if (wrapper.getAttribute('role') === 'combobox') wrapper.removeAttribute('role');
+                if (wrapper.hasAttribute('aria-expanded')) wrapper.removeAttribute('aria-expanded');
+            }
+
+            if (customInput.dataset.dateKbFixed !== 'true') {
+                customInput.dataset.dateKbFixed = 'true';
+                customInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        customInput.click();
+                        if (list) {
+                            setTimeout(function() {
+                                const firstOpt = list.querySelector('[role="option"], li, button');
+                                if (firstOpt) {
+                                    if (!firstOpt.hasAttribute('tabindex')) firstOpt.setAttribute('tabindex', '-1');
+                                    firstOpt.focus();
+                                }
+                            }, 30);
+                        }
+                    } else if (e.key === 'Escape' && list && window.getComputedStyle(list).display !== 'none') {
+                        e.preventDefault();
+                        list.style.display = 'none';
+                        customInput.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        } else if (wrapper) {
+            if (wrapper.hasAttribute('aria-label')) wrapper.removeAttribute('aria-label');
+            if (label && wrapper.getAttribute('aria-labelledby') !== label.id) wrapper.setAttribute('aria-labelledby', label.id);
+            if (wrapper.getAttribute('tabindex') !== '0') wrapper.setAttribute('tabindex', '0');
+            if (wrapper.getAttribute('aria-expanded') !== String(listOpen)) {
+                wrapper.setAttribute('aria-expanded', String(listOpen));
+            }
+        }
+
+        if (list && list.dataset.listKbFixed !== 'true') {
+            list.dataset.listKbFixed = 'true';
+            list.addEventListener('keydown', function(e) {
+                const opts = Array.from(list.querySelectorAll('[role="option"], li, button'));
+                if (!opts.length) return;
+                const idx = opts.indexOf(document.activeElement);
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    opts[idx < opts.length - 1 ? idx + 1 : 0].focus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    opts[idx > 0 ? idx - 1 : opts.length - 1].focus();
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    if (idx >= 0) {
+                        e.preventDefault();
+                        opts[idx].click();
+                        if (customInput) customInput.focus();
+                    }
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    list.style.display = 'none';
+                    if (customInput) {
+                        customInput.setAttribute('aria-expanded', 'false');
+                        customInput.focus();
+                    }
+                }
+            });
+        }
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -972,6 +1080,7 @@
             fixBookNowCalendarResponsive();
             fixBookNowCalendarLegend();
             fixBookNowCalendarStates();
+            fixBookNowDateAccessibleName();
         } finally {
             bookNowSyncing = false;
         }
