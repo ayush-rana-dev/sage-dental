@@ -1532,6 +1532,12 @@
                 if (img && (!imgAlt || /^cta click$/i.test(imgAlt))) img.setAttribute('alt', better);
             }
             if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
+            if (!link.querySelector('.sage-offer-card-label')) {
+                const cap = document.createElement('span');
+                cap.className = 'sage-offer-card-label';
+                cap.textContent = link.getAttribute('aria-label') || 'View Special Offer';
+                link.appendChild(cap);
+            }
         });
 
         document.querySelectorAll('.tips_sec .loop-card').forEach(function(card) {

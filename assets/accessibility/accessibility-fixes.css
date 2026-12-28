@@ -1937,3 +1937,61 @@ body .testimonial_sec .infor .wrapper blockquote.testimonial-quote {
   font-weight: 400;
   line-height: 1.5;
 }
+
+/* ============================================================
+ * ADA-100031: HTML TEXT ALTERNATIVES FOR IMAGES OF TEXT
+ * ============================================================ */
+body .technology_sec .sage-about-eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #1F4A1E;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+body .slider-sec .swiper-slide a {
+  position: relative;
+  display: block;
+}
+
+body .slider-sec .swiper-slide a .sage-offer-card-label {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #0B253A;
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+body .baner .sage-hero-slide-caption {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #0B253A !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  border: 1px solid #C6DCE8;
+}
+
+body .tabs-sec .sage-difference-eyebrow {
+  text-align: center;
+  margin: 0 auto 14px;
+  color: #164B6E !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

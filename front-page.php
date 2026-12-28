@@ -143,6 +143,7 @@ foreach ($posts as $p) {
       <div class="mobile-image-set-sage">
         <img src="<?php echo site_url(); ?>/wp-content/uploads/2025/12/Group-102.png" alt="Experience the Sage Dental Difference">
 </div>
+      <p class="sage-difference-eyebrow">Experience the Sage Dental Difference</p>
     <div class="wrapper">
       <div class="left">
 
@@ -1330,6 +1331,7 @@ $offer_heading = $offer_box_group['offer_heading'];
             <img
               src="<?php echo esc_url($offer_box_image['url']); ?>"
               alt="<?php echo esc_attr($offer_label); ?>" />
+              <span class="sage-offer-card-label"><?php echo esc_html($offer_label); ?></span>
               </a>
           </div>
         </div>
@@ -1590,6 +1592,7 @@ if ($is_spanish) :
       </div>
       <div class="right">
           <div class="first-wrap-content">
+          <p class="sage-about-eyebrow">ABOUT US</p>
           <?php if (!empty($technology_heading)): ?>
       <h2 class="h2"><?php echo $technology_heading; ?></h2>
        <?php endif; ?>
@@ -1622,7 +1625,7 @@ $current_language = apply_filters('wpml_current_language', null);
 ?>
 
 <?php if ($current_language === 'es') : ?>
-<svg width="896" height="67" viewBox="0 0 896 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="896" height="67" viewBox="0 0 896 67" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <g opacity="0.08">
 <path d="M49.755 20.832C42.873 16.926 34.131 13.857 28.737 13.857C24.645 13.857 21.948 15.345 21.948 18.321C21.948 29.109 56.265 22.971 56.265 46.407C56.265 59.706 44.547 66.495 30.039 66.495C19.158 66.495 7.812 62.496 0 56.079L6.603 42.78C13.299 48.546 23.436 52.638 30.225 52.638C35.247 52.638 38.409 50.778 38.409 47.337C38.409 36.27 4.092 42.966 4.092 19.902C4.092 7.719 14.415 0 30.132 0C39.711 0 49.383 2.976 56.172 7.347L49.755 20.832Z" fill="url(#paint0_linear_3748_552)"/>
 <path d="M96.021 0.279002C116.202 0.279002 131.268 14.415 131.268 33.294C131.268 52.359 116.202 66.681 96.021 66.681C75.84 66.681 60.774 52.359 60.774 33.294C60.774 14.322 75.84 0.279002 96.021 0.279002ZM96.207 14.787C86.442 14.787 78.258 22.785 78.258 33.387C78.258 43.989 86.535 52.173 96.207 52.173C105.972 52.173 113.784 43.989 113.784 33.387C113.784 22.785 105.972 14.787 96.207 14.787Z" fill="url(#paint1_linear_3748_552)"/>
