@@ -361,22 +361,42 @@ $offers_heading = $is_spanish
       <div class="swiper-wrapper">
         <?php
         $featured_posts = get_field('offers');
-        if ($featured_posts): ?>
+        if ($featured_posts):
+          $counts = 1; ?>
 
           <?php foreach ($featured_posts as $post):
             setup_postdata($post);
             $img = get_field('offer_image');
             $offer_url = get_field('offer-url');
-
-            $counts = 1;
+            $raw_alt = is_array($img) ? trim((string)($img['alt'] ?? '')) : '';
+            $raw_title = is_array($img) ? trim((string)($img['title'] ?? '')) : '';
+            $post_title = trim((string)get_the_title($post));
+            $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
+            if (!$is_generic_alt) {
+                $offer_label = (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt))
+                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_alt)))
+                    : $raw_alt;
+            } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
+                $offer_label = (strpos($raw_title, ' ') === false && preg_match('/[-_]/', $raw_title))
+                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_title)))
+                    : $raw_title;
+            } elseif ($post_title !== '' && strcasecmp($post_title, 'CTA Click') !== 0) {
+                $offer_label = $post_title;
+            } else {
+                $slug = basename(parse_url((string)$offer_url, PHP_URL_PATH) ?: '');
+                $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
+                $offer_label = $clean ? ('View ' . $clean . ' special offer') : ('View Sage Dental special offer ' . $counts);
+            }
           ?>
             <div class="swiper-slide">
-              <div class="slide swiper-card swiper-card--<?php $counts ?>">
-                <a href="<?php echo $offer_url; ?>" aria-label="<?php echo $img['alt']; ?>">
-                  <img src="<?php echo $img['url']; ?>" alt="<?php echo $img['alt']; ?>" aria-hidden="true" />
+              <div class="slide swiper-card swiper-card--<?php echo $counts; ?>">
+                <a href="<?php echo esc_url($offer_url); ?>" aria-label="<?php echo esc_attr($offer_label); ?>">
+                  <img src="<?php echo esc_url($img['url']); ?>" alt="<?php echo esc_attr($offer_label); ?>" />
+                  <span class="sage-offer-card-label"><?php echo esc_html($offer_label); ?></span>
                 </a>
               </div>
             </div>
+            <?php $counts++; ?>
 
         <?php
             $counts++;
