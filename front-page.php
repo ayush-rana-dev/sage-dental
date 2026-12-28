@@ -1993,7 +1993,7 @@ $search_error = $is_spanish
     ? 'Ingrese al menos 2 caracteres para buscar'
     : 'Please enter at least 2 characters to search';
 ?>
-            <p class="search-error" style="display:none;color:red;margin-top:6px;" role="alert" aria-live="assertive" aria-atomic="true">
+            <p id="insurance-error" class="search-error" style="display:none;color:#B71C1C;margin-top:6px;" role="alert" aria-live="assertive" aria-atomic="true">
              <?php echo esc_html($search_error); ?>
             </p>
     

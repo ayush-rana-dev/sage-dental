@@ -13,7 +13,12 @@ jQuery(document).ready(function($) {
     var $suggestions = $('#insurance-suggestions');
     var $suggestionsList = $('#suggestions-list');
 
+    var lastModalTrigger = null;
+
     function init() {
+        if ($error.length && !$error.attr('id')) {
+            $error.attr('id', 'insurance-error');
+        }
         setupEventListeners();
         setupModal();
     }
@@ -30,11 +35,10 @@ jQuery(document).ready(function($) {
                  var isSpanish = window.location.pathname.includes('/es/');
 
     var errorMessage = isSpanish
-        ? 'Por favor, ingresa al menos 2 caracteres para buscar.'
-        : 'Please enter at least 2 characters to search';
+        ? 'Por favor, ingresa al menos 2 caracteres en "Ingresa tu proveedor de seguro" para buscar.'
+        : 'Please enter at least 2 characters in "Enter Your Insurance Provider" to search.';
 
     showError(errorMessage);
-                // showError('Please enter at least 2 characters to search');
             }
         });
 
@@ -141,12 +145,16 @@ function performSearch(searchTerm, actionType) {
 
             hideLoading();
 
-            if (!response.success) {
-                showError(response.error);
+            if (!response || !response.success) {
+                var isEs = document.documentElement.lang.toLowerCase().startsWith('es');
+                showError((response && response.error) || (isEs
+                    ? 'Por favor, ingresa un proveedor de seguro válido en "Ingresa tu proveedor de seguro".'
+                    : 'Please enter a valid insurance provider name in "Enter Your Insurance Provider".'));
                 return;
             }
 
             if (actionType === 'search') {
+                lastModalTrigger = document.activeElement;
                 showResultModal(response, response.found);
                 $input.val('');
             } else if (response.suggestions?.length) {
@@ -164,8 +172,8 @@ function performSearch(searchTerm, actionType) {
 
             showError(
                 isSpanish
-                    ? 'Ocurrió un error. Por favor, inténtalo de nuevo.'
-                    : 'An error occurred. Please try again.'
+                    ? 'No se pudo verificar el proveedor ingresado en "Ingresa tu proveedor de seguro". Revisa el nombre e inténtalo de nuevo o llama al (855) 560-6149.'
+                    : 'Unable to verify the provider entered in "Enter Your Insurance Provider". Check the spelling and try again, or call (855) 697-2439.'
             );
         }
     });
@@ -305,30 +313,28 @@ if (isSpanish) {
         : "Let's Get Some More Details";
 }
         $modalContent.html(`
-            <h2 id="modal-heading" tabindex="-1" role="heading" aria-level="1"> ${
+            <h2 id="modal-heading" tabindex="-1"> ${
         isSpanish
             ? (found ? 'Agendemos tu cita' : 'Necesitamos algunos datos más')
             : (found ? "Let's Book An Appointment!" : "Let's Get Some More Details")
     }
             </h2>
             <div class='sage-p' role="status" aria-live="polite">
-                <p tabindex="0">${response.message || ''}</p>
+                <p>${response.message || ''}</p>
             </div>
         `);
-        
-        // Auto-focus on heading
+
+        $('#modal-book-btn').toggle(found);
+        $('#insurance-result-modal').data('prevFocus', $(lastModalTrigger || '#insurance-search-input'));
+        $('#insurance-result-modal').css('display', 'flex');
+        $('body').addClass('modal-open');
+
         requestAnimationFrame(function() {
             const $heading = $('#modal-heading');
             if ($heading.length) {
                 $heading.focus();
-                // Optional: announce to screen readers
-                $heading.attr('aria-label', $heading.text());
             }
         });
-        
-        
-        $('#modal-book-btn').toggle(found);
-        $('#insurance-result-modal').css('display', 'flex');
     }
 
     function showLoading() {
@@ -340,10 +346,16 @@ if (isSpanish) {
     }
 
     function showError(msg) {
-        $error.text(msg).show();
+        if ($error.length && !$error.attr('id')) {
+            $error.attr('id', 'insurance-error');
+        }
+        $input.attr('aria-invalid', 'true').attr('aria-describedby', 'insurance-error');
+        $error.attr({ role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' }).text('').show();
+        setTimeout(function() { $error.text(msg); }, 20);
     }
 
     function hideError() {
+        $input.attr('aria-invalid', 'false');
         $error.hide();
     }
 
@@ -354,7 +366,11 @@ if (isSpanish) {
 
     function hideModal() {
         $('#insurance-result-modal').hide();
+        $('body').removeClass('modal-open');
         lastLoggedSearch = '';
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+            setTimeout(function() { lastModalTrigger.focus(); }, 30);
+        }
     }
 
     init();

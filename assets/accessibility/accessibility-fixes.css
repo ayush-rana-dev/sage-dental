@@ -1846,3 +1846,13 @@ body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li[aria-selecte
   color: #1F4A1E;
   font-weight: 700;
 }
+
+/* ============================================================
+ * ADA-100038: INSURANCE SEARCH ERROR IDENTIFICATION CONTRAST
+ * ============================================================ */
+#insurance-error,
+.few_dental .search-error,
+.insurance_box .search-error {
+  color: #B71C1C !important;
+  -webkit-text-fill-color: #B71C1C !important;
+}
