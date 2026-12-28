@@ -1540,12 +1540,13 @@
             }
             if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
             const existingCap = link.querySelector('.sage-offer-card-label');
+            const nextCap = finalLabel || 'View Special Offer';
             if (existingCap) {
-                if (finalLabel) existingCap.textContent = finalLabel;
+                if (existingCap.textContent !== nextCap) existingCap.textContent = nextCap;
             } else {
                 const cap = document.createElement('span');
                 cap.className = 'sage-offer-card-label';
-                cap.textContent = finalLabel || 'View Special Offer';
+                cap.textContent = nextCap;
                 link.appendChild(cap);
             }
         });
@@ -1618,16 +1619,18 @@
         panels.forEach(function(panel) {
             const idx = panel.getAttribute('data-index');
             const isSel = idx === String(chosen);
-            panel.classList.toggle('active', isSel);
-            panel.setAttribute('role', 'tabpanel');
-            panel.id = 'sage-wheel-panel-' + idx;
-            panel.setAttribute('aria-labelledby', 'sage-wheel-tab-' + idx);
+            if (panel.classList.contains('active') !== isSel) panel.classList.toggle('active', isSel);
+            if (panel.getAttribute('role') !== 'tabpanel') panel.setAttribute('role', 'tabpanel');
+            const targetId = 'sage-wheel-panel-' + idx;
+            if (panel.id !== targetId) panel.id = targetId;
+            const targetLabelBy = 'sage-wheel-tab-' + idx;
+            if (panel.getAttribute('aria-labelledby') !== targetLabelBy) panel.setAttribute('aria-labelledby', targetLabelBy);
             if (isSel) {
-                panel.removeAttribute('hidden');
-                panel.setAttribute('aria-hidden', 'false');
+                if (panel.hasAttribute('hidden')) panel.removeAttribute('hidden');
+                if (panel.getAttribute('aria-hidden') !== 'false') panel.setAttribute('aria-hidden', 'false');
             } else {
-                panel.setAttribute('hidden', '');
-                panel.setAttribute('aria-hidden', 'true');
+                if (!panel.hasAttribute('hidden')) panel.setAttribute('hidden', '');
+                if (panel.getAttribute('aria-hidden') !== 'true') panel.setAttribute('aria-hidden', 'true');
             }
         });
 
@@ -2107,20 +2110,24 @@
     // STEP 9: WATCH FOR DYNAMIC CHANGES
     // ============================================================
     function watchForChanges() {
+        let mutTimer = null;
         const observer = new MutationObserver(function() {
-            // Re-fix icons
-            ensureDisclosureStructure();
-            document.querySelectorAll('.menu-item-has-children .icon:not([data-icon-fixed="true"]), .menu-item-has-children .sub-menu-icon:not([data-icon-fixed="true"])').forEach(function() {
-                fixIcons();
-                fixLinks();
-                fixSubmenuNavigation();
-            });
-            fixIframeTitles();
-            stopInfinitePhoneAnimations();
-            fixJoinNowDecorativeImages();
-            initBookNowAccessibility();
-            initHomepageAccessibility();
-            setHeaderOffset();
+            if (mutTimer) return;
+            mutTimer = setTimeout(function() {
+                mutTimer = null;
+                ensureDisclosureStructure();
+                document.querySelectorAll('.menu-item-has-children .icon:not([data-icon-fixed="true"]), .menu-item-has-children .sub-menu-icon:not([data-icon-fixed="true"])').forEach(function() {
+                    fixIcons();
+                    fixLinks();
+                    fixSubmenuNavigation();
+                });
+                fixIframeTitles();
+                stopInfinitePhoneAnimations();
+                fixJoinNowDecorativeImages();
+                initBookNowAccessibility();
+                initHomepageAccessibility();
+                setHeaderOffset();
+            }, 120);
         });
 
         observer.observe(document.body, {

@@ -50,7 +50,8 @@
     </div>
 
 <div class="sage-hero-carousel-bar">
-  <span id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_name ?: "Smile In All Life's Moments"); ?></span>
+  <?php $first_slide_label = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags((string)$first_slide_name))); ?>
+  <span id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_label ?: "Smile In All Life's Moments"); ?></span>
   <div class="sage-carousel-controls sage-hero-controls" aria-label="Highlight slide controls">
     <button type="button" class="sage-carousel-prev" data-hero-prev="true" aria-label="Previous highlight">&#8249;</button>
     <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation">&#10074;&#10074;</button>
@@ -1402,7 +1403,7 @@ if ($is_spanish) :
           </svg>
         </button>
 
-        <button type="button" class="slider_arrow sage-carousel-toggle" data-offers-toggle="true" aria-label="Start slide rotation" aria-pressed="false">&#9654;</button>
+        <button type="button" class="slider_arrow sage-carousel-toggle" data-offers-toggle="true" aria-label="Start slide rotation">&#9654;</button>
 
         <button type="button" class="slider_arrow next_arrow my-carousel__control--next" aria-label="Next offer">
           <svg
@@ -1545,7 +1546,7 @@ if ($is_spanish) :
               <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </button>
-          <button type="button" class="slider_arrow sage-carousel-toggle" data-carousel-target=".mobile-card-wrap" aria-label="Stop slide rotation" aria-pressed="false">
+          <button type="button" class="slider_arrow sage-carousel-toggle" data-carousel-target=".mobile-card-wrap" aria-label="Stop slide rotation">
             <span class="sage-toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
           </button>
           <button type="button" class="slider_arrow next_arrow_n my-carousel__control--next slick-arrow" aria-label="Next specialty">
