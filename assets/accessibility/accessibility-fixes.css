@@ -1485,23 +1485,37 @@ body #sage-form.book-an-appointmen-new [tabindex="0"]:focus-visible {
  * ADA-100047: KEEP STEP 2 CALENDAR VISIBLE & RESPONSIVE AT 200% ZOOM
  * ============================================================ */
 @media (max-width: 992px) {
+  body #sage-form.book-an-appointmen-new #step-2 .scheduling-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
   body #sage-form.book-an-appointmen-new #step-2 .panel-section {
     display: flex !important;
     flex-direction: column !important;
     gap: 24px !important;
     width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+    box-sizing: border-box !important;
   }
 
   body #sage-form.book-an-appointmen-new #step-2 .selection-panel,
   body #sage-form.book-an-appointmen-new #step-2 .selection-panel .wrap-first-data {
     width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
+    box-sizing: border-box !important;
   }
 
   body #sage-form.book-an-appointmen-new #step-2 .calendar-section,
@@ -1510,19 +1524,59 @@ body #sage-form.book-an-appointmen-new [tabindex="0"]:focus-visible {
     position: static !important;
     width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     max-height: none !important;
     margin-top: 8px !important;
     overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-view-harness,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-view,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scrollgrid,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scrollgrid-sync-table,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-col-header,
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-daygrid-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body #sage-form.book-an-appointmen-new #step-2 .calendar-section .checkbox-group > a#back-button {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-toolbar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
   }
 
   body #sage-form.book-an-appointmen-new #step-2 .calendar-section .checkbox-group,
   body #sage-form.book-an-appointmen-new #step-2 .calendar-section.show-calendar .checkbox-group {
     display: flex !important;
     flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     gap: 12px 18px !important;
     align-items: center !important;
     margin-top: 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-toolbar-title {
+    font-size: 16px !important;
+  }
+
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-daygrid-day-frame {
+    min-height: 36px !important;
+    padding: 2px !important;
   }
 }
 
