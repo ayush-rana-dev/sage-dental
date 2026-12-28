@@ -696,7 +696,7 @@ if ($section && !empty($section['scroll_rows'])):
                   <?php if ($btn_text && $btn_link): ?>
                     <div class="btn-wpper">
                       <a class="animate-btn-main" href="<?php echo esc_url($btn_link['url']); ?>"
-                        aria-label="<?php echo esc_html($btn_text); ?>" aria-label="<?php echo esc_html($btn_text); ?>">
+                        aria-label="<?php echo esc_attr($btn_text); ?>">
                         <span class="text"> <?php echo esc_html($btn_text); ?> </span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none"
                           aria-hidden="true">
