@@ -1780,6 +1780,47 @@
         });
     }
 
+    function syncSlickHiddenFocusability() {
+        document.querySelectorAll('.slick-slider').forEach(function(slider) {
+            const isLogo = slider.classList.contains('logo-slider');
+            const $ = window.jQuery;
+            if ($ && slider.dataset.sageSlickFocusBound !== 'true') {
+                slider.dataset.sageSlickFocusBound = 'true';
+                $(slider).on('init.sageFocusSync reInit.sageFocusSync afterChange.sageFocusSync setPosition.sageFocusSync', function() {
+                    setTimeout(syncSlickHiddenFocusability, 0);
+                });
+            }
+            slider.querySelectorAll('.slick-slide').forEach(function(slide) {
+                const isCloned = slide.classList.contains('slick-cloned');
+                const isActive = slide.classList.contains('slick-active');
+                const isHidden = isLogo
+                    ? isCloned
+                    : (isCloned || !isActive);
+
+                if (isHidden) {
+                    if (slide.getAttribute('aria-hidden') !== 'true') slide.setAttribute('aria-hidden', 'true');
+                    if (slide.getAttribute('tabindex') !== '-1') slide.setAttribute('tabindex', '-1');
+                    if ('inert' in slide && !slide.inert) slide.inert = true;
+                    slide.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach(function(el) {
+                        if (el.getAttribute('tabindex') !== '-1') el.setAttribute('tabindex', '-1');
+                    });
+                } else {
+                    if (isLogo) {
+                        if (slide.hasAttribute('aria-hidden')) slide.removeAttribute('aria-hidden');
+                        if (slide.hasAttribute('tabindex')) slide.removeAttribute('tabindex');
+                    } else {
+                        if (slide.getAttribute('aria-hidden') !== 'false') slide.setAttribute('aria-hidden', 'false');
+                        if (slide.querySelector('a, button') && slide.hasAttribute('tabindex')) slide.removeAttribute('tabindex');
+                    }
+                    if ('inert' in slide && slide.inert) slide.inert = false;
+                    slide.querySelectorAll('a, button').forEach(function(el) {
+                        if (el.getAttribute('tabindex') === '-1') el.removeAttribute('tabindex');
+                    });
+                }
+            });
+        });
+    }
+
     function syncSwiperOfferSlides() {
         const swiperEl = document.querySelector('.slider-sec .my-carousel__swiper');
         if (!swiperEl) return;
@@ -2214,6 +2255,7 @@
             buildHomepageWheelTabs();
             syncTipsCardFocusability();
             syncSwiperOfferSlides();
+            syncSlickHiddenFocusability();
             initHomepageMotionControls();
             wireHomepageCarousels();
         } finally {
