@@ -28,7 +28,22 @@ $notification = get_field('notification');
           <p class="pt"><?php echo get_field('short_title'); ?> <span class="sage-n"><?php echo get_field('location_below_header_title'); ?></span></p>
         <?php } ?>
         <div class="location_sec">
-          <a href="<?php echo get_field('my_business_link'); ?>" aria-label="Location Address: <?php echo get_field('address_1'); ?> <?php echo get_field('city'); ?>, <?php echo get_field('state'); ?> <?php echo get_field('zip'); ?> ">
+          <?php
+          $location_address_label = trim(preg_replace('/\s+/', ' ', get_field('address_1') . ' ' . get_field('city') . ', ' . get_field('state') . ' ' . get_field('zip')));
+          $raw_phone = get_field('phone');
+          $numbers = preg_replace('/\D/', '', $raw_phone);
+          if (strlen($numbers) === 10) {
+            $formatted_phone = sprintf(
+              '(%s) %s-%s',
+              substr($numbers, 0, 3),
+              substr($numbers, 3, 3),
+              substr($numbers, 6)
+            );
+          } else {
+            $formatted_phone = $raw_phone;
+          }
+          ?>
+          <a href="<?php echo esc_url(get_field('my_business_link')); ?>" aria-label="Location Address: <?php echo esc_attr($location_address_label); ?>">
             <span class="svg_wraper">
               <svg width="26" height="32" viewBox="0 0 26 32" fill="none" xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true">
@@ -66,21 +81,7 @@ $notification = get_field('notification');
                 </div>
               </div>
           </a>
-          <?php
-          $raw_phone = get_field('phone');
-          $numbers = preg_replace('/\D/', '', $raw_phone);
-          if (strlen($numbers) === 10) {
-            $formatted_phone = sprintf(
-              '(%s) %s-%s',
-              substr($numbers, 0, 3),
-              substr($numbers, 3, 3),
-              substr($numbers, 6)
-            );
-          } else {
-            $formatted_phone = $raw_phone;
-          }
-          ?>
-          <a href="tel:<?php echo get_field('phone'); ?>" aria-label="Phone Number: <?php echo get_field('phone'); ?>" class="sage-phn">
+          <a href="tel:<?php echo esc_attr($raw_phone); ?>" aria-label="Phone Number: <?php echo esc_attr($formatted_phone); ?>" class="sage-phn">
             <span class="svg_wraper">
               <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20" fill="none"
                 aria-hidden="true"> <!-- Phone body -->
