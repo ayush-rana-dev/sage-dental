@@ -2607,6 +2607,7 @@ body .sage-carousel-controls button:focus-visible,
 body .sage-hero-controls button:focus-visible,
 body .sage-logo-controls button:focus-visible,
 body .sage-team-controls button:focus-visible,
+body .sage-specialties-controls button:focus-visible,
 body .slider_btn_new button:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
@@ -2906,8 +2907,11 @@ body .nearby-location-section span.counting-area p::after {
 /* ============================================================
  * ADA-100158: LOCATION DENTISTS SLIDER & CONTROL FOCUS STATES
  * ============================================================ */
+body .sage-dentists-slider {
+  padding-inline: 28px;
+}
+
 body .sage-dentists-slider button.slick-arrow {
-  position: relative;
   z-index: 5;
   border-radius: 8px;
 }
@@ -2969,7 +2973,8 @@ body .single-location-meet-members .sage-dentists-slider .img_wraper .dis em {
 /* ============================================================
  * ADA-100151: LOCATION TEAM & SPECIALTIES CAROUSEL CONTROLS
  * ============================================================ */
-body .sage-team-controls {
+body .sage-team-controls,
+body .sage-specialties-controls {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2977,9 +2982,29 @@ body .sage-team-controls {
   margin: 18px auto 0;
 }
 
+@media (min-width: 992px) {
+  body .services.sage-services .data-serice-ul {
+    padding-inline: 34px;
+  }
+
+  body .services.sage-services .data-serice-ul .slider_btn_new {
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  body .services.sage-services .data-serice-ul .slider_btn_new button.slider_arrow {
+    pointer-events: auto;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
 body .services.sage-services .slider_btn_new button.slider_arrow {
-  min-width: 60px;
-  min-height: 60px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 10px;
   border: 2px solid #1C689C;
   background-color: #ffffff;
@@ -2988,6 +3013,15 @@ body .services.sage-services .slider_btn_new button.slider_arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+body .sage-specialties-controls button.sage-carousel-toggle:hover,
+body .sage-team-controls button.sage-carousel-toggle:hover {
+  background-color: #ffffff !important;
+  border-color: #1C689C !important;
+  color: #1C689C !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(28, 104, 156, 0.22);
 }
 
 body .services.sage-services .slider_btn_new button.slider_arrow svg path {

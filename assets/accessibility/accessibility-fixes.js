@@ -1977,13 +1977,13 @@
             if (!logoSec.getAttribute('aria-label')) logoSec.setAttribute('aria-label', 'Accepted dental insurance providers');
 
             const getTrack = function() { return logoSlider.querySelector('.slick-track'); };
-            let logoPaused = !!reduced;
             const syncLogoAria = function() {
                 fixHomepageImageFunctions();
                 const trk = getTrack();
+                const isSliderPaused = logoSlider.classList.contains('sage-motion-paused') || !!(reduced && !logoSec.querySelector('.sage-logo-controls'));
                 if (trk) {
                     trk.setAttribute('aria-atomic', 'false');
-                    trk.setAttribute('aria-live', logoPaused ? 'polite' : 'off');
+                    trk.setAttribute('aria-live', isSliderPaused ? 'polite' : 'off');
                 }
                 const realLogosNow = Array.from(logoSlider.querySelectorAll('.slick-slide:not(.slick-cloned)'));
                 realLogosNow.forEach(function(slide, i) {
@@ -2041,14 +2041,12 @@
                         trk.style.transition = 'none';
                         trk.setAttribute('aria-live', 'polite');
                     }
-                    logoPaused = true;
                     logoSlider.classList.add('sage-motion-paused');
                 };
                 const stepLogoSlider = function(dir) {
                     try {
                         if (stepTimer) clearTimeout(stepTimer);
                         paused = true;
-                        logoPaused = true;
                         tBtn.setAttribute('aria-label', 'Start slide rotation');
                         tBtn.innerHTML = '&#9654;';
                         const $ls = $(logoSlider);
@@ -2097,7 +2095,6 @@
                         if (paused) {
                             pauseLogoSlider();
                         } else {
-                            logoPaused = false;
                             if (sObj) {
                                 sObj.animating = false;
                                 sObj.paused = false;

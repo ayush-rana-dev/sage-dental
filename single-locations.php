@@ -447,7 +447,7 @@ if ($is_spanish) :
         <a href="<?php echo esc_url(site_url('/disclaimers/')); ?>"
            target="_blank"
            rel="noopener"
-           aria-label="Read Sage Dental's terms and disclaimers">
+           aria-label="Read Sage Dental's terms &amp; disclaimers">
             terms & disclaimers
         </a>.
     </p>
@@ -614,7 +614,7 @@ $appointment_arias = $is_spanish
           <?php endforeach; ?>
 
         </div>
-        <div class="slider_btn_new sage-carousel-controls">
+        <div class="slider_btn_new">
           <button type="button" class="slider_arrow prev_arrow_p my-carousel__control--prev" aria-label="Previous specialty">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
               aria-hidden="true">
@@ -623,8 +623,6 @@ $appointment_arias = $is_spanish
             </svg>
           </button>
 
-          <button type="button" class="slider_arrow sage-carousel-toggle" data-specialties-toggle="true" aria-label="Start slide rotation">&#9654;</button>
-
           <button type="button" class="slider_arrow next_arrow_n my-carousel__control--next" aria-label="Next specialty">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
               aria-hidden="true">
@@ -632,6 +630,9 @@ $appointment_arias = $is_spanish
                 stroke-linejoin="round"></path>
             </svg>
           </button>
+        </div>
+        <div class="sage-carousel-controls sage-specialties-controls">
+          <button type="button" class="sage-carousel-toggle" data-specialties-toggle="true" aria-label="Start slide rotation">&#9654;</button>
         </div>
       <?php wp_reset_postdata();
       endif; ?>
