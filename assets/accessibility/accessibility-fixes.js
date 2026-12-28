@@ -1792,6 +1792,307 @@
         }
     }
 
+    function wireHomepageCarousels() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const $ = window.jQuery;
+
+        // 1. Hero region carousel (section.baner)
+        const banner = document.querySelector('section.baner');
+        if (banner) {
+            if (banner.getAttribute('role') !== 'region') banner.setAttribute('role', 'region');
+            if (banner.getAttribute('aria-roledescription') !== 'carousel') banner.setAttribute('aria-roledescription', 'carousel');
+            if (!banner.getAttribute('aria-label')) banner.setAttribute('aria-label', 'Featured dental care highlights');
+
+            const toggleBtn = banner.querySelector('[data-hero-toggle="true"]');
+            const prevBtn = banner.querySelector('[data-hero-prev="true"]');
+            const nextBtn = banner.querySelector('[data-hero-next="true"]');
+            const statusEl = document.getElementById('sage-hero-slide-status');
+
+            if (toggleBtn && toggleBtn.dataset.wired !== 'true') {
+                toggleBtn.dataset.wired = 'true';
+                const syncHeroToggleUI = function(paused) {
+                    toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                    toggleBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
+                    toggleBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+                    if (statusEl) statusEl.setAttribute('aria-live', paused ? 'polite' : 'off');
+                };
+                if (reduced) syncHeroToggleUI(true);
+                toggleBtn.addEventListener('click', function() {
+                    const ctrl = window.__sageHeroControl;
+                    if (!ctrl) return;
+                    const wantPause = !ctrl.isPaused();
+                    if (wantPause) ctrl.pause();
+                    else ctrl.play();
+                    syncHeroToggleUI(wantPause);
+                });
+            }
+            if (prevBtn && prevBtn.dataset.wired !== 'true') {
+                prevBtn.dataset.wired = 'true';
+                prevBtn.addEventListener('click', function() {
+                    const ctrl = window.__sageHeroControl;
+                    if (!ctrl) return;
+                    ctrl.pause();
+                    ctrl.setSlide(ctrl.currentIndex - 1);
+                    if (toggleBtn) {
+                        toggleBtn.setAttribute('aria-pressed', 'true');
+                        toggleBtn.setAttribute('aria-label', 'Start slide rotation');
+                        toggleBtn.innerHTML = '&#9654;';
+                    }
+                    if (statusEl) statusEl.setAttribute('aria-live', 'polite');
+                });
+            }
+            if (nextBtn && nextBtn.dataset.wired !== 'true') {
+                nextBtn.dataset.wired = 'true';
+                nextBtn.addEventListener('click', function() {
+                    const ctrl = window.__sageHeroControl;
+                    if (!ctrl) return;
+                    ctrl.pause();
+                    ctrl.setSlide(ctrl.currentIndex + 1);
+                    if (toggleBtn) {
+                        toggleBtn.setAttribute('aria-pressed', 'true');
+                        toggleBtn.setAttribute('aria-label', 'Start slide rotation');
+                        toggleBtn.innerHTML = '&#9654;';
+                    }
+                    if (statusEl) statusEl.setAttribute('aria-live', 'polite');
+                });
+            }
+        }
+
+        // 2. Easy Savings for Starters Swiper carousel (.slider-sec)
+        const offersWrapper = document.querySelector('.slider-sec .my-carousel__swiper');
+        if (offersWrapper) {
+            const origSlides = Array.from(offersWrapper.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)'));
+            origSlides.forEach(function(slide, idx) {
+                if (slide.getAttribute('role') !== 'group') slide.setAttribute('role', 'group');
+                if (slide.getAttribute('aria-roledescription') !== 'slide') slide.setAttribute('aria-roledescription', 'slide');
+                const cap = slide.querySelector('.sage-offer-card-label');
+                const name = (idx + 1) + ' of ' + origSlides.length + (cap ? ': ' + cap.textContent.trim() : '');
+                if (slide.getAttribute('aria-label') !== name) slide.setAttribute('aria-label', name);
+            });
+            const swWrap = offersWrapper.querySelector('.swiper-wrapper');
+            if (swWrap && !swWrap.hasAttribute('aria-live')) {
+                swWrap.setAttribute('aria-atomic', 'false');
+                swWrap.setAttribute('aria-live', 'polite');
+            }
+            const offersToggle = offersWrapper.querySelector('[data-offers-toggle="true"]');
+            if (offersToggle && offersToggle.dataset.wired !== 'true') {
+                offersToggle.dataset.wired = 'true';
+                let offersTimer = null;
+                offersToggle.addEventListener('click', function() {
+                    if (offersTimer) {
+                        clearInterval(offersTimer);
+                        offersTimer = null;
+                        offersToggle.setAttribute('aria-pressed', 'false');
+                        offersToggle.setAttribute('aria-label', 'Start slide rotation');
+                        offersToggle.innerHTML = '&#9654;';
+                        if (swWrap) swWrap.setAttribute('aria-live', 'polite');
+                    } else {
+                        offersToggle.setAttribute('aria-pressed', 'true');
+                        offersToggle.setAttribute('aria-label', 'Stop slide rotation');
+                        offersToggle.innerHTML = '&#10074;&#10074;';
+                        if (swWrap) swWrap.setAttribute('aria-live', 'off');
+                        offersTimer = setInterval(function() {
+                            const next = offersWrapper.querySelector('.my-carousel__control--next');
+                            if (next) next.click();
+                        }, 4000);
+                    }
+                });
+            }
+        }
+
+        // 3. Supported Insurance Providers carousel (section.slider_sec)
+        const logoSec = document.querySelector('section.slider_sec');
+        const logoSlider = logoSec ? logoSec.querySelector('.logo-slider') : null;
+        if (logoSec && logoSlider) {
+            if (logoSec.getAttribute('role') !== 'region') logoSec.setAttribute('role', 'region');
+            if (logoSec.getAttribute('aria-roledescription') !== 'carousel') logoSec.setAttribute('aria-roledescription', 'carousel');
+            if (!logoSec.getAttribute('aria-label')) logoSec.setAttribute('aria-label', 'Accepted dental insurance providers');
+
+            const track = logoSlider.querySelector('.slick-track');
+            if (track) {
+                track.setAttribute('aria-atomic', 'false');
+                if (!track.hasAttribute('aria-live')) track.setAttribute('aria-live', reduced ? 'polite' : 'off');
+            }
+            const realLogos = Array.from(logoSlider.querySelectorAll('.slick-slide:not(.slick-cloned)'));
+            realLogos.forEach(function(slide, i) {
+                if (slide.getAttribute('role') !== 'group') slide.setAttribute('role', 'group');
+                if (slide.getAttribute('aria-roledescription') !== 'slide') slide.setAttribute('aria-roledescription', 'slide');
+                const img = slide.querySelector('img');
+                const alt = img ? img.getAttribute('alt') : '';
+                const label = (i + 1) + ' of ' + realLogos.length + (alt ? ': ' + alt : '');
+                if (slide.getAttribute('aria-label') !== label) slide.setAttribute('aria-label', label);
+            });
+
+            if (!logoSec.querySelector('.sage-logo-controls') && $) {
+                const wrap = document.createElement('div');
+                wrap.className = 'sage-carousel-controls sage-logo-controls';
+                wrap.innerHTML =
+                    '<button type="button" class="sage-carousel-prev" aria-label="Previous insurance provider">&#8249;</button>' +
+                    '<button type="button" class="sage-carousel-toggle" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>' +
+                    '<button type="button" class="sage-carousel-next" aria-label="Next insurance provider">&#8250;</button>';
+                logoSec.appendChild(wrap);
+
+                const pBtn = wrap.querySelector('.sage-carousel-prev');
+                const tBtn = wrap.querySelector('.sage-carousel-toggle');
+                const nBtn = wrap.querySelector('.sage-carousel-next');
+                let paused = !!reduced;
+                if (paused) {
+                    try { $(logoSlider).slick('slickPause'); } catch (e) {}
+                    tBtn.setAttribute('aria-pressed', 'true');
+                    tBtn.setAttribute('aria-label', 'Start slide rotation');
+                    tBtn.innerHTML = '&#9654;';
+                    logoSlider.classList.add('sage-motion-paused');
+                }
+                pBtn.addEventListener('click', function() { try { $(logoSlider).slick('slickPrev'); } catch (e) {} });
+                nBtn.addEventListener('click', function() { try { $(logoSlider).slick('slickNext'); } catch (e) {} });
+                tBtn.addEventListener('click', function() {
+                    paused = !paused;
+                    try { $(logoSlider).slick(paused ? 'slickPause' : 'slickPlay'); } catch (e) {}
+                    logoSlider.classList.toggle('sage-motion-paused', paused);
+                    tBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                    tBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
+                    tBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+                    if (track) track.setAttribute('aria-live', paused ? 'polite' : 'off');
+                });
+            }
+        }
+
+        // 4. Testimonials carousel (section.testimonial_sec)
+        const testSec = document.querySelector('section.testimonial_sec');
+        const testSlider = testSec ? testSec.querySelector('.testimonial_slider') : null;
+        if (testSec && testSlider) {
+            const track = testSlider.querySelector('.slick-track');
+            if (track) {
+                track.setAttribute('aria-atomic', 'false');
+                if (!track.hasAttribute('aria-live')) track.setAttribute('aria-live', reduced ? 'polite' : 'off');
+            }
+            const realTestSlides = Array.from(testSlider.querySelectorAll('.slick-slide:not(.slick-cloned)'));
+            realTestSlides.forEach(function(slide, i) {
+                if (slide.getAttribute('role') !== 'group') slide.setAttribute('role', 'group');
+                if (slide.getAttribute('aria-roledescription') !== 'slide') slide.setAttribute('aria-roledescription', 'slide');
+                const author = slide.querySelector('.testimonial-author, h4');
+                const label = (i + 1) + ' of ' + realTestSlides.length + (author ? ': ' + author.textContent.trim() : '');
+                if (slide.getAttribute('aria-label') !== label) slide.setAttribute('aria-label', label);
+            });
+
+            testSec.querySelectorAll('.slider_btn').forEach(function(btnBar) {
+                if (btnBar.querySelector('.sage-carousel-toggle') || !$) return;
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'slick_btn sage-carousel-toggle';
+                toggle.setAttribute('aria-pressed', reduced ? 'true' : 'false');
+                toggle.setAttribute('aria-label', reduced ? 'Start slide rotation' : 'Stop slide rotation');
+                toggle.innerHTML = reduced ? '&#9654;' : '&#10074;&#10074;';
+                if (reduced) { try { $(testSlider).slick('slickPause'); } catch (e) {} }
+                toggle.addEventListener('click', function() {
+                    const nowPaused = toggle.getAttribute('aria-label') === 'Stop slide rotation';
+                    try { $(testSlider).slick(nowPaused ? 'slickPause' : 'slickPlay'); } catch (e) {}
+                    testSec.querySelectorAll('.sage-carousel-toggle').forEach(function(b) {
+                        b.setAttribute('aria-pressed', nowPaused ? 'true' : 'false');
+                        b.setAttribute('aria-label', nowPaused ? 'Start slide rotation' : 'Stop slide rotation');
+                        b.innerHTML = nowPaused ? '&#9654;' : '&#10074;&#10074;';
+                    });
+                    if (track) track.setAttribute('aria-live', nowPaused ? 'polite' : 'off');
+                });
+                const nextBtn = btnBar.querySelector('.right_arrow');
+                if (nextBtn) btnBar.insertBefore(toggle, nextBtn);
+                else btnBar.appendChild(toggle);
+            });
+        }
+
+        // 5. Sage Tips carousel (section.cards-loop-sec.tips_sec)
+        const tipsSec = document.querySelector('section.tips_sec');
+        if (tipsSec) {
+            const tipsCards = Array.from(tipsSec.querySelectorAll('.loop-card'));
+            tipsCards.forEach(function(card, idx) {
+                if (card.getAttribute('role') !== 'group') card.setAttribute('role', 'group');
+                if (card.getAttribute('aria-roledescription') !== 'slide') card.setAttribute('aria-roledescription', 'slide');
+                const h3 = card.querySelector('h3');
+                const lbl = (idx + 1) + ' of ' + tipsCards.length + (h3 ? ': ' + h3.textContent.trim() : '');
+                if (card.getAttribute('aria-label') !== lbl) card.setAttribute('aria-label', lbl);
+            });
+            const tipBtns = tipsSec.querySelector('.slider_btn_card');
+            if (tipBtns && !tipBtns.querySelector('.sage-carousel-toggle')) {
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'slick_btn sage-carousel-toggle';
+                toggle.setAttribute('aria-pressed', 'false');
+                toggle.setAttribute('aria-label', 'Start slide rotation');
+                toggle.innerHTML = '&#9654;';
+                let tipTimer = null;
+                const wrapEl = tipsSec.querySelector('.loop-wrapper');
+                toggle.addEventListener('click', function() {
+                    if (tipTimer) {
+                        clearInterval(tipTimer);
+                        tipTimer = null;
+                        toggle.setAttribute('aria-pressed', 'false');
+                        toggle.setAttribute('aria-label', 'Start slide rotation');
+                        toggle.innerHTML = '&#9654;';
+                        if (wrapEl) wrapEl.setAttribute('aria-live', 'polite');
+                    } else {
+                        toggle.setAttribute('aria-pressed', 'true');
+                        toggle.setAttribute('aria-label', 'Stop slide rotation');
+                        toggle.innerHTML = '&#10074;&#10074;';
+                        if (wrapEl) wrapEl.setAttribute('aria-live', 'off');
+                        tipTimer = setInterval(function() {
+                            const n = tipsSec.querySelector('.arrow-next');
+                            if (n) n.click();
+                        }, 5000);
+                    }
+                });
+                const nextBtn = tipBtns.querySelector('.arrow-next');
+                if (nextBtn) tipBtns.insertBefore(toggle, nextBtn);
+                else tipBtns.appendChild(toggle);
+            }
+        }
+
+        // 6. General Dentistry mobile carousel (.all_services_sec)
+        const mobileWrap = document.querySelector('.all_services_sec .mobile-card-wrap');
+        const mobileToggle = document.querySelector('.all_services_sec [data-carousel-target=".mobile-card-wrap"]');
+        const specSec = document.querySelector('.all_services_sec');
+        if (specSec && mobileWrap) {
+            const specHeading = specSec.querySelector('h2');
+            if (specHeading && !specHeading.id) specHeading.id = 'sage-specialties-heading';
+            const specContainer = specSec.querySelector('.container_main');
+            if (specContainer && window.innerWidth <= 991) {
+                specContainer.setAttribute('role', 'region');
+                specContainer.setAttribute('aria-roledescription', 'carousel');
+                if (specHeading) specContainer.setAttribute('aria-labelledby', specHeading.id);
+            } else if (specContainer) {
+                specContainer.removeAttribute('role');
+                specContainer.removeAttribute('aria-roledescription');
+                specContainer.removeAttribute('aria-labelledby');
+            }
+        }
+        if (mobileWrap && $) {
+            const realSpecs = Array.from(mobileWrap.querySelectorAll('.slick-slide:not(.slick-cloned)'));
+            realSpecs.forEach(function(slide, i) {
+                if (slide.getAttribute('role') !== 'group') slide.setAttribute('role', 'group');
+                if (slide.getAttribute('aria-roledescription') !== 'slide') slide.setAttribute('aria-roledescription', 'slide');
+                const h3 = slide.querySelector('h3');
+                const lbl = (i + 1) + ' of ' + realSpecs.length + (h3 ? ': ' + h3.textContent.trim() : '');
+                if (slide.getAttribute('aria-label') !== lbl) slide.setAttribute('aria-label', lbl);
+            });
+            if (mobileToggle && mobileToggle.dataset.wired !== 'true') {
+                mobileToggle.dataset.wired = 'true';
+                let mPaused = !!reduced;
+                if (mPaused) {
+                    try { $(mobileWrap).slick('slickPause'); } catch (e) {}
+                    mobileToggle.setAttribute('aria-pressed', 'true');
+                    mobileToggle.setAttribute('aria-label', 'Start slide rotation');
+                    mobileToggle.innerHTML = '&#9654;';
+                }
+                mobileToggle.addEventListener('click', function() {
+                    mPaused = !mPaused;
+                    try { $(mobileWrap).slick(mPaused ? 'slickPause' : 'slickPlay'); } catch (e) {}
+                    mobileToggle.setAttribute('aria-pressed', mPaused ? 'true' : 'false');
+                    mobileToggle.setAttribute('aria-label', mPaused ? 'Start slide rotation' : 'Stop slide rotation');
+                    mobileToggle.innerHTML = mPaused ? '&#9654;' : '&#10074;&#10074;';
+                });
+            }
+        }
+    }
+
     function initHomepageAccessibility() {
         if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec') && !document.querySelector('.tips_sec') && !document.querySelector('.technology_sec'))) return;
         homeSyncing = true;
@@ -1802,6 +2103,7 @@
             syncTipsCardFocusability();
             syncSwiperOfferSlides();
             initHomepageMotionControls();
+            wireHomepageCarousels();
         } finally {
             homeSyncing = false;
         }

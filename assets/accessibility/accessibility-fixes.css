@@ -2241,6 +2241,67 @@ body .sage-motion-toggle-btn:focus-visible {
 }
 
 /* ============================================================
+ * ADA-100021: BASIC CAROUSEL CONTROLS STYLING
+ * ============================================================ */
+body .sage-carousel-controls button.sage-carousel-prev,
+body .sage-carousel-controls button.sage-carousel-next,
+body .sage-carousel-controls button.sage-carousel-toggle,
+body .testimonial_sec .slider_btn button.sage-carousel-toggle,
+body .tips_sec .slider_btn_card button.sage-carousel-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  background-color: #0B253A;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+
+body .sage-hero-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-left: 10px;
+}
+
+body .sage-logo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px auto 0;
+}
+
+body .slider-sec .slider_btn button.sage-carousel-toggle {
+  background-color: #ffffff;
+  border-color: #1C689C;
+  color: #1C689C;
+}
+
+body .slider_btn.desktop-btn .sage-carousel-toggle,
+body .slider_btn.responsive-btn .sage-carousel-toggle {
+  width: 60px;
+  height: 60px;
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+}
+
+body .sage-carousel-controls button:focus-visible,
+body .sage-hero-controls button:focus-visible,
+body .sage-logo-controls button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}
+
+/* ============================================================
  * ADA-100022: RESIZE TEXT (200%) & SPECIALTIES CAROUSEL CONTROLS
  * ============================================================ */
 body .all_services_sec .slider_btn_new {

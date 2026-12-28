@@ -47,6 +47,13 @@
         </a>
         <?php endif; ?>
       </div>
+      <p id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_name ?: "Smile In All Life's Moments"); ?></p>
+      <div class="sage-carousel-controls sage-hero-controls" aria-label="Highlight slide controls">
+        <button type="button" class="sage-carousel-prev" data-hero-prev="true" aria-label="Previous highlight">&#8249;</button>
+        <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>
+        <button type="button" class="sage-carousel-next" data-hero-next="true" aria-label="Next highlight">&#8250;</button>
+      </div>
+      <div id="sage-hero-slide-status" class="sage-sr-only" aria-live="off" aria-atomic="false">Highlight 1 of 4</div>
     </div>
 
 <div class="images-gallery-kids" style="display:none" aria-hidden="true">
@@ -1298,9 +1305,9 @@ $offer_heading = $offer_box_group['offer_heading'];
 </svg>
   <div class="container container_main">
       <?php if (!empty($offer_heading)): ?>
-    <h2 class="h2"><?php echo $offer_heading; ?></h2>
+    <h2 id="sage-offers-heading" class="h2"><?php echo $offer_heading; ?></h2>
 <?php endif; ?>
-    <div class="slider-wrpper swiper my-carousel__swiper">
+    <div class="slider-wrpper swiper my-carousel__swiper" role="region" aria-roledescription="carousel" aria-labelledby="sage-offers-heading">
         
         
         
@@ -1371,8 +1378,8 @@ if ($is_spanish) :
         </a>.
     </p>
 <?php endif; ?>  
-    <div class="slider_btn">
-        <button class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="carousel controlPrev">
+    <div class="slider_btn sage-carousel-controls">
+        <button type="button" class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="Previous offer">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="12"
@@ -1388,7 +1395,9 @@ if ($is_spanish) :
           </svg>
         </button>
 
-        <button class="slider_arrow next_arrow my-carousel__control--next" aria-label="carousel controlNext">
+        <button type="button" class="slider_arrow sage-carousel-toggle" data-offers-toggle="true" aria-label="Start slide rotation" aria-pressed="false">&#9654;</button>
+
+        <button type="button" class="slider_arrow next_arrow my-carousel__control--next" aria-label="Next offer">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="12"
@@ -2083,7 +2092,7 @@ $is_spanish = apply_filters('wpml_current_language', null) === 'es';
 <!-- few dental sec end -->
 
 <!-- logo slider start -->
-<section class="slider_sec">
+<section class="slider_sec" role="region" aria-roledescription="carousel" aria-label="Accepted dental insurance providers">
   <div class="logo-slider">
        <?php 
       $our_dental_insurance_group = get_field('our_dental_insurance_group');
@@ -2233,7 +2242,7 @@ if ($section && !empty($section['scroll_rows'])) :
 <!-- testimonial_sec start -->
 <section class="testimonial_sec">
   <div class="container container_main">
-    <div class="testmonial_slider_main">
+    <div class="testmonial_slider_main" role="region" aria-roledescription="carousel" aria-labelledby="sage-testimonials-heading">
 
       <div class="left">
           <div class="quoto-svg">
@@ -2249,14 +2258,14 @@ $newheading = $is_spanish
     : "It's Easy To See Why People Love Sage Dental";
 ?>
 
-<h2 class="h2">
+<h2 id="sage-testimonials-heading" class="h2">
     <?php echo $newheading; ?>
 </h2>
         <!-- <h2 class="h2" tabindex="0">It's Easy To See Why People Love Sage Dental</h2> -->
 
         <div class="slider_btn desktop-btn">
-           <button class="left_arrow slick_btn"
-            aria-label="slick left arrow" ><svg
+           <button type="button" class="left_arrow slick_btn"
+            aria-label="Previous review" ><svg
               xmlns="http://www.w3.org/2000/svg"
               width="60"
               height="60"
@@ -2275,8 +2284,8 @@ $newheading = $is_spanish
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round" /></svg></button>
-          <button class="right_arrow slick_btn"
-            aria-label="slick right arrow"><svg
+          <button type="button" class="right_arrow slick_btn"
+            aria-label="Next review"><svg
               xmlns="http://www.w3.org/2000/svg"
               width="60"
               height="60"
@@ -2367,8 +2376,8 @@ endif;
 
         </div> <!-- testimonial_slider -->
         <div class="slider_btn responsive-btn">
-           <button class="left_arrow slick_btn"
-            aria-label="left arrow slick" ><svg
+           <button type="button" class="left_arrow slick_btn"
+            aria-label="Previous review" ><svg
               xmlns="http://www.w3.org/2000/svg"
               width="60"
               height="60"
@@ -2427,7 +2436,7 @@ $button_label = $articles_settings['button_label'];
     <div class="conatiner container_main">
         <div class="tital_main">
             <!--<h2 class="h2">Sage Tips For An Easy Smile</h2>-->
-            <h2 class="h2"><?php echo !empty($heading) ? ($heading) : 'Sage Tips For An Easy Smile'; ?></h2>
+            <h2 id="sage-tips-heading" class="h2"><?php echo !empty($heading) ? ($heading) : 'Sage Tips For An Easy Smile'; ?></h2>
             <div class="btn-wpper desktop-btn">
                 <a class="animate-btn-main" href="<?php echo site_url(); ?>/category/news/" aria-label="ALL ARTICLES & NEWS">
                     <span class="text"><?php echo $button_label;?></span>
@@ -2444,8 +2453,8 @@ $button_label = $articles_settings['button_label'];
                 </a>
             </div>
         </div>
-        <div class="loop_main">
-        <div class="loop-wrapper wraper">
+        <div class="loop_main" role="region" aria-roledescription="carousel" aria-labelledby="sage-tips-heading">
+        <div class="loop-wrapper wraper" aria-live="polite" aria-atomic="false">
             <?php 
             // Query for latest posts - dynamic version
             

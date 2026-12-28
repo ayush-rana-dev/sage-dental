@@ -964,7 +964,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  new Swiper(".my-carousel__swiper", {
+  window.__sageOffersSwiper = new Swiper(".my-carousel__swiper", {
 
   a11y: {
     enabled: false
