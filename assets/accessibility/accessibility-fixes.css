@@ -1995,3 +1995,35 @@ body .tabs-sec .sage-difference-eyebrow {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* ============================================================
+ * ADA-100023: HIGH-CONTRAST SVG WHEEL SLICES (>= 4.5:1 WITH WHITE TEXT)
+ * ============================================================ */
+body .tabs-sec .wrapper .left svg [id="path-1"]:first-of-type,
+body .tabs-sec .wrapper .left svg path#path-1[fill^="url"] {
+  fill: #1C689C !important;
+}
+
+body .tabs-sec .wrapper .left svg [id="path-2"] { fill: #0A708D !important; }
+body .tabs-sec .wrapper .left svg [id="path-2"] + [id="path-2"] { fill: #08586E !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-3"] { fill: #4B640E !important; }
+body .tabs-sec .wrapper .left svg [id="path-3"] + [id="path-3"] { fill: #384C09 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-4"] { fill: #524D7A !important; }
+body .tabs-sec .wrapper .left svg [id="path-4"] + [id="path-4"] { fill: #3E3A63 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-5"] { fill: #1D5687 !important; }
+body .tabs-sec .wrapper .left svg [id="path-5"] + [id="path-5"] { fill: #144068 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-6"] { fill: #415377 !important; }
+body .tabs-sec .wrapper .left svg [id="path-6"] + [id="path-6"] { fill: #194071 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-7"] { fill: #0A6A6B !important; }
+body .tabs-sec .wrapper .left svg [id="path-7"] + [id="path-7"] { fill: #074F50 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-8"] { fill: #195C8C !important; }
+body .tabs-sec .wrapper .left svg [id="path-8"] + [id="path-8"] { fill: #094A78 !important; }
+
+body .tabs-sec .wrapper .left svg [id="path-9"] { fill: #2F622D !important; }
+body .tabs-sec .wrapper .left svg [id="path-9"] + [id="path-9"] { fill: #1F4A1E !important; }
