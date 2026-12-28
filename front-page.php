@@ -1306,19 +1306,30 @@ $offer_heading = $offer_box_group['offer_heading'];
       <div class="swiper-wrapper">
           <?php
           if ($offer_box_group && !empty($offer_box_group['offer_box_repeater'])):
+    $counts = 1;
     foreach ($offer_box_group['offer_box_repeater'] as $offer_item):
         $offer_box_image = $offer_item['offer_box_image'] ?? '';
         $offer_box_link = $offer_item['offer_box_link'] ?? '';
-        
-         $counts = 1;
+        if (!empty($offer_box_link) && !empty($offer_box_image['url'])):
+            $raw_alt = trim((string)($offer_box_image['alt'] ?? ''));
+            $raw_title = trim((string)($offer_box_image['title'] ?? ''));
+            $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
+            if (!$is_generic_alt) {
+                $offer_label = $raw_alt;
+            } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
+                $offer_label = $raw_title;
+            } else {
+                $slug = basename(parse_url($offer_box_link, PHP_URL_PATH) ?: '');
+                $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
+                $offer_label = $clean ? ('View ' . $clean . ' special offer') : ('View Sage Dental special offer ' . $counts);
+            }
 ?>
-          <?php if (!empty($offer_box_link) && !empty($offer_box_image['url'])): ?>
         <div class="swiper-slide">
-          <div class="slide swiper-card swiper-card--<?php $counts ?>">
-              <a href="<?php echo $offer_box_link; ?>" aria-label="<?php echo $offer_box_image['alt']; ?>">
+          <div class="slide swiper-card swiper-card--<?php echo $counts; ?>">
+              <a href="<?php echo esc_url($offer_box_link); ?>" aria-label="<?php echo esc_attr($offer_label); ?>">
             <img
-              src="<?php echo $offer_box_image['url']; ?>"
-              alt="<?php echo $offer_box_image['alt']; ?>" aria-hidden="true" />
+              src="<?php echo esc_url($offer_box_image['url']); ?>"
+              alt="<?php echo esc_attr($offer_label); ?>" />
               </a>
           </div>
         </div>

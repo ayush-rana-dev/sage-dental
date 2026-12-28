@@ -1508,6 +1508,56 @@
         }
     }
 
+    let homeSyncing = false;
+
+    function humanizeOfferLabel(url, fallback) {
+        const cleanPath = (url || '').split('?')[0].split('#')[0].replace(/\/+$/, '');
+        const seg = cleanPath ? cleanPath.split('/').pop() : '';
+        const text = decodeURIComponent(seg || '').replace(/[-_]+/g, ' ').trim();
+        if (!text) return fallback;
+        return 'View ' + text.replace(/\b\w/g, function(ch) { return ch.toUpperCase(); }) + ' special offer';
+    }
+
+    function fixHomepageOfferLinks() {
+        document.querySelectorAll('.slider-sec .swiper-slide a').forEach(function(link, i) {
+            const label = (link.getAttribute('aria-label') || '').trim();
+            const img = link.querySelector('img');
+            const imgAlt = img ? (img.getAttribute('alt') || '').trim() : '';
+            const generic = !label || /^cta click$/i.test(label) || /^learn more$/i.test(label);
+            if (generic) {
+                const better = (imgAlt && !/^cta click$/i.test(imgAlt))
+                    ? imgAlt
+                    : humanizeOfferLabel(link.getAttribute('href'), 'View Sage Dental special offer ' + (i + 1));
+                link.setAttribute('aria-label', better);
+                if (img && (!imgAlt || /^cta click$/i.test(imgAlt))) img.setAttribute('alt', better);
+            }
+            if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
+        });
+
+        document.querySelectorAll('.tips_sec .loop-card').forEach(function(card) {
+            const h3 = card.querySelector('.right_sec h3');
+            const title = h3 ? h3.textContent.trim() : '';
+            if (!title) return;
+            card.querySelectorAll('a').forEach(function(a) {
+                const aria = (a.getAttribute('aria-label') || '').trim();
+                const txt = (a.textContent || '').trim();
+                if (!aria && /continue reading|read more/i.test(txt)) {
+                    a.setAttribute('aria-label', 'Read more about ' + title);
+                }
+            });
+        });
+    }
+
+    function initHomepageAccessibility() {
+        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec'))) return;
+        homeSyncing = true;
+        try {
+            fixHomepageOfferLinks();
+        } finally {
+            homeSyncing = false;
+        }
+    }
+
     // ============================================================
     // STEP 9: WATCH FOR DYNAMIC CHANGES
     // ============================================================
@@ -1524,6 +1574,7 @@
             stopInfinitePhoneAnimations();
             fixJoinNowDecorativeImages();
             initBookNowAccessibility();
+            initHomepageAccessibility();
             setHeaderOffset();
         });
 
@@ -1548,6 +1599,7 @@
         fixEspanolLanguage();
         fixLeaveSiteModal();
         initBookNowAccessibility();
+        initHomepageAccessibility();
     }
 
     fixLeaveSiteModal();
