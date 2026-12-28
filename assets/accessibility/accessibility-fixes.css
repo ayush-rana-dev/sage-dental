@@ -2263,9 +2263,11 @@ html[lang="es-ES"] section.baner .wave-wrapper .wave-item div.wave-btn {
  * ADA-100030: VISIBLE FOCUS STATES ON HOMEPAGE CONTROLS (>= 3:1)
  * ============================================================ */
 body .slider-sec .swiper-slide a:focus-visible {
+  position: relative;
+  z-index: 5;
   outline: 3px solid #0B253A !important;
   outline-offset: -3px !important;
-  box-shadow: inset 0 0 0 3px #ffffff !important;
+  box-shadow: inset 0 0 0 6px #ffffff !important;
   border-radius: 12px !important;
 }
 
@@ -2274,8 +2276,23 @@ body .all_services_sec .slider_btn_new .slider_arrow:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
   background-color: #ffffff !important;
+  background-image: none !important;
   box-shadow: 0 0 0 3px #ffffff !important;
   border-radius: 8px !important;
+}
+
+body .slider-sec .slider_arrow:focus-visible svg path,
+body .all_services_sec .slider_btn_new .slider_arrow:focus-visible svg path {
+  stroke: #1C689C !important;
+}
+
+body .slider-sec .slider_arrow:hover {
+  background: #1C689C !important;
+  background-image: none !important;
+}
+
+body .slider-sec .slider_arrow:hover svg path {
+  stroke: #ffffff !important;
 }
 
 body .insurance_box .search-container:focus-within {
@@ -2286,13 +2303,20 @@ body .insurance_box .search-container:focus-within {
 body .few_dental #insurance-search-input:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 5px #ffffff !important;
+}
+
+body .few_dental .search-container button.search-button:hover {
+  background: #164B6E !important;
+  background-color: #164B6E !important;
 }
 
 body .few_dental .search-container button.search-button:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: -3px !important;
-  box-shadow: inset 0 0 0 3px #ffffff !important;
-  background-color: #1C689C !important;
+  box-shadow: inset 0 0 0 6px #ffffff !important;
+  background: #164B6E !important;
+  background-color: #164B6E !important;
 }
 
 body .testimonial_sec .slider_btn .slick_btn:focus-visible {
@@ -2780,4 +2804,34 @@ body .nearby-location-section span.counting-area p {
 
 body .nearby-location-section span.counting-area p::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 32' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 25,32 0,32' fill='%232F622D'/%3E%3C/svg%3E") !important;
+}
+
+/* ============================================================
+ * ADA-100158: LOCATION DENTISTS SLIDER & CONTROL FOCUS STATES
+ * ============================================================ */
+body .sage-dentists-slider button.slick-arrow {
+  position: relative;
+  z-index: 5;
+  border-radius: 8px;
+}
+
+body .sage-dentists-slider button.slick-arrow:hover {
+  background-color: rgba(28, 104, 156, 0.14) !important;
+}
+
+body .sage-dentists-slider button.slick-arrow:focus-visible,
+body .meet-dentists-sec .title_top .slider-arrow button.arrow-common:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+  border-radius: 8px !important;
+}
+
+body .single-location-meet-members .sage-dentists-slider .img_wraper a.img:focus-visible,
+body .dentists-slider .wrapper .img_wraper a.img:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 6px #ffffff !important;
+  border-radius: 10px !important;
 }

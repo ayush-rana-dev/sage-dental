@@ -439,7 +439,7 @@ if ($is_spanish) :
 <?php endif; ?>
 
       <div class="slider_btn">
-        <button class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="Prev Arrow Dentists Sage">
+        <button class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="Previous offer slide">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
             aria-hidden="true">
             <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"
@@ -447,7 +447,7 @@ if ($is_spanish) :
           </svg>
         </button>
 
-        <button class="slider_arrow next_arrow my-carousel__control--next" aria-label="Nect Arrow Dentists Sage">
+        <button class="slider_arrow next_arrow my-carousel__control--next" aria-label="Next offer slide">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
             aria-hidden="true">
             <path d="M1 19.4834L10.2417 10.2417L1 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"
