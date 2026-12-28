@@ -1966,12 +1966,19 @@ body .slider-sec .swiper-slide a .sage-offer-card-label {
   margin-top: 8px;
   padding: 8px 12px;
   border-radius: 8px;
-  background-color: #0B253A;
+  background-color: #1C689C;
+  background: linear-gradient(90deg, #1C689C 0%, #086888 52%, #2F622D 100%);
   color: #ffffff !important;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+body .slider-sec .swiper-slide a:hover .sage-offer-card-label,
+body .slider-sec .swiper-slide a:focus-visible .sage-offer-card-label {
+  background: linear-gradient(90deg, #164B6E 0%, #06526B 52%, #224B21 100%);
 }
 
 body .baner {
@@ -1988,8 +1995,10 @@ body .baner .sage-hero-carousel-bar {
   gap: 10px;
   padding: 6px 10px;
   border-radius: 999px;
-  background-color: rgba(11, 37, 58, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: #1C689C;
+  background: linear-gradient(257.52deg, #1C689C -14.59%, #086888 51.19%, #2F622D 119.25%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 18px rgba(11, 37, 58, 0.22);
   max-width: calc(100vw - 32px);
 }
 
@@ -2348,11 +2357,19 @@ body .sage-motion-toggle-btn {
   margin-top: 10px;
   border-radius: 999px;
   border: 2px solid #ffffff;
-  background-color: #0B253A;
+  background-color: #1C689C;
+  background: linear-gradient(257.52deg, #1C689C -14.59%, #086888 51.19%, #2F622D 119.25%);
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body .sage-motion-toggle-btn:hover {
+  background: #ffffff;
+  color: #1C689C;
+  transform: translateY(-1px);
 }
 
 body .sage-motion-toggle-btn:focus-visible {
@@ -2372,8 +2389,8 @@ body .tips_sec .slider_btn_card button.sage-carousel-toggle {
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
-  border: 2px solid #ffffff;
-  background-color: #0B253A;
+  border: 2px solid #1C689C;
+  background-color: #1C689C;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -2382,6 +2399,7 @@ body .tips_sec .slider_btn_card button.sage-carousel-toggle {
   justify-content: center;
   cursor: pointer;
   line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 body .sage-hero-controls {
@@ -2397,9 +2415,17 @@ body .sage-hero-controls button.sage-carousel-toggle {
   min-width: 36px !important;
   min-height: 36px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  background-color: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
   font-size: 14px !important;
+}
+
+body .sage-hero-controls button:hover {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #1C689C !important;
+  transform: translateY(-1px);
 }
 
 body .sage-logo-controls {
@@ -2410,10 +2436,36 @@ body .sage-logo-controls {
   margin: 16px auto 0;
 }
 
+body .sage-logo-controls button:hover {
+  background-color: #ffffff !important;
+  border-color: #1C689C !important;
+  color: #1C689C !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(28, 104, 156, 0.22);
+}
+
+body .slider-sec .slider_arrow,
+body .slider-sec .slider_btn button.sage-carousel-toggle {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
 body .slider-sec .slider_btn button.sage-carousel-toggle {
   background-color: #ffffff;
   border-color: #1C689C;
   color: #1C689C;
+}
+
+body .slider-sec .slider_arrow:hover,
+body .slider-sec .slider_btn button.sage-carousel-toggle:hover {
+  background-color: #1C689C !important;
+  border-color: #1C689C !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(28, 104, 156, 0.22);
+}
+
+body .slider-sec .slider_arrow:hover svg path {
+  stroke: #ffffff !important;
 }
 
 body .slider_btn.desktop-btn .sage-carousel-toggle,
@@ -2422,6 +2474,21 @@ body .slider_btn.responsive-btn .sage-carousel-toggle {
   height: 60px;
   background: transparent !important;
   border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+body .testimonial_sec .slider_btn .slick_btn:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+body .tips_sec .slider_btn_card .slick_btn {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body .tips_sec .slider_btn_card .slick_btn:hover {
+  background-color: #164B6E !important;
+  transform: translateY(-1px);
 }
 
 body .sage-carousel-controls button:focus-visible,
@@ -2459,10 +2526,21 @@ body .all_services_sec .slider_btn_new {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
 
   body .all_services_sec .slider_btn_new .slider_arrow svg path {
     stroke: #1C689C !important;
+  }
+
+  body .all_services_sec .slider_btn_new .slider_arrow:hover {
+    background-color: #1C689C !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  body .all_services_sec .slider_btn_new .slider_arrow:hover svg path {
+    stroke: #ffffff !important;
   }
 
   body .all_services_sec .mobile-card-wrap .slick-dots {
