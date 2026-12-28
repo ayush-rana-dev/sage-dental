@@ -3353,3 +3353,63 @@ body.page-template-sagecare-savings-template section.disclimer-saving p a {
   color: #002E12 !important;
   text-decoration: underline !important;
 }
+
+/* ============================================================
+ * ADA-100131: SAGECARE SAVINGS HOVER & FOCUS CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:active {
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  background-image: none !important;
+  border-color: #1C689C !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus span,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:active span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg path,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg path,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg path,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg path,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg .cls-1,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg .cls-1,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg .cls-1,
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg .cls-1 {
+  fill: #FFFFFF !important;
+}
+
+body.page-template-sagecare-savings-template .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
+
+body.page-template-sagecare-savings-template section.disclimer-saving p a:hover,
+body.page-template-sagecare-savings-template section.disclimer-saving p a:focus,
+body.page-template-sagecare-savings-template section.disclimer-saving p a:focus-visible {
+  color: #0B253A !important;
+  text-decoration: underline !important;
+}
+
+body.page-template-sagecare-savings-template section.disclimer-saving p a:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+}
