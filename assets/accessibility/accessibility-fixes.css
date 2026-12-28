@@ -1577,3 +1577,65 @@ body #sage-form.book-an-appointmen-new .calendar-section .calendar-legend-item--
   border: 1px dashed #595959 !important;
   color: #333333 !important;
 }
+
+/* ============================================================
+ * ADA-100044: NON-COLOR INDICATORS FOR CALENDAR DATES
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new .calendar-section .fc-daygrid-day-frame {
+  position: relative;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.available-day:not(.selected-day),
+body #sage-form.book-an-appointmen-new .calendar-section .fc-daygrid-day.available-day:not(.selected-day) {
+  background-color: #EAF6EA !important;
+  border: 2px solid #2F622D !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.available-day:not(.selected-day) .fc-daygrid-day-number,
+body #sage-form.book-an-appointmen-new .calendar-section td.available-day:not(.selected-day) a {
+  color: #1F4A1E !important;
+  -webkit-text-fill-color: #1F4A1E !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.available-day:not(.selected-day) .fc-daygrid-day-frame::after {
+  content: "\2713" / "";
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1F4A1E;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.unavailable-day,
+body #sage-form.book-an-appointmen-new .calendar-section .fc-daygrid-day.unavailable-day {
+  background: repeating-linear-gradient(-45deg, #EEEEEE, #EEEEEE 5px, #E0E0E0 5px, #E0E0E0 10px) !important;
+  border: 1px dashed #595959 !important;
+  opacity: 1 !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.unavailable-day .fc-daygrid-day-number,
+body #sage-form.book-an-appointmen-new .calendar-section td.unavailable-day a {
+  color: #595959 !important;
+  -webkit-text-fill-color: #595959 !important;
+  text-decoration: line-through !important;
+  opacity: 1 !important;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.unavailable-day .fc-daygrid-day-frame::after {
+  content: "\00D7" / "";
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #595959;
+}
+
+body #sage-form.book-an-appointmen-new .calendar-section td.selected-day {
+  border: 2px solid #0B253A !important;
+}

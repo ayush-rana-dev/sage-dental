@@ -913,6 +913,55 @@
         });
     }
 
+    function fixBookNowCalendarStates() {
+        const calendar = document.getElementById('fc-calendar');
+        if (!calendar) return;
+
+        calendar.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function(td) {
+            const dayEl = td.querySelector('.fc-daygrid-day-number') || td;
+            const raw = (dayEl.getAttribute('aria-label') || dayEl.getAttribute('title') || td.getAttribute('data-date') || dayEl.textContent || '');
+            const base = raw.replace(/(?:,\s*(?:Selected|Available|Not available))+/gi, '').trim();
+            if (!base) return;
+
+            const isSelected = td.classList.contains('selected-day');
+            const isAvail = td.classList.contains('available-day');
+            const isUnavail = td.classList.contains('unavailable-day');
+
+            let label = base;
+            if (isSelected) {
+                label += ', Selected, Available';
+            } else if (isAvail) {
+                label += ', Available';
+            } else if (isUnavail) {
+                label += ', Not available';
+            }
+
+            if (dayEl.getAttribute('aria-label') !== label) {
+                dayEl.setAttribute('aria-label', label);
+            }
+
+            if (isUnavail) {
+                if (dayEl.getAttribute('aria-disabled') !== 'true') dayEl.setAttribute('aria-disabled', 'true');
+                if (dayEl.getAttribute('tabindex') !== '-1') dayEl.setAttribute('tabindex', '-1');
+            } else if (isAvail) {
+                if (dayEl.hasAttribute('aria-disabled')) dayEl.removeAttribute('aria-disabled');
+                if (dayEl.getAttribute('tabindex') !== '0') dayEl.setAttribute('tabindex', '0');
+                if (!dayEl.getAttribute('role') && dayEl.tagName === 'A' && !dayEl.getAttribute('href')) {
+                    dayEl.setAttribute('role', 'button');
+                }
+                if (dayEl.dataset.calKeyFixed !== 'true') {
+                    dayEl.dataset.calKeyFixed = 'true';
+                    dayEl.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            td.click();
+                        }
+                    });
+                }
+            }
+        });
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -922,6 +971,7 @@
             fixBookNowDecorativeImages();
             fixBookNowCalendarResponsive();
             fixBookNowCalendarLegend();
+            fixBookNowCalendarStates();
         } finally {
             bookNowSyncing = false;
         }
