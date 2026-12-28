@@ -135,18 +135,18 @@ get_header();
 	  <section class="saving-table general-dentistry-savings">
 		<div class="container">
 			  <?php if(!empty($general_dentistry_savings_heading)): ?>
-		  <h2 class="h2"><?php echo $general_dentistry_savings_heading; ?></h2>
+		  <h2 class="h2" id="general-dentistry-savings-heading"><?php echo $general_dentistry_savings_heading; ?></h2>
 		      <?php endif; ?>
 		  <div class="table-responsive">
-			<table class="table table-bordered" style="width:100%; border-collapse: collapse;">
+			<table class="table table-bordered" style="width:100%; border-collapse: collapse;" aria-label="<?php echo esc_attr(trim(wp_strip_all_tags((string) (!empty($general_dentistry_savings_heading) ? $general_dentistry_savings_heading : 'General Dentistry Savings') . ' - ' . (!empty($general_dentistry_savings_sub_left_heading) ? $general_dentistry_savings_sub_left_heading : 'General Dentistry')))); ?>">
 
 			  <thead>
 				<tr>
 				 <?php if(!empty($general_dentistry_savings_sub_left_heading)): ?>
-				  <th style="width:70%;"><?php echo $general_dentistry_savings_sub_left_heading; ?></th>
+				  <th scope="col" style="width:70%;"><?php echo $general_dentistry_savings_sub_left_heading; ?></th>
 				    <?php endif; ?>
 	 			    <?php if(!empty($general_dentistry_savings_right_sub_headng)): ?>
-				  <th style="width:30%;"><?php echo $general_dentistry_savings_right_sub_headng; ?></th>
+				  <th scope="col" style="width:30%;"><?php echo $general_dentistry_savings_right_sub_headng; ?></th>
 				   <?php endif; ?>
 				</tr>
 			  </thead>
@@ -167,14 +167,14 @@ get_header();
 		  </div>
 
 <div class="table-responsive">
-			<table class="table table-bordered" style="width:100%; border-collapse: collapse;">
+			<table class="table table-bordered" style="width:100%; border-collapse: collapse;" aria-label="<?php echo esc_attr(trim(wp_strip_all_tags((string) (!empty($general_dentistry_savings_heading) ? $general_dentistry_savings_heading : 'General Dentistry Savings') . ' - ' . (!empty($second_general_dentistry_savings_left) ? $second_general_dentistry_savings_left : 'Hygiene')))); ?>">
 			  <thead>
 				<tr>
 				<?php if(!empty($second_general_dentistry_savings_left)): ?>
-				  <th style="width:70%;"><?php echo $second_general_dentistry_savings_left; ?></th>
+				  <th scope="col" style="width:70%;"><?php echo $second_general_dentistry_savings_left; ?></th>
 				    <?php endif; ?>
 				    <?php if(!empty($second_general_dentistry_savings_right)): ?>
-				  <th style="width:30%;"><?php echo $second_general_dentistry_savings_right; ?></th>
+				  <th scope="col" style="width:30%;"><?php echo $second_general_dentistry_savings_right; ?></th>
 				     <?php endif; ?>
 				</tr>
 			  </thead>
@@ -207,22 +207,22 @@ get_header();
 	  <section class="saving-table orthodontic-savings">
 		<div class="container">
 			  <?php if(!empty($orthodontic_savings_heading)): ?>
-		  <h2 class="h2"><?php echo $orthodontic_savings_heading; ?></h2>
+		  <h2 class="h2" id="orthodontic-savings-heading"><?php echo $orthodontic_savings_heading; ?></h2>
 		  <?php endif; ?>
 		    <?php if(!empty($orthodontic_savings_description)): ?>
-		  <p class="small-p">
+		  <p class="small-p" id="orthodontic-savings-description">
 			<?php echo $orthodontic_savings_description; ?>
 		  </p>
 		    <?php endif; ?>
 		  <div class="table-responsive">
-			<table class="table table-bordered" style="width:100%; border-collapse: collapse;">
+			<table class="table table-bordered" style="width:100%; border-collapse: collapse;"<?php if(!empty($orthodontic_savings_heading)): ?> aria-labelledby="orthodontic-savings-heading"<?php else: ?> aria-label="Orthodontic Savings"<?php endif; ?><?php if(!empty($orthodontic_savings_description)): ?> aria-describedby="orthodontic-savings-description"<?php endif; ?>>
 			  <thead>
 				<tr>
 				<?php if(!empty($orthodontic_savings_sub_heading_left)): ?>
-				  <th style="width:50%;"><?php echo $orthodontic_savings_sub_heading_left; ?></th>
+				  <th scope="col" style="width:50%;"><?php echo $orthodontic_savings_sub_heading_left; ?></th>
 				      <?php endif; ?>
 				  <?php if(!empty($orthodontic_savings_sub_heading_right_)): ?>
-				  <th style="width:50%;"><?php echo $orthodontic_savings_sub_heading_right_; ?></th>
+				  <th scope="col" style="width:50%;"><?php echo $orthodontic_savings_sub_heading_right_; ?></th>
 				      <?php endif; ?>
 				</tr>
 			  </thead>
