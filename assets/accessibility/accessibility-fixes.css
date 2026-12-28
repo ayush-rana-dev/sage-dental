@@ -2838,6 +2838,16 @@ body .modal.custm-popup .modal-footer a#continueBtn:visited {
   -webkit-text-fill-color: #ffffff !important;
 }
 
+body .modal.custm-popup .modal-footer a#continueBtn span,
+body .modal.custm-popup .modal-footer a#continueBtn:visited span,
+body .modal.custm-popup .modal-footer a#continueBtn:hover span,
+body .modal.custm-popup .modal-footer a#continueBtn:focus span,
+body .modal.custm-popup .modal-footer a#continueBtn:focus-visible span {
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
 body .modal.custm-popup .modal-footer a#continueBtn:hover,
 body .modal.custm-popup .modal-footer a#continueBtn:focus,
 body .modal.custm-popup .modal-footer a#continueBtn:focus-visible {
