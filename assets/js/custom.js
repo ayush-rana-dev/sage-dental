@@ -100,8 +100,13 @@ jQuery(document).ready(function($) {
                 var isCloned = $slide.hasClass('slick-cloned');
                 var isActive = !isCloned && $slide.hasClass('slick-active');
                 $slide.attr('aria-hidden', isActive ? 'false' : 'true');
-                $slide.attr('tabindex', isActive ? '0' : '-1');
+                if (isActive) {
+                    $slide.removeAttr('tabindex');
+                } else {
+                    $slide.attr('tabindex', '-1');
+                }
                 if ('inert' in this) this.inert = !isActive;
+                $slide.find('a, button, input, select, textarea').attr('tabindex', isActive ? '0' : '-1');
                 $slide.find('a, button').attr('tabindex', isActive ? '0' : '-1');
                 if (isCloned) {
                     $slide.find('img').attr('alt', '').attr('aria-hidden', 'true');

@@ -2007,7 +2007,7 @@ body .baner .sage-hero-slide-caption {
 }
 
 @media (max-width: 991px) {
-  body section.baner {
+  body section.baner .container {
     padding-bottom: 72px;
   }
 
@@ -2104,6 +2104,7 @@ body .tabs-sec .content-right-svg-only[hidden] {
 .wave-item.svg-wave-four.blue_svg .wave-btn { top: 86px; }
 .baner div.wave-btn {
   position: absolute;
+  width: max-content;
   font-size: 19px;
   font-weight: 500;
   border: unset;
@@ -2164,6 +2165,67 @@ body .tabs-sec .content-right-svg-only[hidden] {
   .wave-item.svg-wave-three.green_svg div.wave-btn,
   .wave-item.svg-wave-four.blue_svg div.wave-btn { left: -128px; padding: 6px 9px; }
   .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 20px; }
+}
+
+section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { left: -280px; }
+section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { left: -310px; }
+section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { left: -360px; }
+section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { left: -277px; }
+section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn svg { margin-right: 6px; }
+
+@media (max-width: 1580px) {
+  section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { left: -250px; top: 50px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { left: -270px; top: 20px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { left: -310px; top: 72px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { left: -239px; top: 67px; }
+}
+
+@media (max-width: 1365px) {
+  section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 40px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 12px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 62px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 53px; }
+}
+
+@media (max-width: 1199px) {
+  section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 20px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 2px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 37px; }
+  section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 30px; }
+}
+
+html[lang="es-ES"] section.baner .wave-wrapper .wave-item div.wave-btn {
+  left: unset !important;
+  right: 100% !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 1580px) {
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 68px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 70px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 52px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 23px; }
+}
+
+@media (max-width: 1365px) {
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 59px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 61px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 46px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 17px; }
+}
+
+@media (max-width: 1279px) {
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 44px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 48px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 30px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 10px; }
+}
+
+@media (max-width: 1199px) {
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-four.blue_svg div.wave-btn { top: 34px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-three.green_svg div.wave-btn { top: 37px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-one.yellow_svg div.wave-btn { top: 23px; }
+  html[lang="es-ES"] section.baner .wave-wrapper .wave-item.svg-wave-two.white_svg div.wave-btn { top: 6px; }
 }
 
 /* ============================================================

@@ -1523,19 +1523,29 @@
             const label = (link.getAttribute('aria-label') || '').trim();
             const img = link.querySelector('img');
             const imgAlt = img ? (img.getAttribute('alt') || '').trim() : '';
+            const cleanSlug = function(s) {
+                return (s && s.indexOf(' ') === -1 && /[-_]/.test(s)) ? s.replace(/[-_]+/g, ' ').trim() : s;
+            };
             const generic = !label || /^cta click$/i.test(label) || /^learn more$/i.test(label);
+            let finalLabel = cleanSlug(label);
             if (generic) {
                 const better = (imgAlt && !/^cta click$/i.test(imgAlt))
-                    ? imgAlt
+                    ? cleanSlug(imgAlt)
                     : humanizeOfferLabel(link.getAttribute('href'), 'View Sage Dental special offer ' + (i + 1));
-                link.setAttribute('aria-label', better);
-                if (img && (!imgAlt || /^cta click$/i.test(imgAlt))) img.setAttribute('alt', better);
+                finalLabel = better;
+            }
+            if (finalLabel && finalLabel !== label) link.setAttribute('aria-label', finalLabel);
+            if (img && (!imgAlt || /^cta click$/i.test(imgAlt) || imgAlt.indexOf('-') !== -1)) {
+                img.setAttribute('alt', finalLabel || cleanSlug(imgAlt));
             }
             if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
-            if (!link.querySelector('.sage-offer-card-label')) {
+            const existingCap = link.querySelector('.sage-offer-card-label');
+            if (existingCap) {
+                if (finalLabel) existingCap.textContent = finalLabel;
+            } else {
                 const cap = document.createElement('span');
                 cap.className = 'sage-offer-card-label';
-                cap.textContent = link.getAttribute('aria-label') || 'View Special Offer';
+                cap.textContent = finalLabel || 'View Special Offer';
                 link.appendChild(cap);
             }
         });
@@ -1555,7 +1565,7 @@
     }
 
     function fixHomepageImageFunctions() {
-        document.querySelectorAll('.svg-wrap-new svg, .service-page-scroll-sec span.icon-comon svg, .baner .wave-svg, .counter_sec .counter-box img').forEach(function(el) {
+        document.querySelectorAll('.svg-wrap-new svg, .service-page-scroll-sec span.icon-comon svg, .baner .wave-svg, .baner .wave-btn svg, .counter_sec .counter-box img').forEach(function(el) {
             if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
             if (el.tagName === 'IMG' && el.getAttribute('alt') !== '') el.setAttribute('alt', '');
             if (el.tagName.toLowerCase() === 'svg' && el.getAttribute('focusable') !== 'false') el.setAttribute('focusable', 'false');
@@ -1777,13 +1787,11 @@
             btn.id = 'sage-tech-pause-btn';
             btn.className = 'sage-motion-toggle-btn';
             const isPaused = techSlider.dataset.paused === 'true';
-            btn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
             btn.setAttribute('aria-label', isPaused ? 'Start image scroll' : 'Stop image scroll');
             btn.textContent = isPaused ? 'Play' : 'Pause';
             btn.addEventListener('click', function() {
                 const nextPaused = techSlider.dataset.paused !== 'true';
                 techSlider.dataset.paused = nextPaused ? 'true' : 'false';
-                btn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
                 btn.setAttribute('aria-label', nextPaused ? 'Start image scroll' : 'Stop image scroll');
                 btn.textContent = nextPaused ? 'Play' : 'Pause';
             });
@@ -1811,7 +1819,6 @@
             if (toggleBtn && toggleBtn.dataset.wired !== 'true') {
                 toggleBtn.dataset.wired = 'true';
                 const syncHeroToggleUI = function(paused) {
-                    toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
                     toggleBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
                     toggleBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
                     if (statusEl) statusEl.setAttribute('aria-live', paused ? 'polite' : 'off');
@@ -1834,7 +1841,6 @@
                     ctrl.pause();
                     ctrl.setSlide(ctrl.currentIndex - 1);
                     if (toggleBtn) {
-                        toggleBtn.setAttribute('aria-pressed', 'true');
                         toggleBtn.setAttribute('aria-label', 'Start slide rotation');
                         toggleBtn.innerHTML = '&#9654;';
                     }
@@ -1849,7 +1855,6 @@
                     ctrl.pause();
                     ctrl.setSlide(ctrl.currentIndex + 1);
                     if (toggleBtn) {
-                        toggleBtn.setAttribute('aria-pressed', 'true');
                         toggleBtn.setAttribute('aria-label', 'Start slide rotation');
                         toggleBtn.innerHTML = '&#9654;';
                     }
@@ -1882,12 +1887,10 @@
                     if (offersTimer) {
                         clearInterval(offersTimer);
                         offersTimer = null;
-                        offersToggle.setAttribute('aria-pressed', 'false');
                         offersToggle.setAttribute('aria-label', 'Start slide rotation');
                         offersToggle.innerHTML = '&#9654;';
                         if (swWrap) swWrap.setAttribute('aria-live', 'polite');
                     } else {
-                        offersToggle.setAttribute('aria-pressed', 'true');
                         offersToggle.setAttribute('aria-label', 'Stop slide rotation');
                         offersToggle.innerHTML = '&#10074;&#10074;';
                         if (swWrap) swWrap.setAttribute('aria-live', 'off');
@@ -1928,7 +1931,7 @@
                 wrap.className = 'sage-carousel-controls sage-logo-controls';
                 wrap.innerHTML =
                     '<button type="button" class="sage-carousel-prev" aria-label="Previous insurance provider">&#8249;</button>' +
-                    '<button type="button" class="sage-carousel-toggle" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>' +
+                    '<button type="button" class="sage-carousel-toggle" aria-label="Stop slide rotation">&#10074;&#10074;</button>' +
                     '<button type="button" class="sage-carousel-next" aria-label="Next insurance provider">&#8250;</button>';
                 logoSec.appendChild(wrap);
 
@@ -1938,7 +1941,6 @@
                 let paused = !!reduced;
                 if (paused) {
                     try { $(logoSlider).slick('slickPause'); } catch (e) {}
-                    tBtn.setAttribute('aria-pressed', 'true');
                     tBtn.setAttribute('aria-label', 'Start slide rotation');
                     tBtn.innerHTML = '&#9654;';
                     logoSlider.classList.add('sage-motion-paused');
@@ -1949,7 +1951,6 @@
                     paused = !paused;
                     try { $(logoSlider).slick(paused ? 'slickPause' : 'slickPlay'); } catch (e) {}
                     logoSlider.classList.toggle('sage-motion-paused', paused);
-                    tBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
                     tBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
                     tBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
                     if (track) track.setAttribute('aria-live', paused ? 'polite' : 'off');
@@ -1980,7 +1981,6 @@
                 const toggle = document.createElement('button');
                 toggle.type = 'button';
                 toggle.className = 'slick_btn sage-carousel-toggle';
-                toggle.setAttribute('aria-pressed', reduced ? 'true' : 'false');
                 toggle.setAttribute('aria-label', reduced ? 'Start slide rotation' : 'Stop slide rotation');
                 toggle.innerHTML = reduced ? '&#9654;' : '&#10074;&#10074;';
                 if (reduced) { try { $(testSlider).slick('slickPause'); } catch (e) {} }
@@ -1988,7 +1988,6 @@
                     const nowPaused = toggle.getAttribute('aria-label') === 'Stop slide rotation';
                     try { $(testSlider).slick(nowPaused ? 'slickPause' : 'slickPlay'); } catch (e) {}
                     testSec.querySelectorAll('.sage-carousel-toggle').forEach(function(b) {
-                        b.setAttribute('aria-pressed', nowPaused ? 'true' : 'false');
                         b.setAttribute('aria-label', nowPaused ? 'Start slide rotation' : 'Stop slide rotation');
                         b.innerHTML = nowPaused ? '&#9654;' : '&#10074;&#10074;';
                     });
@@ -2016,7 +2015,6 @@
                 const toggle = document.createElement('button');
                 toggle.type = 'button';
                 toggle.className = 'slick_btn sage-carousel-toggle';
-                toggle.setAttribute('aria-pressed', 'false');
                 toggle.setAttribute('aria-label', 'Start slide rotation');
                 toggle.innerHTML = '&#9654;';
                 let tipTimer = null;
@@ -2025,12 +2023,10 @@
                     if (tipTimer) {
                         clearInterval(tipTimer);
                         tipTimer = null;
-                        toggle.setAttribute('aria-pressed', 'false');
                         toggle.setAttribute('aria-label', 'Start slide rotation');
                         toggle.innerHTML = '&#9654;';
                         if (wrapEl) wrapEl.setAttribute('aria-live', 'polite');
                     } else {
-                        toggle.setAttribute('aria-pressed', 'true');
                         toggle.setAttribute('aria-label', 'Stop slide rotation');
                         toggle.innerHTML = '&#10074;&#10074;';
                         if (wrapEl) wrapEl.setAttribute('aria-live', 'off');
@@ -2078,14 +2074,12 @@
                 let mPaused = !!reduced;
                 if (mPaused) {
                     try { $(mobileWrap).slick('slickPause'); } catch (e) {}
-                    mobileToggle.setAttribute('aria-pressed', 'true');
                     mobileToggle.setAttribute('aria-label', 'Start slide rotation');
                     mobileToggle.innerHTML = '&#9654;';
                 }
                 mobileToggle.addEventListener('click', function() {
                     mPaused = !mPaused;
                     try { $(mobileWrap).slick(mPaused ? 'slickPause' : 'slickPlay'); } catch (e) {}
-                    mobileToggle.setAttribute('aria-pressed', mPaused ? 'true' : 'false');
                     mobileToggle.setAttribute('aria-label', mPaused ? 'Start slide rotation' : 'Stop slide rotation');
                     mobileToggle.innerHTML = mPaused ? '&#9654;' : '&#10074;&#10074;';
                 });

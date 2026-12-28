@@ -32,7 +32,7 @@
       <?php endif; ?>
       <div class="btn-wpper">
            <?php if (!empty($banner_cta_link['url']) && !empty($banner_cta_link['title'])): ?>
-        <a class="animate-btn-main" aria-label="<?php echo $banner_cta_link['title']; ?>" href="<?php echo $banner_cta_link['url']; ?>" aria-label="<?php echo $banner_cta_link['title']; ?>">
+        <a class="animate-btn-main" aria-label="<?php echo esc_attr($banner_cta_link['title']); ?>" href="<?php echo esc_url($banner_cta_link['url']); ?>">
           <span class="text"><?php echo $banner_cta_link['title']; ?></span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +53,7 @@
   <span id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_name ?: "Smile In All Life's Moments"); ?></span>
   <div class="sage-carousel-controls sage-hero-controls" aria-label="Highlight slide controls">
     <button type="button" class="sage-carousel-prev" data-hero-prev="true" aria-label="Previous highlight">&#8249;</button>
-    <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>
+    <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation">&#10074;&#10074;</button>
     <button type="button" class="sage-carousel-next" data-hero-next="true" aria-label="Next highlight">&#8250;</button>
   </div>
   <div id="sage-hero-slide-status" class="sage-sr-only" aria-live="off" aria-atomic="false">Highlight 1 of 4</div>
@@ -1326,9 +1326,13 @@ $offer_heading = $offer_box_group['offer_heading'];
             $raw_title = trim((string)($offer_box_image['title'] ?? ''));
             $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
             if (!$is_generic_alt) {
-                $offer_label = $raw_alt;
+                $offer_label = (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt))
+                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_alt)))
+                    : $raw_alt;
             } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
-                $offer_label = $raw_title;
+                $offer_label = (strpos($raw_title, ' ') === false && preg_match('/[-_]/', $raw_title))
+                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_title)))
+                    : $raw_title;
             } else {
                 $slug = basename(parse_url($offer_box_link, PHP_URL_PATH) ?: '');
                 $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
