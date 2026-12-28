@@ -396,7 +396,7 @@ if ($section && !empty($section['scroll_rows'])) :
                     <?php endif; ?>
                     <?php if (!empty($confidence_cta_link) && !empty($confidence_cta_text)): ?>
                     <div class="btn-wpper">
-            <a href="<?php echo $confidence_cta_link; ?>" class="animate-btn-main" aria-label="<?php echo $confidence_heading; ?>"> <span class="text"><?php echo $confidence_cta_text; ?><span> <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+            <a href="<?php echo esc_url($confidence_cta_link); ?>" class="animate-btn-main" aria-label="<?php echo esc_attr($confidence_cta_text); ?>"><span class="text"><?php echo esc_html($confidence_cta_text); ?></span> <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg></a>
             </div>
@@ -436,7 +436,7 @@ if ($section && !empty($section['scroll_rows'])) :
                     <?php endif; ?>
                     <?php if (!empty($brighter_cta_link) && !empty($brighter_cta_text)): ?>
                     <div class="btn-wpper">
-            <a href="<?php echo $brighter_cta_link; ?>" class="animate-btn-main" aria-label="<?php echo $brighter_heading; ?>"><span class="text"><?php echo $brighter_cta_text; ?></span> <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+            <a href="<?php echo esc_url($brighter_cta_link); ?>" class="animate-btn-main" aria-label="<?php echo esc_attr($brighter_cta_text); ?>"><span class="text"><?php echo esc_html($brighter_cta_text); ?></span> <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg></a>
             </div>
