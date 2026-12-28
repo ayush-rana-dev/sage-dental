@@ -1070,6 +1070,73 @@
         }
     }
 
+    function syncTimeSlotsState(container) {
+        const slots = Array.from(container.querySelectorAll('.time-slot'));
+        if (!slots.length) return;
+        let selectedIdx = slots.findIndex(function(s) { return s.classList.contains('selected'); });
+        const focusIdx = selectedIdx >= 0 ? selectedIdx : 0;
+
+        slots.forEach(function(slot, idx) {
+            if (slot.getAttribute('role') !== 'radio') slot.setAttribute('role', 'radio');
+            if (slot.hasAttribute('aria-selected')) slot.removeAttribute('aria-selected');
+            const checked = idx === selectedIdx ? 'true' : 'false';
+            if (slot.getAttribute('aria-checked') !== checked) slot.setAttribute('aria-checked', checked);
+            const tab = idx === focusIdx ? '0' : '-1';
+            if (slot.getAttribute('tabindex') !== tab) slot.setAttribute('tabindex', tab);
+        });
+    }
+
+    function fixBookNowTimeRadioGroup() {
+        const group = document.getElementById('time-slots');
+        if (!group) return;
+
+        if (group.getAttribute('role') !== 'radiogroup') group.setAttribute('role', 'radiogroup');
+        const label = document.getElementById('time-label') ||
+            (group.parentElement ? group.parentElement.querySelector('label') : null);
+        if (label) {
+            if (!label.id) label.id = 'time-label';
+            if (group.getAttribute('aria-labelledby') !== label.id) group.setAttribute('aria-labelledby', label.id);
+            if (group.hasAttribute('aria-label')) group.removeAttribute('aria-label');
+        }
+
+        syncTimeSlotsState(group);
+
+        if (group.dataset.radioGroupFixed !== 'true') {
+            group.dataset.radioGroupFixed = 'true';
+            group.addEventListener('click', function() {
+                setTimeout(function() { syncTimeSlotsState(group); }, 0);
+            });
+            group.addEventListener('keydown', function(e) {
+                const slots = Array.from(group.querySelectorAll('.time-slot'));
+                if (!slots.length) return;
+                const current = e.target.closest('.time-slot');
+                if (!current) return;
+                const idx = slots.indexOf(current);
+                if (idx === -1) return;
+
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    nextIdx = (idx + 1) % slots.length;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    nextIdx = (idx - 1 + slots.length) % slots.length;
+                } else if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    current.click();
+                    return;
+                }
+
+                if (nextIdx >= 0) {
+                    e.preventDefault();
+                    const target = slots[nextIdx];
+                    syncTimeSlotsState(group);
+                    target.setAttribute('tabindex', '0');
+                    target.focus();
+                    target.click();
+                }
+            });
+        }
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
@@ -1081,6 +1148,7 @@
             fixBookNowCalendarLegend();
             fixBookNowCalendarStates();
             fixBookNowDateAccessibleName();
+            fixBookNowTimeRadioGroup();
         } finally {
             bookNowSyncing = false;
         }

@@ -1639,3 +1639,16 @@ body #sage-form.book-an-appointmen-new .calendar-section td.unavailable-day .fc-
 body #sage-form.book-an-appointmen-new .calendar-section td.selected-day {
   border: 2px solid #0B253A !important;
 }
+
+/* ============================================================
+ * ADA-100045: APPOINTMENT TIME RADIO GROUP FOCUS & CONTRAST
+ * ============================================================ */
+body #sage-form.book-an-appointmen-new #time-slots .time-slot:not(.selected) {
+  color: #1A1A1A !important;
+}
+
+body #sage-form.book-an-appointmen-new #time-slots .time-slot:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
