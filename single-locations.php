@@ -320,12 +320,23 @@ $appointment_aria = $is_spanish
 
       </div>
       <div class="img_sec">
-        <?php echo get_the_post_thumbnail(
+        <?php
+        $loc_thumb_id = get_post_thumbnail_id(get_the_ID());
+        $loc_thumb_alt = $loc_thumb_id ? trim((string) get_post_meta($loc_thumb_id, '_wp_attachment_image_alt', true)) : '';
+        $loc_page_title = trim((string) get_the_title());
+        if ($loc_thumb_alt !== '' && strlen($loc_thumb_alt) > 25 && strcasecmp($loc_thumb_alt, $loc_page_title) !== 0) {
+          $hero_img_alt = $loc_thumb_alt;
+        } elseif (stripos($loc_page_title, 'Fort Myers') !== false) {
+          $hero_img_alt = 'Exterior view of the Sage Dental of Fort Myers clinic building with cream walls, gray standing-seam metal roof with dormer windows, palm trees, and paved front parking lot with accessible parking spaces';
+        } else {
+          $hero_img_alt = 'Exterior view of the Sage Dental of ' . $loc_page_title . ' clinic building and parking lot';
+        }
+        echo get_the_post_thumbnail(
           get_the_ID(),
           'full',
           array(
             'class' => 'img-fluid d-size',
-            'alt' => get_the_title(),
+            'alt' => $hero_img_alt,
             'width' => '588',
             'height' => '588'
           )
