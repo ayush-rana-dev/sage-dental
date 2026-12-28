@@ -64,7 +64,7 @@
         
   <!-- SVG 1 -->
   <div class="wave-item svg-wave-one yellow_svg" data-color="#EBE59A">
-    <button class="wave-btn" aria-label="Smile In All Life's Moments" role="button"><span class=""><?php echo $first_slide_name; ?></span></button>
+    <div class="wave-btn" aria-hidden="true"><span class=""><?php echo $first_slide_name; ?></span></div>
     <svg class="wave-svg" viewBox="0 0 1197 105" aria-hidden="true">
       <path class="wave-path"
         d="M1196.6 86.1834C1178.89 79.8522 1118.07 53.1927 1073 35.75C1043.43 24.3064 988.5 0.75 906.5 0.75C869.333 0.916667 812.032 0.75 710 49.75C674.333 67.75 586.9 103.75 522.5 103.75C482.467 103.75 425.6 95.15 354 62.75C324.5 47.75 267.821 17.75 206.5 17.75C165.367 17.75 92.4 31.15 4 84.75"
@@ -75,7 +75,7 @@
 
   <!-- SVG 2 -->
   <div class="wave-item svg-wave-two white_svg" data-color="#C7D7EB">
-    <button class="wave-btn" aria-label="Convenient Locations Near You" role="button"><span class=""><?php echo $second_slide_name; ?></span></button>
+    <div class="wave-btn" aria-hidden="true"><span class=""><?php echo $second_slide_name; ?></span></div>
     <svg class="wave-svg" viewBox="0 0 1027 87" aria-hidden="true">
       <path class="wave-path"
         d="M1025.86 85.2941C1010.03 80.4608 965.061 65.1941 911.861 42.7941C866.361 19.9608 740.261 -18.2059 599.861 11.7941C484.168 42.7941 465 85.2941 282 42.7941C216.667 25.0093 121.6 0.110565 4 42.7941"
@@ -86,7 +86,7 @@
 
   <!-- SVG 3 -->
   <div class="wave-item svg-wave-three green_svg" data-color="#6CAA43">
-    <button class="wave-btn" aria-label="Appointments Around Your Schedule" role="button"><span class=""><?php echo $third_slide_name; ?></span></button>
+    <div class="wave-btn" aria-hidden="true"><span class=""><?php echo $third_slide_name; ?></span></div>
     <svg class="wave-svg" viewBox="0 0 1214 130" aria-hidden="true">
       <path class="wave-path"
         d="M1213.69 2.90634C1166.12 -2.37875 1150.86 -0.236057 1049.42 35.9063C997.135 54.5333 880.287 90.7607 803.751 79.9063C581.692 56.7621 490.816 -15.2379 273.971 79.9063C217.381 107.24 97.473 155.371 4 111.371"
@@ -97,7 +97,7 @@
 
   <!-- SVG 4 -->
   <div class="wave-item svg-wave-four blue_svg" data-color="#257CE1">
-    <button class="wave-btn" aria-label="Advanced Care & Solutions" role="button"><span class=""><?php echo $forth_slide_name; ?></span></button>
+    <div class="wave-btn" aria-hidden="true"><span class=""><?php echo $forth_slide_name; ?></span></div>
     <svg class="wave-svg" viewBox="0 0 1008 92" aria-hidden="true">
       <path class="wave-path"
         d="M1007 1.44742C974.584 7.90682 946.059 19.1708 846.117 44.4433C743.58 70.3724 645.167 81.2744 525.312 43.1848C446.089 20.4947 313.642 -39.7453 142.642 43.1848C64.9641 80.8564 80.7732 79.46 5 88.4291"

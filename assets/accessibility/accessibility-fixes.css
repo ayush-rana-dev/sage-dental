@@ -2062,3 +2062,47 @@ body .tabs-sec .sage-wheel-tab[aria-selected="true"] {
 body .tabs-sec .content-right-svg-only[hidden] {
   display: none !important;
 }
+
+/* ============================================================
+ * ADA-100037: WAVE-BTN PARITY WHEN RENDERED AS NON-BUTTON DIV
+ * ============================================================ */
+.wave-item.svg-wave-one.yellow_svg .wave-btn,
+.wave-item.svg-wave-two.white_svg .wave-btn,
+.wave-item.svg-wave-three.green_svg .wave-btn,
+.wave-item.svg-wave-four.blue_svg .wave-btn {
+  top: 65px;
+  left: -187px;
+}
+.wave-item.svg-wave-two.white_svg .wave-btn { top: 28px; }
+.wave-item.svg-wave-three.green_svg .wave-btn { top: 91px; }
+.wave-item.svg-wave-four.blue_svg .wave-btn { top: 86px; }
+.baner div.wave-btn {
+  font-size: 19px;
+  font-weight: 500;
+  border: unset;
+  outline: unset;
+  border-radius: 6px !important;
+  color: #fff;
+  margin-right: 0;
+  padding: 8px 15px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.baner div.wave-btn::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translate(0, -50%);
+  border: 10px solid transparent;
+}
+.yellow_svg div.wave-btn { border-right: 4px solid #EBE59A; background-color: hsl(56deg 67% 76% / 30%); }
+.yellow_svg div.wave-btn::after { border-left: 10px solid #EBE59A; }
+.white_svg div.wave-btn { border-right: 4px solid #C7D7EB; background-color: hsl(213deg 47% 85% / 30%); }
+.white_svg div.wave-btn::after { border-left: 10px solid #C7D7EB; }
+.green_svg div.wave-btn { border-right: 4px solid #6CAA43; background-color: hsl(96deg 43% 46% / 30%); }
+.green_svg div.wave-btn::after { border-left: 10px solid #6CAA43; }
+.blue_svg div.wave-btn { border-right: 4px solid #257CE1; background-color: hsl(212deg 76% 51% / 30%); }
+.blue_svg div.wave-btn::after { border-left: 10px solid #257CE1; }

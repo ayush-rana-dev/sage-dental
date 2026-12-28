@@ -1683,6 +1683,22 @@
                 btn.addEventListener('click', function() {
                     syncWheelTabsState(idx);
                 });
+                btn.addEventListener('keydown', function(e) {
+                    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+                    const cur = tabs.indexOf(btn);
+                    if (cur === -1) return;
+                    let next = -1;
+                    if (e.key === 'ArrowRight') next = (cur + 1) % tabs.length;
+                    else if (e.key === 'ArrowLeft') next = (cur - 1 + tabs.length) % tabs.length;
+                    else if (e.key === 'Home') next = 0;
+                    else if (e.key === 'End') next = tabs.length - 1;
+                    if (next >= 0) {
+                        e.preventDefault();
+                        const target = tabs[next];
+                        syncWheelTabsState(target.getAttribute('data-index'));
+                        target.focus();
+                    }
+                });
                 tablist.appendChild(btn);
             });
 
