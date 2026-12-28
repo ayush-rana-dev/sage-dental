@@ -1934,17 +1934,31 @@
             if (logoSec.getAttribute('aria-roledescription') !== 'carousel') logoSec.setAttribute('aria-roledescription', 'carousel');
             if (!logoSec.getAttribute('aria-label')) logoSec.setAttribute('aria-label', 'Accepted dental insurance providers');
 
-            const track = logoSlider.querySelector('.slick-track');
-            if (track) {
-                track.setAttribute('aria-atomic', 'false');
-                if (!track.hasAttribute('aria-live')) track.setAttribute('aria-live', reduced ? 'polite' : 'off');
+            const getTrack = function() { return logoSlider.querySelector('.slick-track'); };
+            const initTrack = getTrack();
+            if (initTrack) {
+                initTrack.setAttribute('aria-atomic', 'false');
+                if (!initTrack.hasAttribute('aria-live')) initTrack.setAttribute('aria-live', reduced ? 'polite' : 'off');
             }
             if ($) {
-                $(logoSlider).off('init.sageLogoA11y reInit.sageLogoA11y afterChange.sageLogoA11y setPosition.sageLogoA11y')
+                const $lsInit = $(logoSlider);
+                $lsInit.off('init.sageLogoA11y reInit.sageLogoA11y afterChange.sageLogoA11y setPosition.sageLogoA11y')
                     .on('init.sageLogoA11y reInit.sageLogoA11y afterChange.sageLogoA11y setPosition.sageLogoA11y', function() {
                         fixHomepageImageFunctions();
                     });
+                try {
+                    const sInit = $lsInit.slick('getSlick');
+                    const realCount = logoSlider.querySelectorAll('.slick-slide:not(.slick-cloned)').length;
+                    if (sInit && realCount > 1 && sInit.options && sInit.options.slidesToShow >= realCount) {
+                        const fitShow = Math.max(1, realCount - 1);
+                        if (!sInit.activeBreakpoint && sInit.originalSettings) {
+                            sInit.originalSettings.slidesToShow = fitShow;
+                        }
+                        $lsInit.slick('slickSetOption', 'slidesToShow', fitShow, true);
+                    }
+                } catch (e) {}
             }
+            fixHomepageImageFunctions();
             const realLogos = Array.from(logoSlider.querySelectorAll('.slick-slide:not(.slick-cloned)'));
             realLogos.forEach(function(slide, i) {
                 if (slide.getAttribute('role') !== 'group') slide.setAttribute('role', 'group');
@@ -1955,7 +1969,7 @@
                 if (slide.getAttribute('aria-label') !== label) slide.setAttribute('aria-label', label);
             });
 
-            if (!logoSec.querySelector('.sage-logo-controls') && $) {
+            if (!logoSec.querySelector('.sage-logo-controls') && $ && realLogos.length > 1) {
                 const wrap = document.createElement('div');
                 wrap.className = 'sage-carousel-controls sage-logo-controls';
                 wrap.innerHTML =
@@ -1968,77 +1982,96 @@
                 const tBtn = wrap.querySelector('.sage-carousel-toggle');
                 const nBtn = wrap.querySelector('.sage-carousel-next');
                 let paused = !!reduced;
+                let stepTimer = null;
                 const pauseLogoSlider = function() {
                     const $ls = $(logoSlider);
                     const sObj = $ls.slick('getSlick');
+                    const trk = getTrack();
                     $ls.slick('slickPause');
                     if (sObj) sObj.animating = false;
-                    if (track) {
-                        track.style.transform = window.getComputedStyle(track).transform;
-                        track.style.transition = 'none';
+                    if (trk) {
+                        trk.style.transform = window.getComputedStyle(trk).transform;
+                        trk.style.transition = 'none';
                     }
                     logoSlider.classList.add('sage-motion-paused');
                 };
                 const stepLogoSlider = function(dir) {
                     try {
+                        if (stepTimer) clearTimeout(stepTimer);
                         const $ls = $(logoSlider);
                         const sObj = $ls.slick('getSlick');
+                        const trk = getTrack();
+                        $ls.slick('slickPause');
                         if (sObj) {
                             sObj.animating = false;
                             if (sObj.options) {
-                                sObj.options.speed = paused ? 0 : 250;
+                                sObj.options.speed = 300;
                                 sObj.options.cssEase = 'ease';
                             }
                         }
-                        if (track) {
-                            track.style.transition = '';
-                            track.style.transform = '';
+                        if (trk) {
+                            trk.style.transition = '';
                         }
                         $ls.slick(dir < 0 ? 'slickPrev' : 'slickNext');
-                        if (sObj) sObj.animating = false;
-                        if (paused) {
-                            $ls.slick('slickPause');
-                            logoSlider.classList.add('sage-motion-paused');
-                        } else if (sObj && sObj.options) {
-                            setTimeout(function() {
-                                if (!paused && sObj.options) {
-                                    sObj.options.speed = 7000;
-                                    sObj.options.cssEase = 'linear';
+                        stepTimer = setTimeout(function() {
+                            const sCur = $ls.slick('getSlick');
+                            if (sCur) sCur.animating = false;
+                            if (paused) {
+                                pauseLogoSlider();
+                            } else {
+                                if (sCur && sCur.options) {
+                                    sCur.options.speed = 7000;
+                                    sCur.options.cssEase = 'linear';
                                 }
-                            }, 280);
-                        }
+                                logoSlider.classList.remove('sage-motion-paused');
+                                $ls.slick('slickPlay');
+                            }
+                        }, 320);
                     } catch (e) {}
                 };
                 if (paused) {
                     try { pauseLogoSlider(); } catch (e) {}
                     tBtn.setAttribute('aria-label', 'Start slide rotation');
                     tBtn.innerHTML = '&#9654;';
+                } else {
+                    try {
+                        const $lsStart = $(logoSlider);
+                        const sStart = $lsStart.slick('getSlick');
+                        if (sStart) sStart.animating = false;
+                        $lsStart.slick('slickPlay');
+                    } catch (e) {}
                 }
                 pBtn.addEventListener('click', function() { stepLogoSlider(-1); });
                 nBtn.addEventListener('click', function() { stepLogoSlider(1); });
                 tBtn.addEventListener('click', function() {
                     paused = !paused;
+                    if (stepTimer) clearTimeout(stepTimer);
                     try {
                         const $ls = $(logoSlider);
                         const sObj = $ls.slick('getSlick');
+                        const trk = getTrack();
                         if (paused) {
                             pauseLogoSlider();
                         } else {
-                            if (sObj && sObj.options) {
-                                sObj.options.speed = 7000;
-                                sObj.options.cssEase = 'linear';
+                            if (sObj) {
+                                sObj.animating = false;
+                                sObj.paused = false;
+                                if (sObj.options) {
+                                    sObj.options.speed = 7000;
+                                    sObj.options.cssEase = 'linear';
+                                }
                             }
-                            if (track) {
-                                track.style.transition = '';
-                                track.style.transform = '';
+                            if (trk) {
+                                trk.style.transition = '';
+                                trk.style.transform = '';
                             }
                             logoSlider.classList.remove('sage-motion-paused');
                             $ls.slick('slickPlay');
                         }
+                        if (trk) trk.setAttribute('aria-live', paused ? 'polite' : 'off');
                     } catch (e) {}
                     tBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
                     tBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
-                    if (track) track.setAttribute('aria-live', paused ? 'polite' : 'off');
                 });
             }
         }
