@@ -1237,13 +1237,18 @@
 
                 setTimeout(function() {
                     syncBookNowStepState();
+                    if (typeof enhanceBookNowErrorSuggestionsAfterSubmit === 'function') {
+                        enhanceBookNowErrorSuggestionsAfterSubmit();
+                    }
                     const seen = new Set();
                     const msgs = [];
-                    form.querySelectorAll('.field-error-message, #step2-error-message, #error-message, .error-message, #form-error-message').forEach(function(el) {
-                        if (el.id === 'sage-status-alert') return;
+                    form.querySelectorAll('.field-error-message, #step2-error-message, #error-message, .error-message, #form-error-message, #guarantor-error-message').forEach(function(el) {
+                        if (el.id === 'sage-status-alert' || el.offsetParent === null) return;
                         const st = window.getComputedStyle(el);
                         if (st.display === 'none' || st.visibility === 'hidden') return;
-                        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                        const clone = el.cloneNode(true);
+                        clone.querySelectorAll('br').forEach(function(br) { br.replaceWith('. '); });
+                        const txt = (clone.textContent || '').replace(/\s+/g, ' ').replace(/\.{2,}/g, '.').trim();
                         if (txt && !seen.has(txt)) {
                             seen.add(txt);
                             msgs.push(txt);
@@ -1253,7 +1258,7 @@
                     alertEl.textContent = '';
                     if (msgs.length) {
                         setTimeout(function() {
-                            alertEl.textContent = 'Error: ' + msgs.join('. ');
+                            alertEl.textContent = 'Error: ' + msgs.join(' ');
                         }, 40);
                     }
                 }, 60);
@@ -1261,6 +1266,153 @@
         }
 
         return alertEl;
+    }
+
+    const BOOK_NOW_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function validateBookNowDobValue(val) {
+        const raw = (val || '').trim();
+        if (!raw) return 'Please enter your Date of Birth in MM/DD/YYYY format (e.g., 05/20/1990).';
+        const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(raw);
+        if (!m) {
+            return 'Entered Date of Birth is not allowed. Enter a valid date between 01/01/1900 and today in MM/DD/YYYY format (e.g., 05/20/1990).';
+        }
+        const month = parseInt(m[1], 10);
+        const day = parseInt(m[2], 10);
+        const year = parseInt(m[3], 10);
+        const dt = new Date(year, month - 1, day);
+        const now = new Date();
+        now.setHours(23, 59, 59, 999);
+        const validCalendar = dt.getFullYear() === year && dt.getMonth() === month - 1 && dt.getDate() === day;
+        if (year < 1900 || !validCalendar || dt > now) {
+            return 'Entered Date of Birth is not allowed. Valid dates are between 01/01/1900 and today in MM/DD/YYYY format (e.g., 05/20/1990).';
+        }
+        return '';
+    }
+
+    function setFieldSuggestionError(inputEl, message) {
+        if (!inputEl) return;
+        const container = inputEl.closest('.form-group, .checkbox-group, div') || inputEl.parentElement;
+        if (!container) return;
+        let err = container.querySelector('.field-error-message');
+        if (!message) {
+            inputEl.setAttribute('aria-invalid', 'false');
+            inputEl.style.borderColor = '';
+            if (err) err.remove();
+            return;
+        }
+        if (!err) {
+            err = document.createElement('div');
+            err.className = 'field-error-message';
+            container.appendChild(err);
+        }
+        if (!err.id) err.id = 'error-' + (inputEl.id || 'field') + '-a11y';
+        err.textContent = message;
+        inputEl.setAttribute('aria-invalid', 'true');
+        inputEl.setAttribute('aria-describedby', err.id);
+        inputEl.style.borderColor = '#B71C1C';
+    }
+
+    function enhanceBookNowErrorSuggestionsAfterSubmit() {
+        const dobInputs = ['dob', 'guarantor_dob'].map(function(id) { return document.getElementById(id); }).filter(Boolean);
+        dobInputs.forEach(function(inp) {
+            if (inp.offsetParent === null) return;
+            const errMsg = validateBookNowDobValue(inp.value);
+            const container = inp.closest('.form-group, div') || inp.parentElement;
+            const existing = container ? container.querySelector('.field-error-message') : null;
+            if (errMsg && (existing || inp.value.trim())) {
+                setFieldSuggestionError(inp, errMsg);
+            }
+        });
+
+        ['email', 'guarantor_email'].forEach(function(id) {
+            const inp = document.getElementById(id);
+            if (!inp || inp.offsetParent === null) return;
+            const val = inp.value.trim();
+            const container = inp.closest('.form-group, div') || inp.parentElement;
+            const existing = container ? container.querySelector('.field-error-message') : null;
+            if (val && !BOOK_NOW_EMAIL_RE.test(val)) {
+                setFieldSuggestionError(inp, 'Please enter a valid email address. For example: example@gmail.com.');
+            } else if (existing && !/example@/i.test(existing.textContent)) {
+                existing.textContent = 'Please enter a valid email address. For example: example@gmail.com.';
+            }
+        });
+
+        const gErr = document.getElementById('guarantor-error-message');
+        const gForm = document.getElementById('guarantor-form');
+        if (gErr && gForm && window.getComputedStyle(gErr).display !== 'none') {
+            if (gErr.getAttribute('role') !== 'alert') gErr.setAttribute('role', 'alert');
+            if (gErr.getAttribute('aria-live') !== 'assertive') gErr.setAttribute('aria-live', 'assertive');
+            gForm.querySelectorAll('input').forEach(function(inp) {
+                if (inp.offsetParent === null || inp.type === 'hidden' || inp.type === 'button' || inp.type === 'submit') return;
+                if (inp.id === 'guarantor_email' && inp.value.trim() && !BOOK_NOW_EMAIL_RE.test(inp.value.trim())) {
+                    setFieldSuggestionError(inp, 'Please enter a valid email address. For example: example@gmail.com.');
+                } else if (inp.id === 'guarantor_dob') {
+                    const dobErr = validateBookNowDobValue(inp.value);
+                    if (dobErr) setFieldSuggestionError(inp, dobErr);
+                } else if (inp.style.borderColor === 'red' || inp.style.borderColor === 'rgb(255, 0, 0)') {
+                    setFieldSuggestionError(inp, 'Please complete this required field correctly.');
+                }
+            });
+            const parts = [];
+            gForm.querySelectorAll('.field-error-message').forEach(function(el) {
+                const t = (el.textContent || '').trim();
+                if (t && parts.indexOf(t) === -1) parts.push(t);
+            });
+            if (parts.length) gErr.textContent = parts.join(' ');
+        }
+    }
+
+    function enhanceBookNowErrorSuggestions() {
+        const form = document.getElementById('sage-form');
+        if (!form || form.dataset.errorSuggestFixed === 'true') return;
+        form.dataset.errorSuggestFixed = 'true';
+
+        form.addEventListener('blur', function(e) {
+            const target = e.target;
+            if (!target) return;
+            if (target.id === 'email' || target.id === 'guarantor_email') {
+                const v = target.value.trim();
+                if (v && !BOOK_NOW_EMAIL_RE.test(v)) {
+                    setFieldSuggestionError(target, 'Please enter a valid email address. For example: example@gmail.com.');
+                } else if (v) {
+                    setFieldSuggestionError(target, '');
+                }
+            } else if (target.id === 'dob' || target.id === 'guarantor_dob') {
+                const v = target.value.trim();
+                if (v) {
+                    setFieldSuggestionError(target, validateBookNowDobValue(v));
+                }
+            }
+        }, true);
+
+        form.addEventListener('click', function(e) {
+            const btn = e.target.closest('#check-availability, #submit-guarantor');
+            if (!btn) return;
+            const isGuarantor = btn.id === 'submit-guarantor';
+            const dobInput = document.getElementById(isGuarantor ? 'guarantor_dob' : 'dob');
+            if (dobInput && dobInput.offsetParent !== null) {
+                const raw = dobInput.value.trim();
+                const matchesPluginRegex = /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/(19|20)\d\d$/.test(raw);
+                const err = validateBookNowDobValue(raw);
+                if (err && matchesPluginRegex) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    setFieldSuggestionError(dobInput, err);
+                    const sumEl = document.getElementById(isGuarantor ? 'guarantor-error-message' : 'form-error-message');
+                    if (sumEl) {
+                        sumEl.style.display = 'block';
+                        if (isGuarantor) sumEl.textContent = err;
+                    }
+                    const alertEl = document.getElementById('sage-status-alert');
+                    if (alertEl) {
+                        alertEl.textContent = '';
+                        setTimeout(function() { alertEl.textContent = 'Error: ' + err; }, 40);
+                    }
+                    dobInput.focus();
+                }
+            }
+        }, true);
     }
 
     function initBookNowAccessibility() {
@@ -1277,6 +1429,7 @@
             fixBookNowTimeRadioGroup();
             syncBookNowStepState();
             ensureBookNowStatusAlert();
+            enhanceBookNowErrorSuggestions();
         } finally {
             bookNowSyncing = false;
         }
