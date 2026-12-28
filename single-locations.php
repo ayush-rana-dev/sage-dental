@@ -366,10 +366,10 @@ $offers_heading = $is_spanish
     : get_field('location_title', $id) . ' - New Patient Offers';
 ?>
 
-<h2 class="h2" tabindex="0">
+<h2 id="sage-location-offers-heading" class="h2" tabindex="0">
     <?php echo esc_html($offers_heading); ?>
 </h2>
-    <div class="slider-wrpper swiper my-carousel__swiper">
+    <div class="slider-wrpper swiper my-carousel__swiper" role="region" aria-roledescription="carousel" aria-labelledby="sage-location-offers-heading">
       <div class="swiper-wrapper">
         <?php
         $featured_posts = get_field('offers');
@@ -453,8 +453,8 @@ if ($is_spanish) :
     </p>
 <?php endif; ?>
 
-      <div class="slider_btn">
-        <button class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="Previous offer slide">
+      <div class="slider_btn sage-carousel-controls">
+        <button type="button" class="slider_arrow prev_arrow my-carousel__control--prev" aria-label="Previous offer">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
             aria-hidden="true">
             <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"
@@ -462,7 +462,9 @@ if ($is_spanish) :
           </svg>
         </button>
 
-        <button class="slider_arrow next_arrow my-carousel__control--next" aria-label="Next offer slide">
+        <button type="button" class="slider_arrow sage-carousel-toggle" data-offers-toggle="true" aria-label="Start slide rotation">&#9654;</button>
+
+        <button type="button" class="slider_arrow next_arrow my-carousel__control--next" aria-label="Next offer">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
             aria-hidden="true">
             <path d="M1 19.4834L10.2417 10.2417L1 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"
@@ -483,7 +485,7 @@ if ($is_spanish) :
 <!--    </div>-->
 <!--</div>-->
 
-<div class="single-location-meet-members members meet-members">
+<div class="single-location-meet-members members meet-members" role="region" aria-roledescription="carousel" aria-labelledby="sage-location-team-heading">
   <div class="container_main">
     <div class="top-title">
       <?php
@@ -494,7 +496,7 @@ $team_heading = $is_spanish
     : 'Meet The ' . get_field('location_title', $id) . ' Team';
 ?>
 
-<h2 class="h2" tabindex="0">
+<h2 id="sage-location-team-heading" class="h2" tabindex="0">
     <?php echo esc_html($team_heading); ?>
 </h2>
       <!-- <h2 class="h2" tabindex="0">Meet The <?php // echo get_field('location_title', $id); ?> Team</h2> -->
@@ -561,7 +563,7 @@ $specializes_in = $is_spanish
     : 'Specializes In';
 ?>
 
-<h2 class="h2" tabindex="0">
+<h2 id="sage-location-specializes-heading" class="h2" tabindex="0">
     <?php echo esc_html(get_field('location_title', $id)); ?> <?php echo esc_html($specializes_in); ?>
 </h2>
       <div class="btn-wpper desktop_bnt">
@@ -592,7 +594,7 @@ $appointment_arias = $is_spanish
         </a>
       </div>
     </div>
-    <div class="data-serice-ul">
+    <div class="data-serice-ul" role="region" aria-roledescription="carousel" aria-labelledby="sage-location-specializes-heading">
       <?php
       $dental_service = get_field('dental _serv');
       if ($dental_service): ?>
@@ -612,8 +614,8 @@ $appointment_arias = $is_spanish
           <?php endforeach; ?>
 
         </div>
-        <div class="slider_btn_new">
-          <button class="slider_arrow prev_arrow_p my-carousel__control--prev" tabindex="0" aria-label="Previous slide">
+        <div class="slider_btn_new sage-carousel-controls">
+          <button type="button" class="slider_arrow prev_arrow_p my-carousel__control--prev" aria-label="Previous specialty">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
               aria-hidden="true">
               <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"
@@ -621,7 +623,9 @@ $appointment_arias = $is_spanish
             </svg>
           </button>
 
-          <button class="slider_arrow next_arrow_n my-carousel__control--next" tabindex="0" aria-label="Next slide">
+          <button type="button" class="slider_arrow sage-carousel-toggle" data-specialties-toggle="true" aria-label="Start slide rotation">&#9654;</button>
+
+          <button type="button" class="slider_arrow next_arrow_n my-carousel__control--next" aria-label="Next specialty">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none"
               aria-hidden="true">
               <path d="M1 19.4834L10.2417 10.2417L1 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round"

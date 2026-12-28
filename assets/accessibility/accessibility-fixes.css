@@ -2605,7 +2605,9 @@ body .tips_sec .slider_btn_card .slick_btn:hover {
 
 body .sage-carousel-controls button:focus-visible,
 body .sage-hero-controls button:focus-visible,
-body .sage-logo-controls button:focus-visible {
+body .sage-logo-controls button:focus-visible,
+body .sage-team-controls button:focus-visible,
+body .slider_btn_new button:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 3px #ffffff !important;
@@ -2962,4 +2964,44 @@ body .single-location-meet-members .sage-dentists-slider .img_wraper .dis em {
   body .single-location-meet-members .sage-dentists-slider .img_wraper .dis em {
     font-size: 15px;
   }
+}
+
+/* ============================================================
+ * ADA-100151: LOCATION TEAM & SPECIALTIES CAROUSEL CONTROLS
+ * ============================================================ */
+body .sage-team-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 0;
+}
+
+body .services.sage-services .slider_btn_new button.slider_arrow {
+  min-width: 60px;
+  min-height: 60px;
+  border-radius: 10px;
+  border: 2px solid #1C689C;
+  background-color: #ffffff;
+  background-image: none;
+  color: #1C689C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body .services.sage-services .slider_btn_new button.slider_arrow svg path {
+  stroke: #1C689C !important;
+}
+
+body .services.sage-services .slider_btn_new button.slider_arrow:hover,
+body .services.sage-services .slider_btn_new button.slider_arrow:focus-visible {
+  background-color: #1C689C !important;
+  border-color: #1C689C !important;
+  color: #ffffff !important;
+}
+
+body .services.sage-services .slider_btn_new button.slider_arrow:hover svg path,
+body .services.sage-services .slider_btn_new button.slider_arrow:focus-visible svg path {
+  stroke: #ffffff !important;
 }
