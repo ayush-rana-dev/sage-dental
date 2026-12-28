@@ -32,7 +32,9 @@ $banner_cta_link = $service_banner_section ['banner_cta_link'];
             width="23"
             height="15"
             viewBox="0 0 23 15"
-            fill="none">
+            fill="none"
+            aria-hidden="true"
+            focusable="false">
             <path
               d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z"
               fill="white" />
@@ -63,7 +65,9 @@ $banner_cta_link = $service_banner_section ['banner_cta_link'];
             width="23"
             height="15"
             viewBox="0 0 23 15"
-            fill="none">
+            fill="none"
+            aria-hidden="true"
+            focusable="false">
             <path
               d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z"
               fill="white" />
@@ -149,7 +153,7 @@ if ($section && !empty($section['scroll_rows'])) :
       ?>
       <div class="main-row row-count-<?php echo $count; ?>">
         <?php  if ($add_svg_line) : ?>
-    <div class="svg-wrap-new">
+    <div class="svg-wrap-new" aria-hidden="true">
         <?php echo $blank_line_svg; ?>
         <?php echo $fill_line_svg; ?>
     </div>
@@ -170,7 +174,7 @@ if ($section && !empty($section['scroll_rows'])) :
                 <div class="btn-wpper">
                 <a class="animate-btn-main" href="<?php echo esc_url($btn_link['url']); ?>" aria-label="<?php echo esc_html($btn_text); ?>">
                   <span class="text"><?php echo esc_html($btn_text); ?></span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg>
                 </a>
@@ -196,7 +200,7 @@ if ($section && !empty($section['scroll_rows'])) :
                  <div class="btn-wpper">
                 <a class="animate-btn-main" href="<?php echo esc_url($btn_link['url']); ?>" aria-label="<?php echo esc_html($btn_text); ?>">
                   <span class="text"> <?php echo esc_html($btn_text); ?> </span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg>
                 </a>
@@ -207,7 +211,7 @@ if ($section && !empty($section['scroll_rows'])) :
         </div>
 
         <?php if ($show_icon && $svg_icon) : ?>
-          <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>">
+          <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>" aria-hidden="true">
             <?php echo $svg_icon; ?>
           </span>
         <?php endif; ?>

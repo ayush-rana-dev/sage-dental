@@ -1566,7 +1566,7 @@
     }
 
     function fixHomepageImageFunctions() {
-        document.querySelectorAll('.svg-wrap-new svg, .service-page-scroll-sec span.icon-comon svg, .baner .wave-svg, .baner .wave-btn svg, .counter_sec .counter-box img').forEach(function(el) {
+        document.querySelectorAll('.svg-wrap-new, .svg-wrap-new svg, .service-page-scroll-sec span.icon-comon, .service-page-scroll-sec span.icon-comon svg, .service-page-scroll-sec span.icon-comon img, .animate-btn-main svg, .baner .wave-svg, .baner .wave-btn svg, .counter_sec .counter-box img').forEach(function(el) {
             if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
             if (el.tagName === 'IMG' && el.getAttribute('alt') !== '') el.setAttribute('alt', '');
             if (el.tagName.toLowerCase() === 'svg' && el.getAttribute('focusable') !== 'false') el.setAttribute('focusable', 'false');
@@ -2147,7 +2147,7 @@
     }
 
     function initHomepageAccessibility() {
-        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec') && !document.querySelector('.tips_sec') && !document.querySelector('.technology_sec'))) return;
+        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec') && !document.querySelector('.tips_sec') && !document.querySelector('.technology_sec') && !document.querySelector('.service-page-scroll-sec') && !document.querySelector('.animate-btn-main'))) return;
         homeSyncing = true;
         try {
             fixHomepageOfferLinks();
