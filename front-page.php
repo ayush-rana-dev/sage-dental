@@ -2396,8 +2396,8 @@ endif;
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round" /></svg></button>
-          <button class="right_arrow slick_btn"
-            aria-label="right arrow slick"><svg
+          <button type="button" class="right_arrow slick_btn"
+            aria-label="Next review"><svg
               xmlns="http://www.w3.org/2000/svg"
               width="60"
               height="60"
