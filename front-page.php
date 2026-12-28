@@ -47,14 +47,17 @@
         </a>
         <?php endif; ?>
       </div>
-      <p id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_name ?: "Smile In All Life's Moments"); ?></p>
-      <div class="sage-carousel-controls sage-hero-controls" aria-label="Highlight slide controls">
-        <button type="button" class="sage-carousel-prev" data-hero-prev="true" aria-label="Previous highlight">&#8249;</button>
-        <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>
-        <button type="button" class="sage-carousel-next" data-hero-next="true" aria-label="Next highlight">&#8250;</button>
-      </div>
-      <div id="sage-hero-slide-status" class="sage-sr-only" aria-live="off" aria-atomic="false">Highlight 1 of 4</div>
     </div>
+
+<div class="sage-hero-carousel-bar">
+  <span id="sage-hero-slide-caption" class="sage-hero-slide-caption"><?php echo esc_html($first_slide_name ?: "Smile In All Life's Moments"); ?></span>
+  <div class="sage-carousel-controls sage-hero-controls" aria-label="Highlight slide controls">
+    <button type="button" class="sage-carousel-prev" data-hero-prev="true" aria-label="Previous highlight">&#8249;</button>
+    <button type="button" class="sage-carousel-toggle" data-hero-toggle="true" aria-label="Stop slide rotation" aria-pressed="false">&#10074;&#10074;</button>
+    <button type="button" class="sage-carousel-next" data-hero-next="true" aria-label="Next highlight">&#8250;</button>
+  </div>
+  <div id="sage-hero-slide-status" class="sage-sr-only" aria-live="off" aria-atomic="false">Highlight 1 of 4</div>
+</div>
 
 <div class="images-gallery-kids" style="display:none" aria-hidden="true">
 	<img src="<?php echo $banner_image_one;?>" alt="" aria-hidden="true" class="kids-banner-slider">
@@ -150,7 +153,7 @@ foreach ($posts as $p) {
       <div class="mobile-image-set-sage">
         <img src="<?php echo site_url(); ?>/wp-content/uploads/2025/12/Group-102.png" alt="Experience the Sage Dental Difference">
 </div>
-      <p class="sage-difference-eyebrow">Experience the Sage Dental Difference</p>
+      <p class="sage-sr-only">Experience the Sage Dental Difference</p>
     <div class="wrapper">
       <div class="left">
 

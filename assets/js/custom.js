@@ -111,6 +111,7 @@ jQuery(document).ready(function($) {
     }
 
     syncSlickAccessibility();
+    setTimeout(function() { syncSlickAccessibility(); }, 250);
     $(document).on('init reInit afterChange setPosition', '.logo-slider, .testimonial_slider, .mobile-card-wrap', function() {
         syncSlickAccessibility(this);
     });
