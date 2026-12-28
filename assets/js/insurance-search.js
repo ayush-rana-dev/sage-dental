@@ -14,11 +14,14 @@ jQuery(document).ready(function($) {
     var $suggestionsList = $('#suggestions-list');
 
     var lastModalTrigger = null;
+    var errorTimer = null;
 
     function init() {
         if ($error.length && !$error.attr('id')) {
             $error.attr('id', 'insurance-error');
         }
+        $input.attr({ 'aria-describedby': 'insurance-error', 'aria-invalid': 'false' });
+        $error.attr({ role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' }).text('').show();
         setupEventListeners();
         setupModal();
     }
@@ -349,14 +352,16 @@ if (isSpanish) {
         if ($error.length && !$error.attr('id')) {
             $error.attr('id', 'insurance-error');
         }
+        if (errorTimer) clearTimeout(errorTimer);
         $input.attr('aria-invalid', 'true').attr('aria-describedby', 'insurance-error');
         $error.attr({ role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' }).text('').show();
-        setTimeout(function() { $error.text(msg); }, 20);
+        errorTimer = setTimeout(function() { $error.text(msg); }, 60);
     }
 
     function hideError() {
+        if (errorTimer) clearTimeout(errorTimer);
         $input.attr('aria-invalid', 'false');
-        $error.hide();
+        $error.text('');
     }
 
     function hideSuggestions() {

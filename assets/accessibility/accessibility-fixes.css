@@ -1870,13 +1870,24 @@ body #sage-form.book-an-appointmen-new #figma-date-dropdown-list li[aria-selecte
 }
 
 /* ============================================================
- * ADA-100038: INSURANCE SEARCH ERROR IDENTIFICATION CONTRAST
+ * ADA-100038 / ADA-100153: INSURANCE SEARCH ERROR IDENTIFICATION
  * ============================================================ */
 #insurance-error,
 .few_dental .search-error,
 .insurance_box .search-error {
+  display: block !important;
   color: #B71C1C !important;
   -webkit-text-fill-color: #B71C1C !important;
+}
+
+#insurance-error:empty,
+.few_dental .search-error:empty,
+.insurance_box .search-error:empty {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 
 /* ============================================================

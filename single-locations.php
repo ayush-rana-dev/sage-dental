@@ -858,6 +858,8 @@ $insurance_placeholder = $is_spanish
     placeholder="<?php echo esc_attr($insurance_placeholder); ?>"
     class="search-input"
     autocomplete="off"
+    aria-describedby="insurance-error"
+    aria-invalid="false"
 >
                 <button type="submit" class="search-button" aria-label="Search Insurance ">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
@@ -880,9 +882,7 @@ $search_error = $is_spanish
     ? 'Ingrese al menos 2 caracteres para buscar'
     : 'Please enter at least 2 characters to search';
 ?>
-            <p class="search-error" style="display:none;color:red;margin-top:6px;" role="alert" aria-live="assertive" aria-atomic="true">
-             <?php echo esc_html($search_error); ?>
-            </p>
+            <p id="insurance-error" class="search-error" style="color:#B71C1C;margin-top:6px;" role="alert" aria-live="assertive" aria-atomic="true"></p>
 
             <!-- Suggestions Dropdown -->
             <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;">
