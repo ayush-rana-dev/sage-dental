@@ -3074,3 +3074,78 @@ body section.smile-sec .row.smile-wrap .wrap-list-smile h3.smile-item-heading {
     margin: 15px 0 10px;
   }
 }
+
+/* ============================================================
+ * ADA-100141: DENTAL SERVICES BANNER, ACCORDION & SMILE-SEC CONTRAST
+ * ============================================================ */
+body .inner-banner-main.dental_services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 52%, rgba(255, 255, 255, 0.14) 100%) !important;
+  opacity: 1 !important;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  body .inner-banner-main.dental_services::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 100%) !important;
+  }
+}
+
+body .inner-banner-main.dental_services .container_main {
+  position: relative;
+  z-index: 2;
+}
+
+body .inner-banner-main.dental_services h1 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs .breadcrumb-separator {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-main) {
+  color: #164B6E !important;
+  text-decoration: underline;
+}
+
+body section.smile-sec {
+  background: linear-gradient(282deg, #2F622D 2.48%, #1C689C 123.23%) !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:visited,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:visited {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main span,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:visited span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:visited span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main svg path,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main svg path {
+  fill: #ffffff !important;
+}
