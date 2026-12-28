@@ -3149,3 +3149,60 @@ body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main 
 body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main svg path {
   fill: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100137: DENTAL SERVICES HOVER & FOCUS CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:hover,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus-visible,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:active,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:hover,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus-visible,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:active {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #ffffff !important;
+  color: #1C689C !important;
+  -webkit-text-fill-color: #1C689C !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:hover span,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus span,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus-visible span,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:active span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:hover span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus-visible span,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:active span {
+  color: #1C689C !important;
+  -webkit-text-fill-color: #1C689C !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:hover svg path,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus svg path,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus-visible svg path,
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:active svg path,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:hover svg path,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus svg path,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus-visible svg path,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:active svg path {
+  fill: #1C689C !important;
+}
+
+body section.smile-sec .fisrt-data-head-related .btn-wpper > a.animate-btn-main:focus-visible,
+body section.smile-sec .btn-wpper.mobile_den > a.animate-btn-main:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #0B253A !important;
+}
+
+body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-main):hover,
+body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-main):focus-visible {
+  color: #0B253A !important;
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+}
