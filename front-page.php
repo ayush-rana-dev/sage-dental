@@ -2328,7 +2328,7 @@ while ($reviews->have_posts()) : $reviews->the_post();
                      
                     </div>
                     <div class="client">
-                      <h4><?php echo esc_html($reviewer_name); ?></h4>
+                      <p class="testimonial-author"><?php echo esc_html($reviewer_name); ?></p>
                     </div>
                   </div>
                 </div>

@@ -1911,3 +1911,15 @@ body .tabs-sec .wrapper .right h2.tabs-panel-heading {
     font-size: 27px;
   }
 }
+
+/* ============================================================
+ * ADA-100029: REVIEWER AUTHOR STYLING WITHOUT HEADING SEMANTICS
+ * ============================================================ */
+body .testimonial_sec .infor .wrapper .disc p.testimonial-author {
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 15px !important;
+}
