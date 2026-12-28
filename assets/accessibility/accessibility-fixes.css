@@ -1891,3 +1891,23 @@ body #insurance-search-input::-webkit-input-placeholder {
   -webkit-text-fill-color: #595959 !important;
   opacity: 1 !important;
 }
+
+/* ============================================================
+ * ADA-100028: TABS PANEL HEADING LEVEL (h2) MATCHING STYLE
+ * ============================================================ */
+body .tabs-sec .wrapper .right h2.tabs-panel-heading {
+  font-size: 37px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: #164B6E !important;
+  background: none !important;
+  -webkit-text-fill-color: #164B6E !important;
+  background-clip: border-box !important;
+}
+
+@media (max-width: 767px) {
+  body .tabs-sec .wrapper .right h2.tabs-panel-heading {
+    font-size: 27px;
+  }
+}

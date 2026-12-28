@@ -25,10 +25,10 @@
   <div class="container container_main">
     <div class="info">
         <?php if (!empty($banner_title)): ?>
-        <h1 tabindex="0"><?php echo $banner_title; ?></h1>
+        <h1><?php echo $banner_title; ?></h1>
         <?php endif; ?>
         <?php if (!empty($banner_content)): ?>
-      <p class="para_medium big-p" tabindex="0"><?php echo $banner_content; ?></p>
+      <p class="para_medium big-p"><?php echo $banner_content; ?></p>
       <?php endif; ?>
       <div class="btn-wpper">
            <?php if (!empty($banner_cta_link['url']) && !empty($banner_cta_link['title'])): ?>
@@ -1261,17 +1261,11 @@ $is_spanish = apply_filters('wpml_current_language', null) === 'es';
                 <?php endif; ?>
                 <div class="dis">
                     <?php if ( $patients_love_title ) : ?>
-                    <h3 tabindex="0"><?php echo esc_html( $patients_love_title ); ?></h3>
+                    <h2 class="tabs-panel-heading"><?php echo esc_html( $patients_love_title ); ?></h2>
                 <?php endif; ?>
 
-                <!-- <?php if ( $patients_love_content ) : ?>
-                    <p class="font-regular big-p small-p">
-                         <?php echo  $patients_love_content ; ?> 
-                              
-                    </p>
-                <?php endif; ?> -->
                 <?php if ( $patients_love_content ) : ?>
-    <div class="font-regular big-p small-p" tabindex="0">
+    <div class="font-regular big-p small-p">
         <?php echo apply_filters('the_content', $patients_love_content); ?>
     </div>
 <?php endif; ?>
@@ -1303,7 +1297,7 @@ $offer_heading = $offer_box_group['offer_heading'];
 </svg>
   <div class="container container_main">
       <?php if (!empty($offer_heading)): ?>
-    <h2 class="h2" tabindex="0"><?php echo $offer_heading; ?></h2>
+    <h2 class="h2"><?php echo $offer_heading; ?></h2>
 <?php endif; ?>
     <div class="slider-wrpper swiper my-carousel__swiper">
         
@@ -1418,7 +1412,7 @@ if ($is_spanish) :
       ?>
     <div class="tital_main">
          <?php if (!empty($we_specialize_heading)): ?>
-      <h2 class="h2" tabindex="0"><?php echo $we_specialize_heading; ?></h2>
+      <h2 class="h2"><?php echo $we_specialize_heading; ?></h2>
       <?php endif; ?>
       <div class="btn-wpper desktop-btn">
           <?php if (!empty($we_specialize_cta_button['url']) && !empty($we_specialize_cta_button['title'])): ?>
@@ -1496,10 +1490,10 @@ if ($is_spanish) :
         <div class="info">
           <div class="left">
                <?php if (!empty($we_specialize_type)): ?>
-            <h3 tabindex="0"><?php echo $we_specialize_type; ?></h3>
+            <h3><?php echo $we_specialize_type; ?></h3>
             <?php endif; ?>
               <?php if (!empty($we_specialize_title)): ?>
-            <p class="small-p" tabindex="0"><?php echo $we_specialize_title; ?></p>
+            <p class="small-p"><?php echo $we_specialize_title; ?></p>
             <?php endif; ?>
           </div>
           <div class="icon">
@@ -1584,7 +1578,7 @@ if ($is_spanish) :
 </div>
       </div>
       <div class="right">
-          <div class="first-wrap-content" tabindex="0">
+          <div class="first-wrap-content">
           <?php if (!empty($technology_heading)): ?>
       <h2 class="h2"><?php echo $technology_heading; ?></h2>
        <?php endif; ?>
@@ -1816,7 +1810,7 @@ $current_language = apply_filters('wpml_current_language', null);
     <div class="container container_main">
 
         <?php if (!empty($love_sage_title)): ?>
-            <h2 class="h2" tabindex="0">
+            <h2 class="h2">
                 <?php echo esc_html($love_sage_title); ?>
             </h2>
         <?php endif; ?>
@@ -1840,7 +1834,7 @@ $current_language = apply_filters('wpml_current_language', null);
                         ) ? 'number-counter' : 'letter-word';
                         ?>
 
-                        <div class="four col-md-3" tabindex="0">
+                        <div class="four col-md-3">
 
                             <div class="counter-box colored">
 
@@ -1886,7 +1880,7 @@ $current_language = apply_filters('wpml_current_language', null);
     ?>
   <div class="container container_main">
     <div class="wrapper">
-      <div class="left" tabindex="0">
+      <div class="left">
           <?php if (!empty($insurance_providers_heading)): ?>
         <h2 class="h2"><?php echo $insurance_providers_heading; ?></h2>
         <?php endif; ?>
@@ -1955,7 +1949,7 @@ $current_language = apply_filters('wpml_current_language', null);
               stroke-width="1.4"
               mask="url(#path-1-inside-1_740_635)" />
           </svg>
-          <p class="small-p" tabindex="0"><?php echo $insurance_form_heading;?></p>
+          <p class="small-p"><?php echo $insurance_form_heading;?></p>
 
 <form id="insurance-search-form" class="search-container">
     <div class="search-container">
@@ -1998,7 +1992,7 @@ $search_error = $is_spanish
             </p>
     
     <!-- Suggestions Dropdown -->
-    <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;" tabindex="0">
+    <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;">
         <ul id="suggestions-list"></ul>
     </div>
 </form>
@@ -2233,7 +2227,7 @@ $newheading = $is_spanish
     : "It's Easy To See Why People Love Sage Dental";
 ?>
 
-<h2 class="h2" tabindex="0">
+<h2 class="h2">
     <?php echo $newheading; ?>
 </h2>
         <!-- <h2 class="h2" tabindex="0">It's Easy To See Why People Love Sage Dental</h2> -->
