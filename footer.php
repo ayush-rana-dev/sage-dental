@@ -1427,26 +1427,27 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("DOMContentLoaded", function () {
     const counters = document.querySelectorAll(".counter-box");
     const section = document.querySelector(".counter_main");
+    if (!counters.length) return;
 
-    if (!section) return;
+    const revealCounters = function () {
+      counters.forEach((counter, index) => {
+        setTimeout(() => counter.classList.add("show"), index * 120);
+      });
+    };
+
+    if (!section || !("IntersectionObserver" in window) || window.innerWidth <= 991) {
+      revealCounters();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            // Add "show" class with stagger
-            counters.forEach((counter, index) => {
-              setTimeout(() => {
-                counter.classList.add("show");
-              }, index * 150); // 150ms stagger
-            });
-          } else {
-            // Remove "show" class when section is out of view
-            counters.forEach(counter => counter.classList.remove("show"));
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) {
+          revealCounters();
+          observer.disconnect();
+        }
       },
-      { threshold: 0.3 } // triggers when 30% of section is visible
+      { threshold: 0.01 }
     );
 
     observer.observe(section);
@@ -1505,47 +1506,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 <style>
-  .counter-box {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  }
-
-  .counter-box.show {
-    opacity: 1;
-    transform: translateY(0);
+  @media (min-width: 992px) {
+    .counter-box {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .counter-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 </style>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const counters = document.querySelectorAll(".counter-box");
-    const section = document.querySelector(".counter_main");
-
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            // Add "show" class with stagger
-            counters.forEach((counter, index) => {
-              setTimeout(() => {
-                counter.classList.add("show");
-              }, index * 150); // 150ms stagger
-            });
-          } else {
-            // Remove "show" class when section is out of view
-            counters.forEach(counter => counter.classList.remove("show"));
-          }
-        });
-      },
-      { threshold: 0.3 } // triggers when 30% of section is visible
-    );
-
-    observer.observe(section);
-  });
-</script>
 
 <!-- footer text convert for esponal page -->
 <script>

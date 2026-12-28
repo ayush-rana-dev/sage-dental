@@ -2251,3 +2251,50 @@ body .all_services_sec .card-wraper.dektop-card-wrap .card_main:focus-within {
 body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
   height: auto !important;
 }
+
+/* ============================================================
+ * ADA-100034: HOMEPAGE 400% REFLOW (320px) & COUNTER VISIBILITY
+ * ============================================================ */
+@media (max-width: 991px) {
+  body .counter_sec .counter-box {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body .counter_sec .counter_main,
+  body .counter_sec .counter_main .row,
+  body .counter_sec .four,
+  body .counter_sec .counter-box img {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body .service-page-scroll-sec .main-row .inro {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 575px) {
+  body section.baner,
+  body section.tabs-sec,
+  body section.slider-sec,
+  body section.all_services_sec,
+  body section.technology_sec,
+  body section.counter_sec,
+  body section.few_dental,
+  body section.slider_sec,
+  body section.service-page-scroll-sec,
+  body section.testimonial_sec,
+  body section.cards-loop-sec.tips_sec {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  body .counter_sec .counter_main .row > .four {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
