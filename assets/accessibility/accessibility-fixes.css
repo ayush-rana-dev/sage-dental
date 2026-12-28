@@ -2027,3 +2027,38 @@ body .tabs-sec .wrapper .left svg [id="path-8"] + [id="path-8"] { fill: #094A78 
 
 body .tabs-sec .wrapper .left svg [id="path-9"] { fill: #2F622D !important; }
 body .tabs-sec .wrapper .left svg [id="path-9"] + [id="path-9"] { fill: #1F4A1E !important; }
+
+/* ============================================================
+ * ADA-100027: HORIZONTAL ACCESSIBLE TABLIST FOR PATIENT WHEEL
+ * ============================================================ */
+body .tabs-sec .sage-wheel-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 24px;
+  max-width: 1200px;
+}
+
+body .tabs-sec .sage-wheel-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 2px solid #1C689C;
+  background-color: #ffffff;
+  color: #164B6E;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body .tabs-sec .sage-wheel-tab[aria-selected="true"] {
+  background-color: #1C689C;
+  border-color: #1C689C;
+  color: #ffffff;
+}
+
+body .tabs-sec .content-right-svg-only[hidden] {
+  display: none !important;
+}

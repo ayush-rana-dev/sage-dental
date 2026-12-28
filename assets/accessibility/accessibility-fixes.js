@@ -1593,12 +1593,122 @@
         });
     }
 
+    function syncWheelTabsState(activeIndex) {
+        const tabsSec = document.querySelector('section.tabs-sec');
+        if (!tabsSec) return;
+        const panels = Array.from(tabsSec.querySelectorAll('.content-right-svg-only[data-index]'));
+        if (!panels.length) return;
+
+        let chosen = activeIndex;
+        if (!chosen) {
+            const cur = panels.find(function(p) { return p.classList.contains('active'); }) || panels[0];
+            chosen = cur.getAttribute('data-index');
+        }
+
+        panels.forEach(function(panel) {
+            const idx = panel.getAttribute('data-index');
+            const isSel = idx === String(chosen);
+            panel.classList.toggle('active', isSel);
+            panel.setAttribute('role', 'tabpanel');
+            panel.id = 'sage-wheel-panel-' + idx;
+            panel.setAttribute('aria-labelledby', 'sage-wheel-tab-' + idx);
+            if (isSel) {
+                panel.removeAttribute('hidden');
+                panel.setAttribute('aria-hidden', 'false');
+            } else {
+                panel.setAttribute('hidden', '');
+                panel.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        const tablist = document.getElementById('sage-wheel-tablist');
+        if (tablist) {
+            tablist.querySelectorAll('[role="tab"]').forEach(function(tab) {
+                const isSel = tab.getAttribute('data-index') === String(chosen);
+                tab.setAttribute('aria-selected', isSel ? 'true' : 'false');
+                tab.setAttribute('tabindex', isSel ? '0' : '-1');
+            });
+        }
+
+        const svg = tabsSec.querySelector('.left svg');
+        if (svg) {
+            if (String(chosen) === '1') {
+                svg.querySelectorAll('[id^="path-"]').forEach(function(p) {
+                    p.classList.remove('active-path', 'inactive-path');
+                });
+            } else {
+                svg.querySelectorAll('[id^="path-"]:not(#path-1)').forEach(function(p) {
+                    const pIdx = (p.id || '').split('-')[1];
+                    p.classList.toggle('active-path', pIdx === String(chosen));
+                    p.classList.toggle('inactive-path', pIdx !== String(chosen));
+                });
+            }
+        }
+    }
+
+    function buildHomepageWheelTabs() {
+        const tabsSec = document.querySelector('section.tabs-sec');
+        if (!tabsSec) return;
+
+        const svg = tabsSec.querySelector('.left svg');
+        if (svg && svg.getAttribute('aria-hidden') !== 'true') {
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+        }
+
+        const wrapper = tabsSec.querySelector('.wrapper');
+        const panels = Array.from(tabsSec.querySelectorAll('.content-right-svg-only[data-index]'));
+        if (!wrapper || !panels.length) return;
+
+        if (!document.getElementById('sage-wheel-tablist')) {
+            const tablist = document.createElement('div');
+            tablist.id = 'sage-wheel-tablist';
+            tablist.className = 'sage-wheel-tablist';
+            tablist.setAttribute('role', 'tablist');
+            tablist.setAttribute('aria-label', 'Why Patients Love Sage Dental');
+            tablist.setAttribute('aria-orientation', 'horizontal');
+
+            panels.forEach(function(panel) {
+                const idx = panel.getAttribute('data-index');
+                const heading = panel.querySelector('h2, h3');
+                const text = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : ('Option ' + idx);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'sage-wheel-tab-' + idx;
+                btn.className = 'sage-wheel-tab';
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('data-index', idx);
+                btn.setAttribute('aria-controls', 'sage-wheel-panel-' + idx);
+                btn.textContent = text;
+                btn.addEventListener('click', function() {
+                    syncWheelTabsState(idx);
+                });
+                tablist.appendChild(btn);
+            });
+
+            wrapper.parentNode.insertBefore(tablist, wrapper);
+        }
+
+        if (svg && svg.dataset.wheelTabSync !== 'true') {
+            svg.dataset.wheelTabSync = 'true';
+            svg.addEventListener('click', function(e) {
+                const p = e.target.closest('[id^="path-"]');
+                if (!p) return;
+                const idx = (p.id || '').split('-')[1];
+                setTimeout(function() { syncWheelTabsState(idx); }, 0);
+            });
+        }
+
+        syncWheelTabsState();
+    }
+
     function initHomepageAccessibility() {
-        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec'))) return;
+        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec'))) return;
         homeSyncing = true;
         try {
             fixHomepageOfferLinks();
             fixHomepageImageFunctions();
+            buildHomepageWheelTabs();
         } finally {
             homeSyncing = false;
         }
