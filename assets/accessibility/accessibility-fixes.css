@@ -3274,3 +3274,28 @@ body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-ma
     word-break: break-word;
   }
 }
+
+/* ============================================================
+ * ADA-100135: CLEANINGS & CHECK UPS INLINE LINK DISTINCTION (WCAG 1.4.1)
+ * ============================================================ */
+body section.accordian-sec.faq-global-sec .conatent-accord a:not(.animate-btn-main),
+body section.sage-cta-section-main .inner_main > div .cta-content p a:not(.animate-btn-main),
+body section.sage-cta-section-main .cta-content a:not(.animate-btn-main),
+body section.service-page-scroll-sec .inro a:not(.animate-btn-main) {
+  color: #164B6E !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+body section.sage-cta-section-main .inner_main > div .cta-content p a:not(.animate-btn-main):hover,
+body section.sage-cta-section-main .inner_main > div .cta-content p a:not(.animate-btn-main):focus-visible,
+body section.sage-cta-section-main .cta-content a:not(.animate-btn-main):hover,
+body section.sage-cta-section-main .cta-content a:not(.animate-btn-main):focus-visible,
+body section.service-page-scroll-sec .inro a:not(.animate-btn-main):hover,
+body section.service-page-scroll-sec .inro a:not(.animate-btn-main):focus-visible {
+  color: #0B253A !important;
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+}
