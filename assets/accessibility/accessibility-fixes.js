@@ -483,6 +483,7 @@
         document.querySelectorAll(
             'header nav.navbar .phone svg animate, header nav.navbar .phone svg animateTransform, header nav.navbar .phone svg animateMotion, ' +
             'footer.main-footer .contact-item svg animate, footer.main-footer .contact-item svg animateTransform, footer.main-footer .contact-item svg animateMotion, ' +
+            '.weston-hours_sec .sage-phn svg animate, .weston-hours_sec .sage-phn svg animateTransform, .weston-hours_sec .sage-phn svg animateMotion, ' +
             '.cta-buttons.with_icons a.animate-btn-main.first svg animate, .cta-buttons.with_icons a.animate-btn-main.first svg animateTransform'
         ).forEach(function(anim) {
             const repeat = (anim.getAttribute('repeatCount') || '').toLowerCase();
@@ -2046,6 +2047,10 @@
                 const stepLogoSlider = function(dir) {
                     try {
                         if (stepTimer) clearTimeout(stepTimer);
+                        paused = true;
+                        logoPaused = true;
+                        tBtn.setAttribute('aria-label', 'Start slide rotation');
+                        tBtn.innerHTML = '&#9654;';
                         const $ls = $(logoSlider);
                         const sObj = $ls.slick('getSlick');
                         const trk = getTrack();
@@ -2064,16 +2069,7 @@
                         stepTimer = setTimeout(function() {
                             const sCur = $ls.slick('getSlick');
                             if (sCur) sCur.animating = false;
-                            if (paused) {
-                                pauseLogoSlider();
-                            } else {
-                                if (sCur && sCur.options) {
-                                    sCur.options.speed = 7000;
-                                    sCur.options.cssEase = 'linear';
-                                }
-                                logoSlider.classList.remove('sage-motion-paused');
-                                $ls.slick('slickPlay');
-                            }
+                            pauseLogoSlider();
                         }, 320);
                     } catch (e) {}
                 };
