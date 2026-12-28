@@ -2527,6 +2527,12 @@ body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
 }
 
 @media (max-width: 575px) {
+  html,
+  body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
   body section.baner,
   body section.tabs-sec,
   body section.slider-sec,
@@ -2537,7 +2543,10 @@ body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
   body section.slider_sec,
   body section.service-page-scroll-sec,
   body section.testimonial_sec,
-  body section.cards-loop-sec.tips_sec {
+  body section.cards-loop-sec.tips_sec,
+  body footer.main-footer,
+  body .tips_sec .container,
+  body .service-page-scroll-sec .container {
     max-width: 100% !important;
     overflow-x: hidden !important;
     box-sizing: border-box !important;

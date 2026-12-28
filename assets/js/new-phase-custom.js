@@ -2,6 +2,7 @@ jQuery(document).ready(function ($) {
 
     /* ================= Logo Slider ================= */
     $('.logo-slider').slick({
+        accessibility: false,
         infinite: true,
         slidesToShow: 6,
         slidesToScroll: 1,
@@ -31,6 +32,7 @@ jQuery(document).ready(function ($) {
 
     /* ================= Testimonial Slider ================= */
     $('.testimonial_slider').slick({
+        accessibility: false,
         infinite: true,
         slidesToShow: 1,
         slidesToScroll: 1,

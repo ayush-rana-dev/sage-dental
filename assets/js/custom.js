@@ -107,7 +107,6 @@ jQuery(document).ready(function($) {
                 }
                 if ('inert' in this) this.inert = !isActive;
                 $slide.find('a, button, input, select, textarea').attr('tabindex', isActive ? '0' : '-1');
-                $slide.find('a, button').attr('tabindex', isActive ? '0' : '-1');
                 if (isCloned) {
                     $slide.find('img').attr('alt', '').attr('aria-hidden', 'true');
                 }
@@ -117,8 +116,10 @@ jQuery(document).ready(function($) {
 
     syncSlickAccessibility();
     setTimeout(function() { syncSlickAccessibility(); }, 250);
-    $(document).on('init reInit afterChange setPosition', '.logo-slider, .testimonial_slider, .mobile-card-wrap', function() {
-        syncSlickAccessibility(this);
+    $(document).on('init reInit beforeChange afterChange setPosition', '.logo-slider, .testimonial_slider, .mobile-card-wrap', function() {
+        var self = this;
+        syncSlickAccessibility(self);
+        setTimeout(function() { syncSlickAccessibility(self); }, 0);
     });
 });
 

@@ -1942,18 +1942,74 @@
                 const tBtn = wrap.querySelector('.sage-carousel-toggle');
                 const nBtn = wrap.querySelector('.sage-carousel-next');
                 let paused = !!reduced;
+                const pauseLogoSlider = function() {
+                    const $ls = $(logoSlider);
+                    const sObj = $ls.slick('getSlick');
+                    $ls.slick('slickPause');
+                    if (sObj) sObj.animating = false;
+                    if (track) {
+                        track.style.transform = window.getComputedStyle(track).transform;
+                        track.style.transition = 'none';
+                    }
+                    logoSlider.classList.add('sage-motion-paused');
+                };
+                const stepLogoSlider = function(dir) {
+                    try {
+                        const $ls = $(logoSlider);
+                        const sObj = $ls.slick('getSlick');
+                        if (sObj) {
+                            sObj.animating = false;
+                            if (sObj.options) {
+                                sObj.options.speed = paused ? 0 : 250;
+                                sObj.options.cssEase = 'ease';
+                            }
+                        }
+                        if (track) {
+                            track.style.transition = '';
+                            track.style.transform = '';
+                        }
+                        $ls.slick(dir < 0 ? 'slickPrev' : 'slickNext');
+                        if (sObj) sObj.animating = false;
+                        if (paused) {
+                            $ls.slick('slickPause');
+                            logoSlider.classList.add('sage-motion-paused');
+                        } else if (sObj && sObj.options) {
+                            setTimeout(function() {
+                                if (!paused && sObj.options) {
+                                    sObj.options.speed = 7000;
+                                    sObj.options.cssEase = 'linear';
+                                }
+                            }, 280);
+                        }
+                    } catch (e) {}
+                };
                 if (paused) {
-                    try { $(logoSlider).slick('slickPause'); } catch (e) {}
+                    try { pauseLogoSlider(); } catch (e) {}
                     tBtn.setAttribute('aria-label', 'Start slide rotation');
                     tBtn.innerHTML = '&#9654;';
-                    logoSlider.classList.add('sage-motion-paused');
                 }
-                pBtn.addEventListener('click', function() { try { $(logoSlider).slick('slickPrev'); } catch (e) {} });
-                nBtn.addEventListener('click', function() { try { $(logoSlider).slick('slickNext'); } catch (e) {} });
+                pBtn.addEventListener('click', function() { stepLogoSlider(-1); });
+                nBtn.addEventListener('click', function() { stepLogoSlider(1); });
                 tBtn.addEventListener('click', function() {
                     paused = !paused;
-                    try { $(logoSlider).slick(paused ? 'slickPause' : 'slickPlay'); } catch (e) {}
-                    logoSlider.classList.toggle('sage-motion-paused', paused);
+                    try {
+                        const $ls = $(logoSlider);
+                        const sObj = $ls.slick('getSlick');
+                        if (paused) {
+                            pauseLogoSlider();
+                        } else {
+                            if (sObj && sObj.options) {
+                                sObj.options.speed = 7000;
+                                sObj.options.cssEase = 'linear';
+                            }
+                            if (track) {
+                                track.style.transition = '';
+                                track.style.transform = '';
+                            }
+                            logoSlider.classList.remove('sage-motion-paused');
+                            $ls.slick('slickPlay');
+                        }
+                    } catch (e) {}
                     tBtn.setAttribute('aria-label', paused ? 'Start slide rotation' : 'Stop slide rotation');
                     tBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
                     if (track) track.setAttribute('aria-live', paused ? 'polite' : 'off');
