@@ -781,11 +781,63 @@
         });
     }
 
+    function addBookNowRequiredStates() {
+        const guarantorForm = document.getElementById('guarantor-form');
+        if (guarantorForm) {
+            const gConsent = guarantorForm.querySelector('#consent');
+            if (gConsent) {
+                gConsent.id = 'guarantor_consent';
+                const gLabel = guarantorForm.querySelector('label[for="consent"]');
+                if (gLabel) gLabel.setAttribute('for', 'guarantor_consent');
+            }
+        }
+
+        const setReq = function(el, isRequired) {
+            if (!el) return;
+            if (el.getAttribute('aria-required') !== 'true') {
+                el.setAttribute('aria-required', 'true');
+            }
+            if (isRequired && !el.hasAttribute('required')) {
+                el.setAttribute('required', '');
+            } else if (!isRequired && el.hasAttribute('required')) {
+                el.removeAttribute('required');
+            }
+        };
+
+        ['first_name', 'last_name', 'email', 'phone', 'dob', 'zip', 'consent'].forEach(function(id) {
+            setReq(document.getElementById(id), true);
+        });
+
+        const guarantorVisible = !!(guarantorForm && window.getComputedStyle(guarantorForm).display !== 'none');
+        [
+            'guarantor_first_name',
+            'guarantor_last_name',
+            'guarantor_email',
+            'guarantor_phone',
+            'guarantor_dob',
+            'guarantor_zip',
+            'guarantor_consent'
+        ].forEach(function(id) {
+            setReq(document.getElementById(id), guarantorVisible);
+        });
+
+        ['clinic-select', 'selected-date', 'service-select', 'provider-select'].forEach(function(id) {
+            setReq(document.getElementById(id), true);
+        });
+
+        const dateWrapper = document.getElementById('date-input-wrapper');
+        if (dateWrapper && dateWrapper.getAttribute('aria-required') !== 'true') {
+            dateWrapper.setAttribute('aria-required', 'true');
+        }
+        setReq(document.querySelector('#sage-form input.custom-date-display'), true);
+    }
+
     function initBookNowAccessibility() {
         if (bookNowSyncing || !document.getElementById('sage-form')) return;
         bookNowSyncing = true;
         try {
             addBookNowAutocomplete();
+            addBookNowRequiredStates();
         } finally {
             bookNowSyncing = false;
         }
