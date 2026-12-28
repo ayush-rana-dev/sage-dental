@@ -417,6 +417,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Select all cards
 const cards = gsap.utils.toArray(".loop-card");
+const wrapper = document.querySelector(".tips_sec .loop-wrapper");
+let rotationCount = 0;
+let scrollTimeout = null;
 
 const minWidth = 70;   // %
 const maxWidth = 100;  // %
@@ -425,7 +428,16 @@ const topStep = 20;    // px gap
 
 function updateCardsOrder() {
     cards.forEach((card, index) => {
+        const isFront = index === 0;
         const progress = 1 - (index / Math.max(cards.length - 1, 1));
+
+        card.classList.toggle("active", isFront);
+        card.setAttribute("aria-hidden", isFront ? "false" : "true");
+        if ("inert" in card) card.inert = !isFront;
+        card.querySelectorAll("a, button").forEach((el) => {
+            if (isFront) el.removeAttribute("tabindex");
+            else el.setAttribute("tabindex", "-1");
+        });
 
         gsap.to(card, {
             width: gsap.utils.interpolate(minWidth, maxWidth, progress) + "%",
@@ -437,7 +449,7 @@ function updateCardsOrder() {
     });
 }
 
-updateCardsOrder();
+if (cards.length) updateCardsOrder();
 
 const totalCards = cards.length;
 
@@ -445,26 +457,34 @@ const totalCards = cards.length;
 const nextBtn = document.querySelector(".arrow-next");
 const prevBtn = document.querySelector(".arrow-prev");
 
-nextBtn.addEventListener("click", () => {
-    const first = cards.shift();
-    cards.push(first);
-    updateCardsOrder();
-});
+if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+        if (!cards.length) return;
+        const first = cards.shift();
+        cards.push(first);
+        updateCardsOrder();
+    });
+}
 
-prevBtn.addEventListener("click", () => {
-    const last = cards.pop();
-    cards.unshift(last);
-    updateCardsOrder();
-});
- 
-wrapper.addEventListener("mouseenter", () => {
-    wrapper.addEventListener("wheel", onScrollCards, { passive: false });
-    rotationCount = 0; // Reset counter on enter
-});
- 
-wrapper.addEventListener("mouseleave", () => {
-    wrapper.removeEventListener("wheel", onScrollCards);
-});
+if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+        if (!cards.length) return;
+        const last = cards.pop();
+        cards.unshift(last);
+        updateCardsOrder();
+    });
+}
+
+if (wrapper) {
+    wrapper.addEventListener("mouseenter", () => {
+        wrapper.addEventListener("wheel", onScrollCards, { passive: false });
+        rotationCount = 0; // Reset counter on enter
+    });
+
+    wrapper.addEventListener("mouseleave", () => {
+        wrapper.removeEventListener("wheel", onScrollCards);
+    });
+}
  
 function onScrollCards(e) {
     e.preventDefault();

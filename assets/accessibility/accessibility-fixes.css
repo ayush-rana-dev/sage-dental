@@ -2164,3 +2164,19 @@ body .sage-carousel-controls button:focus-visible {
   outline-offset: 3px !important;
   box-shadow: 0 0 0 3px #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100035: PREVENT FOCUS ON OBSCURED CAROUSEL SLIDES
+ * ============================================================ */
+html {
+  scroll-padding-top: 120px;
+}
+
+body .tips_sec .loop-card:not(.active) {
+  pointer-events: none;
+}
+
+body .tips_sec .loop-card:not(.active) a,
+body .tips_sec .loop-card:not(.active) button {
+  visibility: hidden !important;
+}
