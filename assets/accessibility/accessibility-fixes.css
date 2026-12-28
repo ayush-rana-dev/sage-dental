@@ -2656,3 +2656,13 @@ body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
     width: 100% !important;
   }
 }
+
+/* ============================================================
+ * ADA-100155: LOCATION HOURS HEADING LEVEL (h4 -> h3)
+ * ============================================================ */
+body .weston-hours_sec .clinic-hours h3.clinic-hours-heading {
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--black, #212121);
+}

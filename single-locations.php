@@ -121,13 +121,13 @@ $hours_title = $is_spanish
     
     $location_title = get_field('location_title', $id);
 ?>
-<h4> <?php if ($is_spanish) : ?>
+<h3 class="clinic-hours-heading"> <?php if ($is_spanish) : ?>
         <?php echo esc_html($hours_title); ?> 
         <?php echo esc_html($location_title); ?>
     <?php else : ?>
         <?php echo esc_html($location_title); ?> 
         <?php echo esc_html($hours_title); ?>
-    <?php endif; ?></h4>
+    <?php endif; ?></h3>
 
   <div class="work_hours">
 
