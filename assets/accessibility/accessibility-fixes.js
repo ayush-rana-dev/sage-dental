@@ -825,11 +825,12 @@
             setReq(document.getElementById(id), true);
         });
 
+        const customDateInput = document.querySelector('#sage-form input.custom-date-display');
         const dateWrapper = document.getElementById('date-input-wrapper');
-        if (dateWrapper && dateWrapper.getAttribute('aria-required') !== 'true') {
+        if (dateWrapper && !customDateInput && dateWrapper.getAttribute('aria-required') !== 'true') {
             dateWrapper.setAttribute('aria-required', 'true');
         }
-        setReq(document.querySelector('#sage-form input.custom-date-display'), true);
+        setReq(customDateInput, true);
     }
 
     function fixBookNowDecorativeImages() {
@@ -887,7 +888,9 @@
         ].forEach(function(item) {
             const cb = group.querySelector('input[type="checkbox"]#' + item.id);
             if (!cb) return;
-            const lbl = group.querySelector('label[for="' + item.id + '"]') ||
+            const wrappingLabel = cb.closest('label');
+            const lbl = wrappingLabel ||
+                group.querySelector('label[for="' + item.id + '"]') ||
                 (cb.nextElementSibling && cb.nextElementSibling.tagName === 'LABEL' ? cb.nextElementSibling : null);
             const text = (lbl ? lbl.textContent.replace(/\s+/g, ' ').trim() : '') || item.fallback;
 
@@ -907,9 +910,13 @@
             legend.appendChild(swatch);
             legend.appendChild(textNode);
 
-            cb.parentNode.insertBefore(legend, cb);
-            cb.remove();
-            if (lbl) lbl.remove();
+            if (wrappingLabel) {
+                wrappingLabel.parentNode.replaceChild(legend, wrappingLabel);
+            } else {
+                cb.parentNode.insertBefore(legend, cb);
+                cb.remove();
+                if (lbl) lbl.remove();
+            }
         });
     }
 
@@ -1003,10 +1010,9 @@
             }
 
             if (wrapper) {
-                if (wrapper.hasAttribute('aria-label')) wrapper.removeAttribute('aria-label');
-                if (wrapper.hasAttribute('aria-labelledby')) wrapper.removeAttribute('aria-labelledby');
-                if (wrapper.getAttribute('role') === 'combobox') wrapper.removeAttribute('role');
-                if (wrapper.hasAttribute('aria-expanded')) wrapper.removeAttribute('aria-expanded');
+                ['role', 'tabindex', 'aria-label', 'aria-labelledby', 'aria-expanded', 'aria-haspopup', 'aria-required'].forEach(function(attr) {
+                    if (wrapper.hasAttribute(attr)) wrapper.removeAttribute(attr);
+                });
             }
 
             if (customInput.dataset.dateKbFixed !== 'true') {
