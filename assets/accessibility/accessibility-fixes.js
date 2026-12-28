@@ -756,6 +756,41 @@
         }
     }
 
+    let bookNowSyncing = false;
+
+    function addBookNowAutocomplete() {
+        const map = {
+            first_name: 'given-name',
+            last_name: 'family-name',
+            email: 'email',
+            phone: 'tel-national',
+            dob: 'bday',
+            zip: 'postal-code',
+            guarantor_first_name: 'given-name',
+            guarantor_last_name: 'family-name',
+            guarantor_email: 'email',
+            guarantor_phone: 'tel-national',
+            guarantor_dob: 'bday',
+            guarantor_zip: 'postal-code'
+        };
+        Object.keys(map).forEach(function(id) {
+            const el = document.getElementById(id);
+            if (el && el.getAttribute('autocomplete') !== map[id]) {
+                el.setAttribute('autocomplete', map[id]);
+            }
+        });
+    }
+
+    function initBookNowAccessibility() {
+        if (bookNowSyncing || !document.getElementById('sage-form')) return;
+        bookNowSyncing = true;
+        try {
+            addBookNowAutocomplete();
+        } finally {
+            bookNowSyncing = false;
+        }
+    }
+
     // ============================================================
     // STEP 9: WATCH FOR DYNAMIC CHANGES
     // ============================================================
@@ -771,6 +806,7 @@
             fixIframeTitles();
             stopInfinitePhoneAnimations();
             fixJoinNowDecorativeImages();
+            initBookNowAccessibility();
             setHeaderOffset();
         });
 
@@ -778,7 +814,7 @@
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['class']
+            attributeFilter: ['class', 'style']
         });
     }
 
@@ -794,6 +830,7 @@
         fixJoinNowDecorativeImages();
         fixEspanolLanguage();
         fixLeaveSiteModal();
+        initBookNowAccessibility();
     }
 
     fixLeaveSiteModal();
