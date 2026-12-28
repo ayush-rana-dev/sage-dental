@@ -507,7 +507,7 @@ $team_heading = $is_spanish
                     <?php endif; ?>
                     <div class="dis">
                       <h3><?php the_title(); ?></h3>
-                      <i><?php echo get_field('dental_heading'); ?></i>
+                      <em><?php echo get_field('dental_heading'); ?></em>
                     </div>
                   </a>
 
@@ -1740,7 +1740,7 @@ $heading = $is_spanish
                 <div class="information">
                   <div class="dis">
                     <h3><?php the_title(); ?></h3>
-                    <i tabindex="0"><?php echo get_field('dental_heading'); ?></i>
+                    <em tabindex="0"><?php echo get_field('dental_heading'); ?></em>
                   </div>
                   <div tabindex="0">
                   <?php the_content(); ?>

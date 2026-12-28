@@ -2902,3 +2902,36 @@ body .dentists-slider .wrapper .img_wraper a.img:focus-visible {
   box-shadow: inset 0 0 0 6px #ffffff !important;
   border-radius: 10px !important;
 }
+
+/* ============================================================
+ * ADA-100143: DENTIST SPECIALTY EMPHASIZED TEXT (<i> -> <em>)
+ * ============================================================ */
+body .dentists-slider .img_wraper .dis em {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--white, #ffffff);
+  font-style: italic;
+}
+
+body .single-location-meet-members .sage-dentists-slider .img_wraper .dis em {
+  color: #ffffff;
+  font-style: italic;
+}
+
+@media (max-width: 1199px) {
+  body .dentists-slider .img_wraper .dis em {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 991px) {
+  body .dentists-slider .wrapper .information .dis em {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  body .single-location-meet-members .sage-dentists-slider .img_wraper .dis em {
+    font-size: 15px;
+  }
+}
