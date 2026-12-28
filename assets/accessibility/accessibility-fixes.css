@@ -1739,3 +1739,34 @@ body #sage-form.book-an-appointmen-new .step-indicator .step-item[role="link"]:f
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* ============================================================
+ * ADA-100018: BREADCRUMB NORMAL TEXT CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body .inner-banner-main .custom-breadcrumbs > a,
+body .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator) {
+  background: #E7F2ED !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+  border: 1px solid #C6DCE8 !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs > a::after,
+body .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator)::after {
+  display: none !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs > a .span-test-bredcrum,
+body .inner-banner-main .custom-breadcrumbs .main-parent-text {
+  position: relative;
+  z-index: 2;
+  color: #164B6E !important;
+  -webkit-text-fill-color: #164B6E !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs a.breadcrumb-home svg path {
+  stroke: #164B6E !important;
+}

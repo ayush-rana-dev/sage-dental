@@ -1767,14 +1767,7 @@ $home_label = $is_spanish ? 'Inicio' : 'Home';
     $output .= '<a href="' . esc_url(home_url('/')) . '" class="breadcrumb-home" aria-label="Breadcrumbs Home">';
     $output .= '<span class="span-test-bredcrum">';
     $output .= '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none" aria-hidden="true" focusable="false">
-    <path d="M10.1798 15.535V9.41518C10.1798 9.2123 10.0992 9.01772 9.95574 8.87426C9.81228 8.7308 9.6177 8.6502 9.41482 8.6502H6.35488C6.152 8.6502 5.95742 8.7308 5.81396 8.87426C5.6705 9.01772 5.5899 9.2123 5.5899 9.41518V15.535M1 7.12023C0.999947 6.89767 1.04845 6.67778 1.14212 6.4759C1.2358 6.27402 1.37239 6.095 1.54237 5.95134L6.89726 1.36144C7.1734 1.12805 7.52329 1 7.88485 1C8.24641 1 8.5963 1.12805 8.87244 1.36144L14.2273 5.95134C14.3973 6.095 14.5339 6.27402 14.6276 6.4759C14.7213 6.67778 14.7698 6.89767 14.7697 7.12023V14.0051C14.7697 14.4109 14.6085 14.8 14.3216 15.0869C14.0347 15.3739 13.6455 15.535 13.2397 15.535H2.52997C2.12419 15.535 1.73504 15.3739 1.44812 15.0869C1.16119 14.8 1 14.4109 1 14.0051V7.12023Z" stroke="url(#paint0_linear_129_1816)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <defs>
-    <linearGradient id="paint0_linear_129_1816" x1="15.8306" y1="-5.64434" x2="-5.72965" y2="-1.12469" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#1C689C"/>
-    <stop offset="0.491493" stop-color="#0AA7D6"/>
-    <stop offset="1" stop-color="#76A449"/>
-    </linearGradient>
-    </defs>
+    <path d="M10.1798 15.535V9.41518C10.1798 9.2123 10.0992 9.01772 9.95574 8.87426C9.81228 8.7308 9.6177 8.6502 9.41482 8.6502H6.35488C6.152 8.6502 5.95742 8.7308 5.81396 8.87426C5.6705 9.01772 5.5899 9.2123 5.5899 9.41518V15.535M1 7.12023C0.999947 6.89767 1.04845 6.67778 1.14212 6.4759C1.2358 6.27402 1.37239 6.095 1.54237 5.95134L6.89726 1.36144C7.1734 1.12805 7.52329 1 7.88485 1C8.24641 1 8.5963 1.12805 8.87244 1.36144L14.2273 5.95134C14.3973 6.095 14.5339 6.27402 14.6276 6.4759C14.7213 6.67778 14.7698 6.89767 14.7697 7.12023V14.0051C14.7697 14.4109 14.6085 14.8 14.3216 15.0869C14.0347 15.3739 13.6455 15.535 13.2397 15.535H2.52997C2.12419 15.535 1.73504 15.3739 1.44812 15.0869C1.16119 14.8 1 14.4109 1 14.0051V7.12023Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg> ' . esc_html($home_label) . '</span>';
     $output .= '</a>';
 
@@ -1784,11 +1777,11 @@ $home_label = $is_spanish ? 'Inicio' : 'Home';
 
         foreach ($parents as $parent) {
             $output .= '<span class="breadcrumb-separator" aria-hidden="true"> / </span>';
-            $output .= '<a href="' . esc_url(get_permalink($parent)) . '" class="breadcrumb-parent" tabindex="0" aria-label="' . esc_html(get_the_title($parent)) . '" >' . esc_html(get_the_title($parent)) . '</a>';
+            $output .= '<a href="' . esc_url(get_permalink($parent)) . '" class="breadcrumb-parent" aria-label="' . esc_html(get_the_title($parent)) . '" >' . esc_html(get_the_title($parent)) . '</a>';
         }
 
         $output .= '<span class="breadcrumb-separator" aria-hidden="true"> / </span>';
-        $output .= '<span class="breadcrumb-current" aria-current="page" tabindex="0"><span class="main-parent-text">' . esc_html(get_the_title($post->ID)) . '</span></span>';
+        $output .= '<span class="breadcrumb-current" aria-current="page"><span class="main-parent-text">' . esc_html(get_the_title($post->ID)) . '</span></span>';
     }
 
     // Single posts + Custom Post Types

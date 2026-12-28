@@ -104,7 +104,6 @@ if ($post && $post->post_parent) {
 <?php if(!empty($image['url'])) { ?>
   style="background-image: url('<?php echo esc_url($image['url']); ?>');"
 <?php } ?>>
-<section class="inner-banner-main mobile-banner" style="background-image: url('<?php echo esc_url(!empty($image['url']) ? $image['url'] : get_the_post_thumbnail_url(get_the_ID(), 'full')); ?>');"></section>
   <div class="container_main">
     <div class="wrapper">
         <?php if(!empty($small_heading)) { ?>
