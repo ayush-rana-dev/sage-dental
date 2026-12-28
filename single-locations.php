@@ -293,8 +293,8 @@ $appointment_text = $is_spanish
     : 'Book now';
 
 $appointment_aria = $is_spanish
-    ? 'Agenda tu cita'
-    : 'Book an appointment';
+    ? 'Agenda tu cita dental'
+    : 'Book now - Book an appointment';
 ?>
 
 <a class="main-btn animate-btn-main"
@@ -577,8 +577,8 @@ $appointment_texts = $is_spanish
     : 'Book now';
 
 $appointment_arias = $is_spanish
-    ? 'Agenda tu cita'
-    : 'Book an appointment';
+    ? 'Agenda tu cita dental'
+    : 'Book now - Book an appointment';
 ?>
         <a class="animate-btn-main" href="<?php echo esc_url($appointment_urls); ?>"
           aria-label="<?php echo $appointment_arias; ?>">
@@ -811,7 +811,7 @@ $form_heading = get_field('form_heading', 'option');
         <p class="small-p" tabindex="0"><?php echo $sub_heading; ?></p>
         <p class="small-p smal-last" tabindex="0"><?php echo $content; ?></p>
         <div class="btn-wpper">
-          <a class="animate-btn-main" href="<?php echo $button_link; ?>" aria-label="MORE ON SAGECARE+">
+          <a class="animate-btn-main" href="<?php echo esc_url($button_link); ?>" aria-label="<?php echo esc_attr($button_label ?: 'MORE ON SAGECARE+'); ?>">
             <span class="text"><?php echo $button_label; ?></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none"
               aria-hidden="true">
@@ -1315,8 +1315,8 @@ $view_location_text = $is_spanish
     : 'View Location';
 
 $view_location_aria = $is_spanish
-    ? 'Ver ubicación de Sage Dental ' . $location->post_title
-    : $location->post_title . ' Sage Dental Location';
+    ? 'Ver ubicación - Sage Dental de ' . $location->post_title
+    : 'View Location - Sage Dental of ' . $location->post_title;
 ?>
             <div class="cta-btn-location btn-wpper">
                 <a class="animate-btn-main" href="<?php echo esc_url(get_permalink($location->ID)); ?>" aria-label="<?php echo esc_attr($view_location_aria); ?>">
