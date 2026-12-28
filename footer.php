@@ -1320,12 +1320,16 @@ document.addEventListener("DOMContentLoaded", function () {
       slidesToShow: 1,
       autoplay: true,           // Enable auto-scroll
       autoplaySpeed: 5000,
-      arrows: false,
+      arrows: true,
+      dots: true,
+      prevArrow: '.all_services_sec .prev_arrow_p',
+      nextArrow: '.all_services_sec .next_arrow_n',
       responsive: [
         {
           breakpoint: 768,
           settings: {
-            arrows: false,
+            arrows: true,
+            dots: true,
             centerMode: true,
             centerPadding: '40px',
             slidesToShow: 1
@@ -1334,9 +1338,10 @@ document.addEventListener("DOMContentLoaded", function () {
         {
           breakpoint: 480,
           settings: {
-            arrows: false,
-            centerMode: true,
-            centerPadding: '40px',
+            arrows: true,
+            dots: true,
+            centerMode: false,
+            centerPadding: '0px',
             slidesToShow: 1
           }
         }

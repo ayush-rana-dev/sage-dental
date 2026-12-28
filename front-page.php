@@ -1523,19 +1523,21 @@ if ($is_spanish) :
       ?>
     </div>
     
-      <!--    <div class="slider_btn_new">-->
-      <!--  <button class="slider_arrow prev_arrow_p my-carousel__control--prev slick-arrow" aria-label="Previous slide" style="">-->
-      <!--    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true">-->
-      <!--      <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>-->
-      <!--    </svg>-->
-      <!--  </button> -->
-
-      <!--  <button class="slider_arrow next_arrow_n my-carousel__control--next slick-arrow" aria-label="Next slide" style="">-->
-      <!--    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true">-->
-      <!--      <path d="M1 19.4834L10.2417 10.2417L1 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>-->
-      <!--    </svg>-->
-      <!--  </button>-->
-      <!--</div>-->
+        <div class="slider_btn_new sage-carousel-controls">
+          <button type="button" class="slider_arrow prev_arrow_p my-carousel__control--prev slick-arrow" aria-label="Previous specialty">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true">
+              <path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button type="button" class="slider_arrow sage-carousel-toggle" data-carousel-target=".mobile-card-wrap" aria-label="Stop slide rotation" aria-pressed="false">
+            <span class="sage-toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
+          </button>
+          <button type="button" class="slider_arrow next_arrow_n my-carousel__control--next slick-arrow" aria-label="Next specialty">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true">
+              <path d="M1 19.4834L10.2417 10.2417L1 1" stroke="#257CE1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
     
     <div class="btn-wpper mobile-btn">
           <?php if (!empty($we_specialize_cta_button['url']) && !empty($we_specialize_cta_button['title'])): ?>

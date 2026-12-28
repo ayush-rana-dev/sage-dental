@@ -2180,3 +2180,74 @@ body .tips_sec .loop-card:not(.active) a,
 body .tips_sec .loop-card:not(.active) button {
   visibility: hidden !important;
 }
+
+/* ============================================================
+ * ADA-100022: RESIZE TEXT (200%) & SPECIALTIES CAROUSEL CONTROLS
+ * ============================================================ */
+body .all_services_sec .slider_btn_new {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  body .all_services_sec .slider_btn_new {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  body .all_services_sec .slider_btn_new .slider_arrow {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    border: 2px solid #1C689C;
+    background-color: #ffffff;
+    color: #1C689C;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  body .all_services_sec .slider_btn_new .slider_arrow svg path {
+    stroke: #1C689C !important;
+  }
+
+  body .all_services_sec .mobile-card-wrap .slick-dots {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+  }
+
+  body .all_services_sec .mobile-card-wrap .slick-dots li button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #1C689C;
+    background: #ffffff;
+    color: #1C689C;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  body .all_services_sec .mobile-card-wrap .slick-dots li.slick-active button {
+    background: #1C689C;
+    color: #ffffff;
+  }
+}
+
+body .all_services_sec .card-wraper.dektop-card-wrap .card_main:focus-within {
+  width: 70%;
+}
+
+body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
+  height: auto !important;
+}
