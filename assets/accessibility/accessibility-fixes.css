@@ -2182,6 +2182,65 @@ body .tips_sec .loop-card:not(.active) button {
 }
 
 /* ============================================================
+ * ADA-100025: PAUSE, STOP, HIDE TIMED / MOVING ANIMATIONS
+ * ============================================================ */
+body .insurance_box .search-container {
+  border: 2px solid #1C689C;
+}
+
+body .insurance_box .search-container::after {
+  animation: rotate 4s linear 1 forwards !important;
+}
+
+body .slider_sec .logo-slider.sage-motion-paused .slick-track {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .insurance_box .search-container::after {
+    animation: none !important;
+    display: none !important;
+  }
+
+  body .baner {
+    transition: none !important;
+  }
+
+  body .counter_sec .counter-box {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+body .technology_sec .marquee-main {
+  position: relative;
+}
+
+body .sage-motion-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 14px;
+  margin-top: 10px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background-color: #0B253A;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body .sage-motion-toggle-btn:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px #0B253A !important;
+}
+
+/* ============================================================
  * ADA-100022: RESIZE TEXT (200%) & SPECIALTIES CAROUSEL CONTROLS
  * ============================================================ */
 body .all_services_sec .slider_btn_new {

@@ -1244,7 +1244,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       sliders.forEach(slider => {
         const list = slider.querySelector('.js-carousel-list');
-        if (!list) return;
+        if (!list || slider.dataset.vCarouselInit === 'true') return;
+        slider.dataset.vCarouselInit = 'true';
 
         // Wait until images load (WP lazy load safe)
         const images = list.querySelectorAll('img');
@@ -1270,6 +1271,8 @@ document.addEventListener("DOMContentLoaded", function () {
           if (!height) return;
 
           const clone = list.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          if ('inert' in clone) clone.inert = true;
           slider.appendChild(clone);
 
           let pos = 0;
@@ -1278,13 +1281,15 @@ document.addEventListener("DOMContentLoaded", function () {
           list.style.transform = 'translateY(0)';
           clone.style.transform = `translateY(${height}px)`;
 
-          let paused = false;
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduced) slider.dataset.paused = 'true';
+          let hoverPaused = false;
 
-          slider.addEventListener('mouseenter', () => paused = true);
-          slider.addEventListener('mouseleave', () => paused = false);
+          slider.addEventListener('mouseenter', () => hoverPaused = true);
+          slider.addEventListener('mouseleave', () => hoverPaused = false);
 
           function animate() {
-            if (!paused) {
+            if (!hoverPaused && slider.dataset.paused !== 'true') {
               pos -= speed;
 
               if (Math.abs(pos) >= height) {

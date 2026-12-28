@@ -1769,8 +1769,31 @@
         });
     }
 
+    function initHomepageMotionControls() {
+        const techSlider = document.querySelector('.technology_sec .js-carousel');
+        if (techSlider && !document.getElementById('sage-tech-pause-btn')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'sage-tech-pause-btn';
+            btn.className = 'sage-motion-toggle-btn';
+            const isPaused = techSlider.dataset.paused === 'true';
+            btn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+            btn.setAttribute('aria-label', isPaused ? 'Start image scroll' : 'Stop image scroll');
+            btn.textContent = isPaused ? 'Play' : 'Pause';
+            btn.addEventListener('click', function() {
+                const nextPaused = techSlider.dataset.paused !== 'true';
+                techSlider.dataset.paused = nextPaused ? 'true' : 'false';
+                btn.setAttribute('aria-pressed', nextPaused ? 'true' : 'false');
+                btn.setAttribute('aria-label', nextPaused ? 'Start image scroll' : 'Stop image scroll');
+                btn.textContent = nextPaused ? 'Play' : 'Pause';
+            });
+            const marqueeHost = techSlider.closest('.marquee-main') || techSlider.parentElement;
+            if (marqueeHost) marqueeHost.appendChild(btn);
+        }
+    }
+
     function initHomepageAccessibility() {
-        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec') && !document.querySelector('.tips_sec'))) return;
+        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec') && !document.querySelector('section.tabs-sec') && !document.querySelector('.tips_sec') && !document.querySelector('.technology_sec'))) return;
         homeSyncing = true;
         try {
             fixHomepageOfferLinks();
@@ -1778,6 +1801,7 @@
             buildHomepageWheelTabs();
             syncTipsCardFocusability();
             syncSwiperOfferSlides();
+            initHomepageMotionControls();
         } finally {
             homeSyncing = false;
         }

@@ -149,21 +149,25 @@ jQuery(document).ready(function ($) {
     });
 
     function startCounters() {
-
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         $('.counter_sec .number-counter').each(function () {
 
             let $this = $(this);
             let text = $this.text().trim();
             let number = parseInt(text.replace(/\D/g, ''));
 
-            if (!number) return;
+            if (!number || reduced) {
+                $this.text(text);
+                return;
+            }
 
             let suffix = text.replace(/\d+/, '');
             let count = 0;
+            let step = Math.max(1, Math.ceil(number / 20));
             let speed = 80;
 
             let interval = setInterval(function () {
-                count++;
+                count = Math.min(number, count + step);
                 $this.text(count + suffix);
 
                 if (count >= number) {
@@ -295,18 +299,39 @@ function initSvgScroll() {
    
    const items = document.querySelectorAll('.wave-item');
     const master = gsap.timeline({ repeat: -1 });
+    let heroCaptionUpdate = null;
 
     if (typeof window !== "undefined") {
         const section = document.querySelector(".baner");
-        
-        // ✅ Get images from the hidden gallery div
-        const galleryImages = document.querySelectorAll('.images-gallery-kids .kids-banner-slider');
         const bgImages = [];
-        
-        // Extract image URLs from the gallery
-        galleryImages.forEach(img => {
-            bgImages.push(img.src); // Store the full image URL
-        });
+        const galleryImages = document.querySelectorAll('.images-gallery-kids .kids-banner-slider');
+        galleryImages.forEach(img => bgImages.push(img.src));
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.__sageHeroControl = {
+            timeline: master,
+            section: section,
+            bgImages: bgImages,
+            items: items,
+            currentIndex: 0,
+            setSlide: function (idx) {
+                if (!section || !bgImages.length) return;
+                const safeIdx = ((idx % bgImages.length) + bgImages.length) % bgImages.length;
+                this.currentIndex = safeIdx;
+                section.style.backgroundImage = `url(${bgImages[safeIdx]})`;
+                const capEl = document.getElementById('sage-hero-slide-caption');
+                const waveBtn = items[safeIdx] ? items[safeIdx].querySelector('.wave-btn') : null;
+                if (capEl && waveBtn) capEl.textContent = waveBtn.textContent.trim();
+                const statusEl = document.getElementById('sage-hero-slide-status');
+                if (statusEl) statusEl.textContent = `Highlight ${safeIdx + 1} of ${bgImages.length}`;
+            },
+            pause: function () { master.pause(); if (section) section.dataset.heroPaused = 'true'; },
+            play: function () { master.resume(); if (section) section.dataset.heroPaused = 'false'; },
+            isPaused: function () { return master.paused(); }
+        };
+        heroCaptionUpdate = function (i) {
+            if (window.__sageHeroControl) window.__sageHeroControl.setSlide(i);
+        };
+        if (reduced) master.pause();
 
         // ✅ PRELOAD all images on page load
         const images = [];
@@ -365,6 +390,7 @@ function initSvgScroll() {
                     // Use modulo to cycle through images based on available items
                     const imgIndex = i % bgImages.length;
                     section.style.backgroundImage = `url(${bgImages[imgIndex]})`;
+                    if (heroCaptionUpdate) heroCaptionUpdate(imgIndex);
                 }
             });
 

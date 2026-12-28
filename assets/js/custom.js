@@ -7,7 +7,8 @@
 
     sliders.forEach(slider => {
       const list = slider.querySelector('.js-carousel-list');
-      if (!list) return;
+      if (!list || slider.dataset.vCarouselInit === 'true') return;
+      slider.dataset.vCarouselInit = 'true';
 
       // Wait until images load (WP lazy load safe)
       const images = list.querySelectorAll('img');
@@ -33,6 +34,8 @@
         if (!height) return;
 
         const clone = list.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        if ('inert' in clone) clone.inert = true;
         slider.appendChild(clone);
 
         let pos = 0;
@@ -41,13 +44,15 @@
         list.style.transform = 'translateY(0)';
         clone.style.transform = `translateY(${height}px)`;
 
-        let paused = false;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) slider.dataset.paused = 'true';
+        let hoverPaused = false;
 
-        slider.addEventListener('mouseenter', () => paused = true);
-        slider.addEventListener('mouseleave', () => paused = false);
+        slider.addEventListener('mouseenter', () => hoverPaused = true);
+        slider.addEventListener('mouseleave', () => hoverPaused = false);
 
         function animate() {
-          if (!paused) {
+          if (!hoverPaused && slider.dataset.paused !== 'true') {
             pos -= speed;
 
             if (Math.abs(pos) >= height) {
@@ -85,45 +90,30 @@ jQuery('#menu-item-47337').after(
   '<a href="javascript:void(0)" onclick="window.ours_consent.showPreferences();" class="osano-cookie-preferences-link">Preferencias de cookies <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"> <path d="M1 10L5.5 5.5L1 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </svg></a>' + '</a>'
 );
 
-// Audit Report JS Aria-hidden FAILING ELEMENTS
-
-jQuery(document).on('init reInit afterChange', '.logo-slider', function () {
-  jQuery('.slick-slide[aria-hidden="true"]').attr('tabindex', '-1');
-});
-
-
-
 jQuery(document).ready(function($) {
-
-    function fixAriaHidden() {
-        $('.slick-slide[aria-hidden="true"]').attr('tabindex', '-1');
-        $('.slick-slide[aria-hidden="false"]').attr('tabindex', '0');
-    }
-
-    // Run on load
-    fixAriaHidden();
-
-    // Run after slide change
-    $('.logo-slider, .testimonial_slider').on('afterChange', function() {
-        fixAriaHidden();
-    });
-
-});
-	
-jQuery(document).ready(function($){
-
-    function removeAriaHidden() {
-        $('.slick-slide').each(function(){
-            $(this).removeAttr('aria-hidden');
+    function syncSlickAccessibility(scope) {
+        var $sliders = scope ? $(scope) : $('.logo-slider, .testimonial_slider, .mobile-card-wrap');
+        $sliders.each(function() {
+            var $slider = $(this);
+            $slider.find('.slick-slide').each(function() {
+                var $slide = $(this);
+                var isCloned = $slide.hasClass('slick-cloned');
+                var isActive = !isCloned && $slide.hasClass('slick-active');
+                $slide.attr('aria-hidden', isActive ? 'false' : 'true');
+                $slide.attr('tabindex', isActive ? '0' : '-1');
+                if ('inert' in this) this.inert = !isActive;
+                $slide.find('a, button').attr('tabindex', isActive ? '0' : '-1');
+                if (isCloned) {
+                    $slide.find('img').attr('alt', '').attr('aria-hidden', 'true');
+                }
+            });
         });
     }
 
-    // Run immediately
-    removeAriaHidden();
-
-    // Run repeatedly to override Slick
-    setInterval(removeAriaHidden, 500);
-
+    syncSlickAccessibility();
+    $(document).on('init reInit afterChange setPosition', '.logo-slider, .testimonial_slider, .mobile-card-wrap', function() {
+        syncSlickAccessibility(this);
+    });
 });
 
 jQuery(document).ready(function($) {
