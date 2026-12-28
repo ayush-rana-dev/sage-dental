@@ -1770,3 +1770,47 @@ body .inner-banner-main .custom-breadcrumbs .main-parent-text {
 body .inner-banner-main .custom-breadcrumbs a.breadcrumb-home svg path {
   stroke: #164B6E !important;
 }
+
+/* ============================================================
+ * ADA-100017: BREADCRUMB HOVER & FOCUS TEXT CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body .inner-banner-main .custom-breadcrumbs > a:hover,
+body .inner-banner-main .custom-breadcrumbs > a:focus,
+body .inner-banner-main .custom-breadcrumbs > a:focus-visible {
+  background: #1C689C !important;
+  background-image: none !important;
+  border-color: #1C689C !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs > a:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs > a:hover .span-test-bredcrum,
+body .inner-banner-main .custom-breadcrumbs > a:focus .span-test-bredcrum,
+body .inner-banner-main .custom-breadcrumbs > a:focus-visible .span-test-bredcrum,
+body .inner-banner-main .custom-breadcrumbs > a:hover .main-parent-text,
+body .inner-banner-main .custom-breadcrumbs > a:focus .main-parent-text,
+body .inner-banner-main .custom-breadcrumbs > a:focus-visible .main-parent-text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover svg path,
+body .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus svg path,
+body .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible svg path {
+  stroke: #ffffff !important;
+}
+
+body .inner-banner-main .custom-breadcrumbs > span.breadcrumb-current,
+body .inner-banner-main .custom-breadcrumbs > span.breadcrumb-current:hover {
+  background: #E7F2ED !important;
+  background-image: none !important;
+  color: #164B6E !important;
+  -webkit-text-fill-color: #164B6E !important;
+  cursor: default !important;
+}
