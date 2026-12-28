@@ -666,9 +666,9 @@ if ($section && !empty($section['scroll_rows'])):
         ?>
           <div class="main-row row-count-<?php echo $count; ?>">
             <?php if ($add_svg_line): ?>
-              <div class="svg-wrap-new">
-                <?php echo $blank_line_svg; ?>
-                <?php echo $fill_line_svg; ?>
+              <div class="svg-wrap-new" aria-hidden="true">
+                <?php echo preg_replace('/<svg\b(?![^>]*\baria-hidden)/i', '<svg aria-hidden="true" focusable="false"', (string)$blank_line_svg); ?>
+                <?php echo preg_replace('/<svg\b(?![^>]*\baria-hidden)/i', '<svg aria-hidden="true" focusable="false"', (string)$fill_line_svg); ?>
               </div>
             <?php endif; ?>
             <div class="left">
@@ -732,8 +732,8 @@ if ($section && !empty($section['scroll_rows'])):
             </div>
 
             <?php if ($show_icon && $svg_icon): ?>
-              <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>">
-                <?php echo $svg_icon; ?>
+              <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>" aria-hidden="true">
+                <?php echo preg_replace('/<svg\b(?![^>]*\baria-hidden)/i', '<svg aria-hidden="true" focusable="false"', (string)$svg_icon); ?>
               </span>
             <?php endif; ?>
 
@@ -917,7 +917,7 @@ $search_error = $is_spanish
 
 
 <!-- logo slider start -->
-<section class="slider_sec location_insurance">
+<section class="slider_sec location_insurance" role="region" aria-roledescription="carousel" aria-label="Accepted dental insurance providers">
   <div class="logo-slider">
     <?php
     $our_dental_insurance_group = get_field('location_our_dental_insurance_group');
@@ -927,14 +927,25 @@ $search_error = $is_spanish
     if ($our_dental_insurance_group && !empty($our_dental_insurance_group['our_dental_insurance_images'])):
       foreach ($our_dental_insurance_group['our_dental_insurance_images'] as $our_dental_insurance_more):
         $our_dental_insurance_image = $our_dental_insurance_more['our_dental_insurance_image'] ?? '';
+        if (!empty($our_dental_insurance_image['url'])) :
+          $alt_raw = trim((string)($our_dental_insurance_image['alt'] ?? ''));
+          if (strcasecmp($alt_raw, 'Aetna Inscurance') === 0) $alt_raw = 'Aetna Insurance';
+          if ($alt_raw === '' || strcasecmp($alt_raw, 'Insurance Logo') === 0) {
+              $fname = pathinfo(parse_url($our_dental_insurance_image['url'], PHP_URL_PATH) ?: '', PATHINFO_FILENAME);
+              $clean_name = ucwords(trim(preg_replace('/\d+$/', '', str_replace(['-', '_'], ' ', $fname))));
+              $alt = $clean_name ? ($clean_name . ' Insurance') : 'Accepted Dental Insurance Provider';
+          } else {
+              $alt = $alt_raw;
+          }
     ?>
         <div class="slide">
           <div class="img">
-            <img src="<?php echo $our_dental_insurance_image['url']; ?>" alt="<?php echo $our_dental_insurance_image['alt']; ?>" />
+            <img src="<?php echo esc_url($our_dental_insurance_image['url']); ?>" alt="<?php echo esc_attr($alt); ?>" />
 
           </div>
         </div>
     <?php
+        endif;
       endforeach;
     endif;
     ?>
@@ -1331,7 +1342,7 @@ $view_location_aria = $is_spanish
             return L.divIcon({
                 className: 'custom-pin',
                 html: '<div style="' + filter + '">' +
-                    '<svg ' + svgSize + ' viewBox="0 0 14 19" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">' +
+                    '<svg ' + svgSize + ' aria-hidden="true" focusable="false" viewBox="0 0 14 19" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">' +
                     '<path d="M13.8301 7.41504C13.8301 11.4188 9.38847 15.5886 7.89697 16.8764C7.75802 16.9809 7.58889 17.0374 7.41504 17.0374C7.24119 17.0374 7.07206 16.9809 6.93311 16.8764C5.44161 15.5886 1 11.4188 1 7.41504C1 5.71366 1.67587 4.08197 2.87892 2.87892C4.08197 1.67587 5.71366 1 7.41504 1C9.11641 1 10.7481 1.67587 11.9512 2.87892C13.1542 4.08197 13.8301 5.71366 13.8301 7.41504Z" fill="' + color + '" stroke="black" stroke-width="1"/>' +
                     '<circle cx="7.4" cy="7.4" r="2.4" fill="white" stroke="black" stroke-width="1"/>' +
                     '</svg>' +
@@ -1390,7 +1401,7 @@ $view_location_aria = $is_spanish
             `;
             
             // Add marker with popup
-            L.marker([location.lat, location.lng], {icon: icon})
+            L.marker([location.lat, location.lng], {icon: icon, title: 'Sage Dental of ' + location.title, alt: 'Sage Dental of ' + location.title})
                 .bindPopup(popupContent, {
                     maxWidth: 300,
                     minWidth: 200,
@@ -1556,7 +1567,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return L.divIcon({
             className: 'custom-pin',
             html: '<div style="filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.4));">' +
-                '<svg width="24" height="32" viewBox="0 0 14 19" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">' +
+                '<svg width="24" height="32" aria-hidden="true" focusable="false" viewBox="0 0 14 19" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">' +
                 '<path d="M13.8301 7.41504C13.8301 11.4188 9.38847 15.5886 7.89697 16.8764C7.75802 16.9809 7.58889 17.0374 7.41504 17.0374C7.24119 17.0374 7.07206 16.9809 6.93311 16.8764C5.44161 15.5886 1 11.4188 1 7.41504C1 5.71366 1.67587 4.08197 2.87892 2.87892C4.08197 1.67587 5.71366 1 7.41504 1C9.11641 1 10.7481 1.67587 11.9512 2.87892C13.1542 4.08197 13.8301 5.71366 13.8301 7.41504Z" fill="' + color + '" stroke="black" stroke-width="1"/>' +
                 '<circle cx="7.4" cy="7.4" r="2.4" fill="white" stroke="black" stroke-width="1"/>' +
                 '</svg>' +
@@ -1590,7 +1601,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         `;
         
-        L.marker([location.lat, location.lng], {icon: icon})
+        L.marker([location.lat, location.lng], {icon: icon, title: 'Sage Dental of ' + location.title, alt: 'Sage Dental of ' + location.title})
             .bindPopup(popupContent, {
                 maxWidth: 300,
                 minWidth: 200

@@ -1566,10 +1566,17 @@
     }
 
     function fixHomepageImageFunctions() {
-        document.querySelectorAll('.svg-wrap-new, .svg-wrap-new svg, .service-page-scroll-sec span.icon-comon, .service-page-scroll-sec span.icon-comon svg, .service-page-scroll-sec span.icon-comon img, .animate-btn-main svg, .baner .wave-svg, .baner .wave-btn svg, .counter_sec .counter-box img').forEach(function(el) {
+        document.querySelectorAll('.svg-wrap-new, .svg-wrap-new svg, .service-page-scroll-sec span.icon-comon, .service-page-scroll-sec span.icon-comon svg, .service-page-scroll-sec span.icon-comon img, .animate-btn-main svg, .baner .wave-svg, .baner .wave-btn svg, .counter_sec .counter-box img, .nearby-location-section svg, .nearby-location-section .leaflet-tile-pane img, .nearby-location-section .leaflet-shadow-pane img').forEach(function(el) {
             if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
             if (el.tagName === 'IMG' && el.getAttribute('alt') !== '') el.setAttribute('alt', '');
             if (el.tagName.toLowerCase() === 'svg' && el.getAttribute('focusable') !== 'false') el.setAttribute('focusable', 'false');
+        });
+
+        document.querySelectorAll('.slider_sec .logo-slider .slick-slide').forEach(function(slide) {
+            const isCloned = slide.classList.contains('slick-cloned');
+            if (!isCloned && slide.hasAttribute('aria-hidden')) {
+                slide.removeAttribute('aria-hidden');
+            }
         });
 
         document.querySelectorAll('.slider_sec .logo-slider .slick-slide img').forEach(function(img) {
@@ -1918,6 +1925,12 @@
             if (track) {
                 track.setAttribute('aria-atomic', 'false');
                 if (!track.hasAttribute('aria-live')) track.setAttribute('aria-live', reduced ? 'polite' : 'off');
+            }
+            if ($) {
+                $(logoSlider).off('init.sageLogoA11y reInit.sageLogoA11y afterChange.sageLogoA11y setPosition.sageLogoA11y')
+                    .on('init.sageLogoA11y reInit.sageLogoA11y afterChange.sageLogoA11y setPosition.sageLogoA11y', function() {
+                        fixHomepageImageFunctions();
+                    });
             }
             const realLogos = Array.from(logoSlider.querySelectorAll('.slick-slide:not(.slick-cloned)'));
             realLogos.forEach(function(slide, i) {
