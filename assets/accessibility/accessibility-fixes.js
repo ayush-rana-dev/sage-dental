@@ -1548,11 +1548,51 @@
         });
     }
 
+    function fixHomepageImageFunctions() {
+        document.querySelectorAll('.svg-wrap-new svg, .service-page-scroll-sec span.icon-comon svg, .baner .wave-svg, .counter_sec .counter-box img').forEach(function(el) {
+            if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
+            if (el.tagName === 'IMG' && el.getAttribute('alt') !== '') el.setAttribute('alt', '');
+            if (el.tagName.toLowerCase() === 'svg' && el.getAttribute('focusable') !== 'false') el.setAttribute('focusable', 'false');
+        });
+
+        document.querySelectorAll('.slider_sec .logo-slider .slick-slide img').forEach(function(img) {
+            const isCloned = !!img.closest('.slick-cloned');
+            if (isCloned) {
+                if (img.getAttribute('alt') !== '') img.setAttribute('alt', '');
+                if (img.getAttribute('aria-hidden') !== 'true') img.setAttribute('aria-hidden', 'true');
+            } else {
+                let alt = (img.getAttribute('alt') || '').trim();
+                if (/inscurance/i.test(alt)) alt = alt.replace(/inscurance/ig, 'Insurance');
+                if (!alt || /^insurance logo$/i.test(alt)) {
+                    const srcName = (img.getAttribute('src') || '').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+                    const pretty = srcName.replace(/[-_]+/g, ' ').replace(/\d+$/, '').trim();
+                    alt = pretty ? pretty.replace(/\b\w/g, function(c) { return c.toUpperCase(); }) + ' Insurance' : 'Accepted Dental Insurance Provider';
+                }
+                if (img.getAttribute('alt') !== alt) img.setAttribute('alt', alt);
+                if (img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
+            }
+        });
+
+        document.querySelectorAll('.tabs-sec .content-right-svg-only > img, .tabs-sec .mobile-image-set-sage > img').forEach(function(img) {
+            if (img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
+            const alt = (img.getAttribute('alt') || '').trim();
+            if (!alt || /^patients love image$/i.test(alt) || /^group-102$/i.test(alt)) {
+                img.setAttribute('alt', 'Experience the Sage Dental Difference');
+            }
+        });
+
+        document.querySelectorAll('.testimonial_sec .disc .start').forEach(function(stars) {
+            if (stars.getAttribute('role') !== 'img') stars.setAttribute('role', 'img');
+            if (!stars.getAttribute('aria-label')) stars.setAttribute('aria-label', '5 out of 5 stars');
+        });
+    }
+
     function initHomepageAccessibility() {
-        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec'))) return;
+        if (homeSyncing || (!document.querySelector('section.baner') && !document.querySelector('.slider-sec') && !document.querySelector('.testimonial_sec'))) return;
         homeSyncing = true;
         try {
             fixHomepageOfferLinks();
+            fixHomepageImageFunctions();
         } finally {
             homeSyncing = false;
         }

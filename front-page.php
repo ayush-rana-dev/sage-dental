@@ -49,11 +49,11 @@
       </div>
     </div>
 
-<div class="images-gallery-kids" style="display:none">
-	<img src="<?php echo $banner_image_one;?>" alt="Child Smiling" aria-hidden="true" class="kids-banner-slider">
-	<img src="<?php echo $banner_image_two;?>" alt="Group Childs Kids" aria-hidden="true" class="kids-banner-slider">
-	<img src="<?php echo $banner_image_third;?>" alt="Person Smile Building" aria-hidden="true" class="kids-banner-slider">
-	<img src="<?php echo $banner_image_four;?>" alt="Happy Couples" aria-hidden="true" class="kids-banner-slider">
+<div class="images-gallery-kids" style="display:none" aria-hidden="true">
+	<img src="<?php echo $banner_image_one;?>" alt="" aria-hidden="true" class="kids-banner-slider">
+	<img src="<?php echo $banner_image_two;?>" alt="" aria-hidden="true" class="kids-banner-slider">
+	<img src="<?php echo $banner_image_third;?>" alt="" aria-hidden="true" class="kids-banner-slider">
+	<img src="<?php echo $banner_image_four;?>" alt="" aria-hidden="true" class="kids-banner-slider">
 </div>
    
   </div>
@@ -98,7 +98,7 @@
   <!-- SVG 4 -->
   <div class="wave-item svg-wave-four blue_svg" data-color="#257CE1">
     <button class="wave-btn" aria-label="Advanced Care & Solutions" role="button"><span class=""><?php echo $forth_slide_name; ?></span></button>
-    <svg class="wave-svg" viewBox="0 0 1008 92">
+    <svg class="wave-svg" viewBox="0 0 1008 92" aria-hidden="true">
       <path class="wave-path"
         d="M1007 1.44742C974.584 7.90682 946.059 19.1708 846.117 44.4433C743.58 70.3724 645.167 81.2744 525.312 43.1848C446.089 20.4947 313.642 -39.7453 142.642 43.1848C64.9641 80.8564 80.7732 79.46 5 88.4291"
         fill="none" stroke-width="2"/>
@@ -141,7 +141,7 @@ foreach ($posts as $p) {
 <section class="tabs-sec">
   <div class="container container_main">
       <div class="mobile-image-set-sage">
-        <img src="<?php echo site_url(); ?>/wp-content/uploads/2025/12/Group-102.png" aria-hidden="true" alt="group-102">
+        <img src="<?php echo site_url(); ?>/wp-content/uploads/2025/12/Group-102.png" alt="Experience the Sage Dental Difference">
 </div>
     <div class="wrapper">
       <div class="left">
@@ -1249,13 +1249,13 @@ $is_spanish = apply_filters('wpml_current_language', null) === 'es';
             data-index="<?php echo esc_attr( $index + 1 ); ?>"
         >
             <?php if ( ! empty( $patients_love_image['url'] ) ) : ?>
-                <img src="<?php echo esc_url( $patients_love_image['url'] ); ?>"   alt="<?php echo esc_attr( ($patients_love_image['alt'] ?: 'Patients Love Image')) ?>" aria-hidden="true" class="dektop-version">
+                <img src="<?php echo esc_url( $patients_love_image['url'] ); ?>" alt="<?php echo esc_attr( !empty($patients_love_image['alt']) && $patients_love_image['alt'] !== 'Patients Love Image' ? $patients_love_image['alt'] : 'Experience the Sage Dental Difference' ); ?>" class="dektop-version">
             <?php endif; ?>
 
             <div class="info">
                 <?php if ( ! empty( $patients_love_icon['url'] ) ) : ?>
                 <div class="icon">
-                    <img src="<?php echo $patients_love_icon['url']; ?>" alt="Patients love Sage Dental">
+                    <img src="<?php echo esc_url($patients_love_icon['url']); ?>" alt="<?php echo esc_attr(!empty($patients_love_title) ? $patients_love_title : 'Patients love Sage Dental'); ?>">
                    
                 </div>
                 <?php endif; ?>
@@ -1852,7 +1852,7 @@ $current_language = apply_filters('wpml_current_language', null);
                                 <?php if (!empty($love_sage_image_url)): ?>
                                     <img src="<?php echo esc_url($love_sage_image_url); ?>"
                                          aria-hidden="true"
-                                         alt="<?php echo esc_attr($love_sage_content); ?>">
+                                         alt="">
                                 <?php endif; ?>
 
                                 <span class="counter <?php echo esc_attr($counter_class); ?>">
@@ -2094,9 +2094,15 @@ $is_spanish = apply_filters('wpml_current_language', null) === 'es';
         ?>
         
     <?php
-    $alt = !empty($our_dental_insurance_image['alt'])
-        ? $our_dental_insurance_image['alt']
-        : 'Insurance Logo';
+    $alt_raw = trim((string)($our_dental_insurance_image['alt'] ?? ''));
+    if (strcasecmp($alt_raw, 'Aetna Inscurance') === 0) $alt_raw = 'Aetna Insurance';
+    if ($alt_raw === '' || strcasecmp($alt_raw, 'Insurance Logo') === 0) {
+        $fname = pathinfo(parse_url($our_dental_insurance_image['url'], PHP_URL_PATH) ?: '', PATHINFO_FILENAME);
+        $clean_name = ucwords(trim(preg_replace('/\d+$/', '', str_replace(['-', '_'], ' ', $fname))));
+        $alt = $clean_name ? ($clean_name . ' Insurance') : 'Accepted Dental Insurance Provider';
+    } else {
+        $alt = $alt_raw;
+    }
     ?>
         
     <div class="slide" disabled>
@@ -2149,16 +2155,16 @@ if ($section && !empty($section['scroll_rows'])) :
       ?>
       <div class="main-row row-count-<?php echo $count; ?>">
         <?php  if ($add_svg_line) : ?>
-    <div class="svg-wrap-new">
-        <?php echo $blank_line_svg; ?>
-        <?php echo $fill_line_svg; ?>
+    <div class="svg-wrap-new" aria-hidden="true">
+        <?php echo preg_replace('/<svg(?![^>]*aria-hidden)\b/i', '<svg aria-hidden="true" focusable="false"', $blank_line_svg); ?>
+        <?php echo preg_replace('/<svg(?![^>]*aria-hidden)\b/i', '<svg aria-hidden="true" focusable="false"', $fill_line_svg); ?>
     </div>
 <?php endif; ?>
         <div class="left">
           <?php if ($layout === 'image_left') : ?>
             <?php if (!empty($image['url'])) : ?>
               <div class="img-div">
-                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_html($heading); ?>: <?php echo esc_html($desc); ?>" tabindex="0">
+                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr(!empty($image['alt']) ? $image['alt'] : $heading); ?>">
               </div>
             <?php endif; ?>
           <?php else : ?>
@@ -2184,7 +2190,7 @@ if ($section && !empty($section['scroll_rows'])) :
           <?php if ($layout === 'image_right') : ?>
             <?php if (!empty($image['url'])) : ?>
               <div class="img-div">
-                <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_html($heading); ?>: <?php echo esc_html($desc); ?>" tabindex="0">
+                <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr(!empty($image['alt']) ? $image['alt'] : $heading); ?>">
               </div>
             <?php endif; ?>
           <?php else : ?>
@@ -2207,8 +2213,8 @@ if ($section && !empty($section['scroll_rows'])) :
         </div>
 
         <?php if ($show_icon && $svg_icon) : ?>
-          <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>">
-            <?php echo $svg_icon; ?>
+          <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>" aria-hidden="true">
+            <?php echo preg_replace('/<svg(?![^>]*aria-hidden)\b/i', '<svg aria-hidden="true" focusable="false"', $svg_icon); ?>
           </span>
         <?php endif; ?>
 
@@ -2270,7 +2276,7 @@ $newheading = $is_spanish
               width="60"
               height="60"
               viewBox="0 0 60 60"
-              fill="none">
+              fill="none" aria-hidden="true">
               <rect
                 x="0.5"
                 y="0.5"
@@ -2318,9 +2324,11 @@ while ($reviews->have_posts()) : $reviews->the_post();
           </div>
                   <div class="disc">
                     <blockquote class="testimonial-quote"><p><?php echo $review_content; ?></p></blockquote>
-                    <div class="start">
+                    <?php
+            $rating = is_numeric($rating) && (int)$rating > 0 ? (int)$rating : 5;
+            ?>
+                    <div class="start" role="img" aria-label="<?php echo esc_attr($rating . ' out of 5 stars'); ?>">
                         <?php
-            $rating = is_numeric($rating) ? (int)$rating : 0;
             for ($i = 1; $i <= 5; $i++) :
             ?>
                       <span
@@ -2461,7 +2469,7 @@ $button_label = $articles_settings['button_label'];
                                     the_post_thumbnail('large', ['class' => 'img-fluid']);
                                 } else {
                                     // Optional: Add a default fallback image
-                                    echo '<img src="' . get_template_directory_uri() . '/assets/images/default-thumbnail.jpg" class="img-fluid" alt="<?php the_title(); ?>aria-hidden="true"">';
+                                    echo '<img src="' . get_template_directory_uri() . '/assets/images/default-thumbnail.jpg" class="img-fluid" alt="' . esc_attr(get_the_title()) . '">';
                                 }
                                 ?>
                             </div>
@@ -2543,7 +2551,7 @@ $read_more_text = $is_spanish
            <button class="left_arrow slick_btn slick-arrow arrow-prev"" aria-label="slick left arrow" style=""><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
               <rect x="0.5" y="0.5" width="59" height="59" rx="9.5" stroke="white"></rect>
               <path d="M34.6208 39.2412L25.3792 29.9995L34.6208 20.7578" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-          <button class="right_arrow slick_btn slick-arrow arrow-next" aria-label="slick right arrow" style=""><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none">
+          <button class="right_arrow slick_btn slick-arrow arrow-next" aria-label="slick right arrow" style=""><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
               <rect x="0.5" y="0.5" width="59" height="59" rx="9.5" stroke="white"></rect>
               <path d="M25.3792 39.2412L34.6208 29.9995L25.3792 20.7578" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         </div>
