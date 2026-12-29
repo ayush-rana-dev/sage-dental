@@ -2458,6 +2458,7 @@
                 fixLocationsSortLabel();
                 fixClinicMapPopupDialog();
                 fixMapMarkerAccessibleNames();
+                fixLocationDecorativeMedia();
                 initBookNowAccessibility();
                 initHomepageAccessibility();
                 setHeaderOffset();
@@ -2528,6 +2529,7 @@
 
     function enhanceClinicPopupNode(popupEl) {
         if (!popupEl || popupEl.classList.contains('leaflet-popup') === false) return;
+        fixLocationDecorativeMedia(popupEl);
 
         if (popupEl.getAttribute('role') !== 'dialog') popupEl.setAttribute('role', 'dialog');
         if (popupEl.getAttribute('aria-modal') !== 'true') popupEl.setAttribute('aria-modal', 'true');
@@ -2675,6 +2677,29 @@
                 }
             }
         }, true);
+    }
+
+    // ADA-100067: Mark location card and popup images and decorative icons as decorative
+    function fixLocationDecorativeMedia(root) {
+        const scope = root || document;
+        scope.querySelectorAll('.all-location-content-box img, .clinic-card img, .clinic-popup-card img').forEach(function(img) {
+            if (img.getAttribute('alt') !== '') {
+                img.setAttribute('alt', '');
+            }
+        });
+        scope.querySelectorAll('.all-location-content-box svg, .clinic-card svg, .clinic-popup-card svg').forEach(function(svg) {
+            if (svg.getAttribute('aria-hidden') !== 'true') {
+                svg.setAttribute('aria-hidden', 'true');
+            }
+            if (svg.getAttribute('focusable') !== 'false') {
+                svg.setAttribute('focusable', 'false');
+            }
+        });
+        scope.querySelectorAll('.clinic-card i, .clinic-popup-card i').forEach(function(icon) {
+            if (icon.getAttribute('aria-hidden') !== 'true') {
+                icon.setAttribute('aria-hidden', 'true');
+            }
+        });
     }
 
     // ADA-100069: Add visible label associated with #location-sort matching its accessible name
@@ -2841,6 +2866,7 @@
         fixLocationsSortLabel();
         fixClinicMapPopupDialog();
         fixMapMarkerAccessibleNames();
+        fixLocationDecorativeMedia();
         fixDistanceSliderContrast();
         initBookNowAccessibility();
         initHomepageAccessibility();
