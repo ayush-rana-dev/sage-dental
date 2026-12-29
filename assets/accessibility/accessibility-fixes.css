@@ -4507,3 +4507,20 @@ body.page-template-template-dental-insurance-plans section.full-width-content a:
 .insurance-modal .insurance-modal-content div#insurance-result-content p a:focus-visible {
   color: #0B253A !important;
 }
+
+/* ============================================================
+ * ADA-100082: INSURANCE SEARCH COMBOBOX LISTBOX STYLES (WCAG 4.1.2)
+ * ============================================================ */
+#insurance-suggestions #suggestions-list .suggestion-item {
+  cursor: pointer;
+  color: #212121;
+}
+
+#insurance-suggestions #suggestions-list .suggestion-item.active,
+#insurance-suggestions #suggestions-list .suggestion-item[aria-selected="true"],
+#insurance-suggestions #suggestions-list .suggestion-item:hover {
+  background-color: #EAF4FA !important;
+  color: #0B253A !important;
+  outline: 2px solid #0B253A !important;
+  outline-offset: -2px !important;
+}

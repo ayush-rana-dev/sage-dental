@@ -17,12 +17,32 @@ jQuery(document).ready(function($) {
     var errorTimer = null;
 
     function init() {
+        var isEs = document.documentElement.lang && document.documentElement.lang.toLowerCase().startsWith('es');
         if (!$error.length) {
             $error = $('<div id="insurance-error" class="search-error" role="alert" aria-live="assertive" aria-atomic="true"></div>').insertAfter($input.closest('.search-container').first());
         } else if (!$error.attr('id')) {
             $error.attr('id', 'insurance-error');
         }
-        $input.attr({ 'aria-describedby': 'insurance-error', 'aria-invalid': 'false' });
+        if ($suggestions.length) {
+            $suggestions.removeAttr('tabindex');
+        }
+        if ($suggestionsList.length) {
+            if (!$suggestionsList.attr('id')) $suggestionsList.attr('id', 'suggestions-list');
+            $suggestionsList.attr({
+                role: 'listbox',
+                'aria-label': isEs ? 'Sugerencias de proveedores de seguros' : 'Insurance provider suggestions'
+            }).removeAttr('tabindex');
+        }
+        $input.attr({
+            role: 'combobox',
+            'aria-autocomplete': 'list',
+            'aria-expanded': 'false',
+            'aria-describedby': 'insurance-error',
+            'aria-invalid': 'false'
+        }).removeAttr('aria-controls').removeAttr('aria-activedescendant');
+        if (!$input.attr('aria-label') && !$input.attr('aria-labelledby')) {
+            $input.attr('aria-label', $input.attr('placeholder') || (isEs ? 'Ingresa tu proveedor de seguro' : 'Enter Your Insurance Provider'));
+        }
         $error.attr({ role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' }).text('').show();
         $(document).on('click keydown', '#insurance-search-form .search-button, #insurance-search-input', function() {
             lastModalTrigger = this;
@@ -83,13 +103,14 @@ jQuery(document).ready(function($) {
                     navigateSuggestions('down');
                     break;
                 case 13:
-                    var $active = $('.suggestion-item.active');
+                    var $active = $suggestions.is(':visible') ? $suggestionsList.find('.suggestion-item.active').first() : $();
                     if ($active.length) {
                         e.preventDefault();
                         $active.click();
                     }
                     break;
                 case 27:
+                case 9:
                     hideSuggestions();
                     break;
             }
@@ -252,15 +273,26 @@ function performSearch(searchTerm, actionType) {
    function displaySuggestions(suggestions, term) {
     $suggestionsList.empty();
     var decodedTerm = $('<div>').html(term).text().toLowerCase();
+    var listId = $suggestionsList.attr('id') || 'suggestions-list';
+    if (!$suggestionsList.attr('id')) $suggestionsList.attr('id', listId);
+    $suggestionsList.attr('role', 'listbox');
 
     suggestions.forEach(function(item, index) {
         // Decode the title first to handle any HTML entities
         var decodedTitle = $('<div>').html(item.title).text();
-        
+        var optionId = 'insurance-suggestion-' + index;
+        var isFirst = (index === 0);
+
         var $li = $('<li>')
-            .addClass('suggestion-item')
-            .attr('data-index', index)
-            .attr('tabindex', '0')
+            .addClass('suggestion-item' + (isFirst ? ' active' : ''))
+            .attr({
+                id: optionId,
+                role: 'option',
+                'data-index': index,
+                'aria-selected': isFirst ? 'true' : 'false',
+                'aria-setsize': suggestions.length,
+                'aria-posinset': index + 1
+            })
             // Store BOTH the raw and decoded versions
             .data('insurance-name-raw', item.raw_title || item.title)
             .data('insurance-name-decoded', decodedTitle)
@@ -270,32 +302,53 @@ function performSearch(searchTerm, actionType) {
                 var decodedName = $(this).data('insurance-name-decoded');
                 // Keep the raw version for the search if needed
                 var rawName = $(this).data('insurance-name-raw');
-                
-                // Set the decoded name to the input
+
                 $input.val(decodedName);
-                // Perform search with the raw name (or decoded if you prefer)
+                hideSuggestions();
                 performSearch(rawName, 'search');
             });
 
         $suggestionsList.append($li);
     });
 
-    $suggestions.show();
-    $('.suggestion-item:first').addClass('active');
+    if (suggestions.length) {
+        $suggestions.show();
+        $input.attr({
+            'aria-expanded': 'true',
+            'aria-controls': listId,
+            'aria-activedescendant': 'insurance-suggestion-0'
+        });
+    } else {
+        hideSuggestions();
+    }
 }
 
     function navigateSuggestions(direction) {
-        var $items = $('.suggestion-item');
-        var $active = $('.suggestion-item.active');
-        var index = $active.length ? $active.data('index') : 0;
+        var $items = $suggestionsList.find('.suggestion-item');
+        if (!$items.length) return;
+        if (!$suggestions.is(':visible')) {
+            $suggestions.show();
+            $input.attr({
+                'aria-expanded': 'true',
+                'aria-controls': $suggestionsList.attr('id') || 'suggestions-list'
+            });
+        }
 
-        $active.removeClass('active');
+        var $active = $items.filter('.active').first();
+        var currentIndex = $active.length ? $items.index($active) : -1;
+        var nextIndex = direction === 'up'
+            ? (currentIndex > 0 ? currentIndex - 1 : $items.length - 1)
+            : (currentIndex >= 0 && currentIndex < $items.length - 1 ? currentIndex + 1 : 0);
 
-        index = direction === 'up'
-            ? (index > 0 ? index - 1 : $items.length - 1)
-            : (index < $items.length - 1 ? index + 1 : 0);
-
-        $items.eq(index).addClass('active');
+        $items.removeClass('active').attr('aria-selected', 'false');
+        var $next = $items.eq(nextIndex).addClass('active').attr('aria-selected', 'true');
+        var nextId = $next.attr('id');
+        if (nextId) {
+            $input.attr('aria-activedescendant', nextId);
+        }
+        if ($next[0] && typeof $next[0].scrollIntoView === 'function') {
+            $next[0].scrollIntoView({ block: 'nearest' });
+        }
     }
 
     function highlightMatch(text, search) {
@@ -392,6 +445,9 @@ if (isSpanish) {
     function hideSuggestions() {
         $suggestions.hide();
         $suggestionsList.empty();
+        $input.attr('aria-expanded', 'false')
+            .removeAttr('aria-controls')
+            .removeAttr('aria-activedescendant');
     }
 
     function hideModal() {

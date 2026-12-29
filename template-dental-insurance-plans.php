@@ -176,7 +176,11 @@ $insurance_placeholder = $is_spanish
     type="text"
     id="insurance-search-input"
     placeholder="<?php echo esc_attr($insurance_placeholder); ?>"
+    aria-label="<?php echo esc_attr($insurance_placeholder); ?>"
     class="search-input"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="false"
     autocomplete="off"
 >
             <!-- <input type="text" id="insurance-search-input" placeholder="Enter Your Insurance Provider" autocomplete="off" aria-describedby="insurance-error" aria-invalid="false"> -->
@@ -203,8 +207,8 @@ $search_error = $is_spanish
     <div id="insurance-error" class="search-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
     
     <!-- Suggestions Dropdown -->
-    <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;" tabindex="0">
-        <ul id="suggestions-list"></ul>
+    <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;">
+        <ul id="suggestions-list" role="listbox" aria-label="<?php echo esc_attr($is_spanish ? 'Sugerencias de proveedores de seguros' : 'Insurance provider suggestions'); ?>"></ul>
     </div>
 </form>
 
