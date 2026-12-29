@@ -3630,7 +3630,7 @@ body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-
 }
 
 /* ============================================================
- * ADA-100122 / ADA-100120: SAGECARE & ABOUT US HOVER & FOCUS CONTRAST (>= 4.5:1)
+ * ADA-100122 / ADA-100120 / ADA-100118: SAGECARE & ABOUT US HOVER & FOCUS CONTRAST (>= 4.5:1)
  * ============================================================ */
 body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
 body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
@@ -3678,12 +3678,21 @@ body:is(.page-template-template-sagecare, .page-template-template-about) .inner-
 body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover,
 body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus,
 body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible,
-body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:hover {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:hover,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:focus,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:focus-visible {
   background: #1C689C !important;
   background-color: #1C689C !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:hover *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
