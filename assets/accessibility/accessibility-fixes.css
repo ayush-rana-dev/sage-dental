@@ -2788,8 +2788,37 @@ body .all_services_sec .card-wraper.dektop-card-wrap .card_main .info {
 }
 
 /* ============================================================
- * ADA-100155: LOCATION HOURS HEADING LEVEL (h4 -> h3)
+ * ADA-100155: LOCATION HERO TITLE (h3 -> h1) & HOURS HEADING (h4 -> h3)
  * ============================================================ */
+body section.weston-hours_sec h1.location-hero-heading {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--black, #212121) !important;
+  color: var(--black, #212121) !important;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 11px;
+}
+
+body section.weston-hours_sec h1.location-hero-heading span {
+  font-weight: 500;
+}
+
+@media (max-width: 1199px) {
+  body section.weston-hours_sec h1.location-hero-heading {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  body section.weston-hours_sec h1.location-hero-heading {
+    font-size: 30px;
+  }
+}
+
 body .weston-hours_sec .clinic-hours h3.clinic-hours-heading {
   font-size: 25px;
   font-weight: 500;

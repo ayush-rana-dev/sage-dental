@@ -23,7 +23,7 @@ $notification = get_field('notification');
 
     <div class="wrapper_main">
       <div class="left_side">
-        <h3 class="h3" style="font-weight:900;" tabindex="0"><?php echo get_field('location_title', $id); ?></h3>
+        <h1 class="h3 location-hero-heading" style="font-weight:900;" tabindex="0"><?php echo get_field('location_title', $id); ?></h1>
         <?php if (get_field('location_below_header_title')) { ?>
           <p class="pt"><?php echo get_field('short_title'); ?> <span class="sage-n"><?php echo get_field('location_below_header_title'); ?></span></p>
         <?php } ?>
