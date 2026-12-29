@@ -3462,3 +3462,93 @@ body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-
   transition: none !important;
   animation: none !important;
 }
+
+/* ============================================================
+ * ADA-100128: SAGECARE REST-STATE TEXT CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body.page-template-template-sagecare .inner-banner-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 56%, rgba(255, 255, 255, 0.18) 100%) !important;
+  opacity: 1 !important;
+  z-index: 1;
+}
+
+@media (max-width: 991px) {
+  body.page-template-template-sagecare .inner-banner-main::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 100%) !important;
+  }
+}
+
+body.page-template-template-sagecare .inner-banner-main .container_main {
+  position: relative;
+  z-index: 2;
+}
+
+body.page-template-template-sagecare .inner-banner-main h1 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main p.small-p {
+  color: #164B6E !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs {
+  background-color: #ffffff !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator),
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:last-child {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home svg path {
+  stroke: #164B6E !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #164B6E !important;
+  -webkit-text-fill-color: #164B6E !important;
+  border: 2px solid #164B6E !important;
+  border-image: none !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main span,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main svg,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main svg path {
+  fill: #164B6E !important;
+}
+
+body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new {
+  background-color: #164B6E !important;
+  box-shadow: inset 0 0 0 9999px rgba(11, 37, 58, 0.62) !important;
+}
+
+body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new .sagecare-member p {
+  color: #ffffff !important;
+}
