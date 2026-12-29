@@ -4611,3 +4611,32 @@ body .banner-location-list a#main-search-btn.search-button svg path,
 body a#main-search-btn.search-button svg path {
   fill: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100077: LOCATIONS SEARCH HOVER & FOCUS CONTRAST (WCAG 1.4.3 / 2.4.7)
+ * ============================================================ */
+body .banner-location-list a#main-search-btn.search-button:hover,
+body a#main-search-btn.search-button:hover {
+  background: #0B253A !important;
+  background-color: #0B253A !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+body .banner-location-list a#main-search-btn.search-button:focus-visible,
+body a#main-search-btn.search-button:focus-visible {
+  background: #0B253A !important;
+  background-color: #0B253A !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 8px #04101B !important;
+}
+
+body .banner-location-list a#main-search-btn.search-button:hover span,
+body .banner-location-list a#main-search-btn.search-button:focus-visible span,
+body a#main-search-btn.search-button:hover span,
+body a#main-search-btn.search-button:focus-visible span {
+  color: #ffffff !important;
+}
