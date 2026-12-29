@@ -4640,3 +4640,73 @@ body a#main-search-btn.search-button:hover span,
 body a#main-search-btn.search-button:focus-visible span {
   color: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100075: LOCATIONS SEARCH & SLIDER NON-TEXT CONTRAST (WCAG 1.4.11)
+ * ============================================================ */
+body .banner-location-list .mac-sec-container-left-input-wrap #location-search,
+body .mac-sec-container-left-input-wrap #location-search {
+  border: 1.5px solid #04101B !important;
+  background-color: #F8F8F8 !important;
+  color: #000000 !important;
+}
+
+body .banner-location-list .mac-sec-container-left-input-wrap #location-search:focus-visible,
+body .mac-sec-container-left-input-wrap #location-search:focus-visible {
+  outline: 3px solid #04101B !important;
+  outline-offset: 5px !important;
+  box-shadow: 0 0 0 5px #ffffff !important;
+}
+
+body .banner-location-list .mac-sec-container-left-input-wrap #search-btn svg path,
+body .mac-sec-container-left-input-wrap #search-btn svg path {
+  opacity: 1 !important;
+  stroke: #0B253A !important;
+}
+
+body .banner-location-list .mac-sec-container-left-input-wrap #search-btn:focus-visible,
+body .mac-sec-container-left-input-wrap #search-btn:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 3px !important;
+  border-radius: 4px !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider {
+  height: 10px !important;
+  border: 2px solid #04101B !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider:focus-visible {
+  outline: 3px solid #04101B !important;
+  outline-offset: 5px !important;
+  box-shadow: 0 0 0 5px #ffffff !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider::-webkit-slider-thumb {
+  width: 22px !important;
+  height: 22px !important;
+  background: #ffffff !important;
+  border: 3px solid #04101B !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider::-moz-range-thumb {
+  width: 22px !important;
+  height: 22px !important;
+  background: #ffffff !important;
+  border: 3px solid #04101B !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider::-moz-range-track {
+  height: 10px !important;
+  background: #04101B !important;
+  border: 2px solid #04101B !important;
+  border-radius: 999px !important;
+}
+
+body .slider-wrapper input#distance-slider.styled-slider::-moz-range-progress {
+  height: 6px !important;
+  background: #ffffff !important;
+  border-radius: 999px !important;
+}

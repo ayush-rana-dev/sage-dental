@@ -2675,6 +2675,43 @@
         }, true);
     }
 
+    // ADA-100075: Keep distance slider unfilled track high contrast (#04101B) vs banner gradient
+    function syncDistanceSliderContrast(slider) {
+        if (!slider) return;
+        var min = parseFloat(slider.min);
+        var max = parseFloat(slider.max);
+        var val = parseFloat(slider.value);
+        if (isNaN(min)) min = 10;
+        if (isNaN(max) || max <= min) max = 100;
+        if (isNaN(val)) val = 20;
+        var pct = ((val - min) / (max - min)) * 96;
+        if (pct < 0) pct = 0;
+        if (pct > 100) pct = 100;
+        slider.style.setProperty(
+            'background',
+            'linear-gradient(to right, #ffffff ' + pct + '%, #04101B ' + pct + '%)',
+            'important'
+        );
+    }
+
+    function fixDistanceSliderContrast() {
+        var sliders = document.querySelectorAll('#distance-slider');
+        if (!sliders.length) return;
+        for (var i = 0; i < sliders.length; i++) {
+            var slider = sliders[i];
+            syncDistanceSliderContrast(slider);
+            if (!slider.getAttribute('data-ada-slider-bound')) {
+                slider.setAttribute('data-ada-slider-bound', 'true');
+                slider.addEventListener('input', function() {
+                    syncDistanceSliderContrast(this);
+                });
+                slider.addEventListener('change', function() {
+                    syncDistanceSliderContrast(this);
+                });
+            }
+        }
+    }
+
     function run() {
         setHeaderOffset();
         initAccessibility();
@@ -2686,6 +2723,7 @@
         fixLeaveSiteModal();
         fixLocationsCounterTag();
         fixClinicMapPopupDialog();
+        fixDistanceSliderContrast();
         initBookNowAccessibility();
         initHomepageAccessibility();
     }
