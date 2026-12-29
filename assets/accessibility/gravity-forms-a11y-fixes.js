@@ -183,6 +183,19 @@
           $field.find('.address_zip input').attr('autocomplete', 'postal-code');
         }
       });
+
+      /* ------------------------------------------------------------
+         7) ADA-100103: ENSURE VALIDATION BANNER IS NOT A HEADING
+         ------------------------------------------------------------ */
+      $form.find('.gform_validation_errors h1, .gform_validation_errors h2, .gform_validation_errors h3, h2.gform_submission_error, h2.validation_error').each(function () {
+        var el = this;
+        var p = document.createElement('p');
+        for (var i = 0; i < el.attributes.length; i++) {
+          p.setAttribute(el.attributes[i].name, el.attributes[i].value);
+        }
+        while (el.firstChild) p.appendChild(el.firstChild);
+        el.parentNode.replaceChild(p, el);
+      });
     }
 
   });

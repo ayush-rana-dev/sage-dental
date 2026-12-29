@@ -4089,3 +4089,15 @@ body.modal-open iframe[src*="podium"] {
     word-break: break-word !important;
   }
 }
+
+/* ============================================================
+ * ADA-100103: RECORDS REQUEST VALIDATION BANNER NON-HEADING PARITY (WCAG 1.3.1)
+ * ============================================================ */
+body.page-template-Records-request-template #gform_wrapper_5 .gform_validation_errors p.gform_submission_error,
+body.page-template-Records-request-template #gform_wrapper_5 p.validation_error {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #B71C1C !important;
+}

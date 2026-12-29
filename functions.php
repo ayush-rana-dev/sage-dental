@@ -4617,6 +4617,14 @@ function sage_records_request_autocomplete($content, $field, $value, $lead_id, $
     return $content;
 }
 
+/**
+ * ADA-100103: Render Gravity Forms #5 submission error banner as <p> instead of <h2>.
+ */
+add_filter('gform_validation_message_5', 'sage_records_request_validation_message', 10, 2);
+function sage_records_request_validation_message($message, $form) {
+    return preg_replace('/<(\/?)h[1-6]\b([^>]*)>/i', '<$1p$2>', (string) $message);
+}
+
 
 
 
