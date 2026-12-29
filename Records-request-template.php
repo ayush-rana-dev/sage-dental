@@ -130,7 +130,7 @@ if ($post && $post->post_parent) {
         <div class="container_main">
             <div class="row">
                 <div class="iner-pages intern-form record-request">
-                    <p class="small-p">Authorization to Release Dental Record &amp; Protected Heath Information (“PHI”) (“Authorization”)</p>
+                    <h2 class="small-p records-authorization-heading">Authorization to Release Dental Record &amp; Protected Heath Information (“PHI”) (“Authorization”)</h2>
                     <?php the_content() ?>
                 </div>
             </div>

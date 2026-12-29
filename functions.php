@@ -4508,6 +4508,35 @@ function sage_accessibility_fixes_enqueue() {
 }
 add_action( 'wp_enqueue_scripts', 'sage_accessibility_fixes_enqueue', 20 );
 
+/**
+ * ADA-100108: Expose Records Request Gravity Form section titles as semantic H3 headings.
+ */
+add_filter('gform_pre_render_5', 'sage_records_request_section_headings');
+function sage_records_request_section_headings($form) {
+    if (empty($form['fields']) || !is_array($form['fields'])) {
+        return $form;
+    }
+
+    foreach ($form['fields'] as &$field) {
+        if (($field->type ?? '') !== 'html') {
+            continue;
+        }
+        $raw = (string) ($field->content ?? '');
+        $trimmed = trim(wp_strip_all_tags($raw));
+        if (
+            in_array((int) ($field->id ?? 0), array(12, 26), true) ||
+            stripos($trimmed, 'Recipient (Entity or Person Receiving Information)') !== false ||
+            strcasecmp($trimmed, 'SIGNATURES') === 0
+        ) {
+            if (stripos($raw, '<h3') === false) {
+                $field->content = '<h3 class="records-section-heading">' . trim($raw) . '</h3>';
+            }
+        }
+    }
+
+    return $form;
+}
+
 
 
 
