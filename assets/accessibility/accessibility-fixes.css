@@ -4227,3 +4227,123 @@ body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
 }
+
+/* ============================================================
+ * ADA-100104: RECORDS REQUEST DATE PICKER KEYBOARD & FOCUS UI (WCAG 2.1.1 / 2.4.7)
+ * ============================================================ */
+body.page-template-Records-request-template #ui-datepicker-div {
+  background: #ffffff !important;
+  border: 2px solid #164B6E !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(11, 37, 58, 0.22) !important;
+  padding: 10px !important;
+  z-index: 2147483600 !important;
+  min-width: 280px !important;
+  max-width: calc(100vw - 16px) !important;
+  box-sizing: border-box !important;
+  color: #212121 !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-a11y-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 4px 6px 8px !important;
+  border-bottom: 1px solid #D1D5DB !important;
+  margin-bottom: 8px !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-a11y-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #164B6E !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-close-btn {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  color: #0B253A !important;
+  border: 1.5px solid #595959 !important;
+  border-radius: 6px !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-header {
+  background: #EEF5F9 !important;
+  border: 1px solid #595959 !important;
+  border-radius: 6px !important;
+  color: #164B6E !important;
+  padding: 4px 6px !important;
+  margin-bottom: 8px !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-prev,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-next {
+  border: 1px solid #595959 !important;
+  background: #ffffff !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-month,
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-year {
+  border: 1px solid #595959 !important;
+  background: #ffffff !important;
+  color: #212121 !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar th {
+  color: #212121 !important;
+  font-weight: 700 !important;
+  padding: 4px 2px !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td a.ui-state-default {
+  color: #212121 !important;
+  background: #ffffff !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 4px !important;
+  text-align: center !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td.ui-datepicker-today a.ui-state-default {
+  border: 2px solid #1C689C !important;
+  color: #164B6E !important;
+  font-weight: 700 !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td.ui-datepicker-current-day a.ui-state-active,
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td a.ui-state-active {
+  background: #164B6E !important;
+  color: #ffffff !important;
+  border-color: #164B6E !important;
+  font-weight: 700 !important;
+}
+
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-close-btn:focus,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-close-btn:focus-visible,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-prev:focus,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-prev:focus-visible,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-next:focus,
+body.page-template-Records-request-template #ui-datepicker-div .ui-datepicker-next:focus-visible,
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-month:focus,
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-month:focus-visible,
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-year:focus,
+body.page-template-Records-request-template #ui-datepicker-div select.ui-datepicker-year:focus-visible,
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td a.ui-state-default:focus,
+body.page-template-Records-request-template #ui-datepicker-div table.ui-datepicker-calendar td a.ui-state-default:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  position: relative !important;
+  z-index: 3 !important;
+}

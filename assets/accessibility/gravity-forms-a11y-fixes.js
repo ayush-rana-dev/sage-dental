@@ -153,12 +153,14 @@
         'aria-label': 'Open calendar to choose a date'
       });
 
-      $icon.on('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          $icon.trigger('click');
-        }
-      });
+      if (String(formId) !== '5') {
+        $icon.on('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $icon.trigger('click');
+          }
+        });
+      }
     });
 
     /* ------------------------------------------------------------
@@ -298,11 +300,17 @@
       });
 
       /* ------------------------------------------------------------
-         9) ADA-100099 / ADA-100101: DATE PICKER COMBOBOX + DIALOG GRID
+         9) ADA-100099 / ADA-100101 / ADA-100104: DATE PICKER COMBOBOX + DIALOG GRID + KEYBOARD
          ------------------------------------------------------------ */
       var dpState = window.__sageGf5DpState = window.__sageGf5DpState || {
         activeInput: null,
-        activeTrigger: null
+        activeTrigger: null,
+        pendingFocus: null,
+        pendingDayNumber: null,
+        lastMonthLabel: '',
+        recentTabAt: 0,
+        allowTabAutoOpenBypass: true,
+        returnFocusOnHide: null
       };
 
       function getDateFieldLabel($input) {
@@ -357,13 +365,46 @@
         }
       });
 
-      $form.off('.sageDpCombo').on('click.sageDpCombo', '.ginput_container_date input.datepicker', function () {
+      function openDatepickerForInput(inputEl, triggerEl) {
+        if (!inputEl) return;
+        wrapDatepickerOnce();
+        dpState.activeInput = inputEl;
+        dpState.activeTrigger = triggerEl || inputEl;
+        dpState.allowTabAutoOpenBypass = false;
+        dpState.pendingFocus = 'day';
+        dpState.pendingDayNumber = null;
+        if ($.datepicker && $(inputEl).hasClass('hasDatepicker')) {
+          $(inputEl).datepicker('show');
+        } else {
+          $(inputEl).trigger('click');
+        }
+        setTimeout(function () { dpState.allowTabAutoOpenBypass = true; }, 50);
+      }
+
+      $form.off('.sageDpCombo').on('mousedown.sageDpCombo click.sageDpCombo', '.ginput_container_date input.datepicker', function (e) {
         dpState.activeInput = this;
         dpState.activeTrigger = this;
-      }).on('click.sageDpCombo keydown.sageDpCombo', 'img.ui-datepicker-trigger', function (e) {
-        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        dpState.allowTabAutoOpenBypass = false;
+        dpState.pendingFocus = (e.type === 'click') ? 'day' : dpState.pendingFocus;
+        setTimeout(function () { dpState.allowTabAutoOpenBypass = true; }, 50);
+      }).on('keydown.sageDpCombo', '.ginput_container_date input.datepicker', function (e) {
+        if (e.key === 'ArrowDown' || (e.altKey && e.key === 'ArrowDown') || e.key === 'F4') {
+          e.preventDefault();
+          openDatepickerForInput(this, this);
+        }
+      }).on('mousedown.sageDpCombo', 'img.ui-datepicker-trigger', function () {
         dpState.activeInput = $(this).siblings('input.datepicker')[0] || null;
         dpState.activeTrigger = this;
+        dpState.allowTabAutoOpenBypass = false;
+        dpState.pendingFocus = 'day';
+        dpState.pendingDayNumber = null;
+        setTimeout(function () { dpState.allowTabAutoOpenBypass = true; }, 50);
+      }).on('keydown.sageDpCombo', 'img.ui-datepicker-trigger', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        e.stopPropagation();
+        var targetInput = $(this).siblings('input.datepicker')[0] || null;
+        openDatepickerForInput(targetInput, this);
       });
 
       var MONTH_FULL = {
@@ -380,6 +421,30 @@
         $('#gform_wrapper_5 .ginput_container_date input.datepicker').each(function () {
           setComboboxState($(this), false);
         });
+      }
+
+      function focusDialogControl(target) {
+        var $dp = $('#ui-datepicker-div');
+        if (!$dp.length || !$dp.is(':visible')) return;
+        var $el = $();
+        if (target === 'prev') {
+          $el = $dp.find('.ui-datepicker-prev:not(.ui-state-disabled)');
+        } else if (target === 'next') {
+          $el = $dp.find('.ui-datepicker-next:not(.ui-state-disabled)');
+        } else if (target === 'month') {
+          $el = $dp.find('select.ui-datepicker-month');
+        } else if (target === 'year') {
+          $el = $dp.find('select.ui-datepicker-year');
+        }
+        if (!$el.length || !$el.is(':visible')) {
+          $el = $dp.find('table.ui-datepicker-calendar tbody a.ui-state-default[tabindex="0"]').first();
+        }
+        if (!$el.length) {
+          $el = $dp.find('.ui-datepicker-close-btn').first();
+        }
+        if ($el.length) {
+          $el[0].focus();
+        }
       }
 
       function enhanceDatepickerDialog(inst, forceOpenState) {
@@ -458,6 +523,11 @@
             if (fullDay) $th.attr('aria-label', fullDay);
           });
 
+          var selectableLinks = [];
+          var matchedLink = null;
+          var activeLink = null;
+          var todayLink = null;
+
           $grid.find('tbody td').each(function () {
             var $td = $(this);
             var $a = $td.find('a.ui-state-default');
@@ -474,18 +544,201 @@
             $a.attr({
               'href': '#',
               'role': 'button',
+              'tabindex': '-1',
               'aria-label': parts.join(', ')
             });
+            selectableLinks.push($a[0]);
+            if (isSelected && !activeLink) activeLink = $a[0];
+            if ($td.hasClass('ui-datepicker-today') && !todayLink) todayLink = $a[0];
           });
+
+          if (selectableLinks.length) {
+            if (dpState.pendingDayNumber === 'first') {
+              matchedLink = selectableLinks[0];
+            } else if (dpState.pendingDayNumber === 'last') {
+              matchedLink = selectableLinks[selectableLinks.length - 1];
+            } else if (typeof dpState.pendingDayNumber === 'number') {
+              var want = Math.min(dpState.pendingDayNumber, selectableLinks.length);
+              for (var k = 0; k < selectableLinks.length; k++) {
+                if (parseInt($.trim($(selectableLinks[k]).text()), 10) >= want) {
+                  matchedLink = selectableLinks[k];
+                  break;
+                }
+              }
+              if (!matchedLink) matchedLink = selectableLinks[selectableLinks.length - 1];
+            }
+            var rovingEl = matchedLink || activeLink || todayLink || selectableLinks[0];
+            $(rovingEl).attr('tabindex', '0');
+          }
+          dpState.pendingDayNumber = null;
         }
+
+        if (dpState.lastMonthLabel && dpState.lastMonthLabel !== monthYearLabel) {
+          var $live = $dp.find('#ui-datepicker-live-region');
+          if ($live.length) $live.text(monthYearLabel);
+        }
+        dpState.lastMonthLabel = monthYearLabel;
 
         if ((forceOpenState || $dp.is(':visible')) && dpState.activeInput) {
           resetAllComboboxes();
           setComboboxState($(dpState.activeInput), true);
         }
+
+        if (dpState.pendingFocus && (forceOpenState || $dp.is(':visible'))) {
+          var targetFocus = dpState.pendingFocus;
+          dpState.pendingFocus = null;
+          setTimeout(function () { focusDialogControl(targetFocus); }, 0);
+        }
+      }
+
+      function bindDialogKeyboardOnce() {
+        if (window.__sageGf5DpKbBound) return;
+        window.__sageGf5DpKbBound = true;
+
+        $(document).on('keydown.sageDpTrack', function (e) {
+          if (e.key === 'Tab') dpState.recentTabAt = Date.now();
+          if (e.key === 'Escape' && $('#ui-datepicker-div').is(':visible') && dpState.activeInput && $(dpState.activeInput).closest('#gform_wrapper_5').length) {
+            e.preventDefault();
+            e.stopPropagation();
+            dpState.returnFocusOnHide = dpState.activeTrigger || dpState.activeInput;
+            $.datepicker._hideDatepicker();
+          }
+        });
+
+        $(document).on('click.sageDpCtrl', '#ui-datepicker-div .ui-datepicker-close-btn', function (e) {
+          e.preventDefault();
+          dpState.returnFocusOnHide = dpState.activeTrigger || dpState.activeInput;
+          $.datepicker._hideDatepicker();
+        });
+
+        $(document).on('mousedown.sageDpCtrl', '#ui-datepicker-div .ui-datepicker-prev, #ui-datepicker-div .ui-datepicker-next', function () {
+          dpState.pendingFocus = $(this).hasClass('ui-datepicker-prev') ? 'prev' : 'next';
+        });
+
+        $(document).on('change.sageDpCtrl', '#ui-datepicker-div select.ui-datepicker-month, #ui-datepicker-div select.ui-datepicker-year', function () {
+          dpState.pendingFocus = $(this).hasClass('ui-datepicker-month') ? 'month' : 'year';
+        });
+
+        $(document).on('mousedown.sageDpCtrl', '#ui-datepicker-div td[data-handler="selectDay"] a', function () {
+          dpState.returnFocusOnHide = dpState.activeInput;
+        });
+
+        $(document).on('keydown.sageDpDialog', '#ui-datepicker-div', function (e) {
+          if (!dpState.activeInput || !$(dpState.activeInput).closest('#gform_wrapper_5').length) return;
+          var $dp = $('#ui-datepicker-div');
+
+          if (e.key === 'Tab') {
+            var $focusables = $dp.find('.ui-datepicker-close-btn, .ui-datepicker-prev[tabindex="0"], .ui-datepicker-next[tabindex="0"], select.ui-datepicker-month, select.ui-datepicker-year, table.ui-datepicker-calendar tbody a.ui-state-default[tabindex="0"], .ui-datepicker-buttonpane button').filter(':visible:not(:disabled)');
+            if (!$focusables.length) return;
+            var first = $focusables[0];
+            var last = $focusables[$focusables.length - 1];
+            if (e.shiftKey && (document.activeElement === first || document.activeElement === $dp[0])) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+            return;
+          }
+
+          var $target = $(e.target);
+          if ($target.is('.ui-datepicker-prev, .ui-datepicker-next')) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              if ($target.hasClass('ui-state-disabled')) return;
+              dpState.pendingFocus = $target.hasClass('ui-datepicker-prev') ? 'prev' : 'next';
+              $target.trigger('click');
+            }
+            return;
+          }
+
+          if ($target.is('table.ui-datepicker-calendar tbody a.ui-state-default')) {
+            var $links = $dp.find('table.ui-datepicker-calendar tbody a.ui-state-default');
+            var idx = $links.index($target);
+            if (idx === -1) return;
+
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              dpState.returnFocusOnHide = dpState.activeInput;
+              $target[0].click();
+              return;
+            }
+
+            var currentDayNum = parseInt($.trim($target.text()), 10);
+            var nextIdx = null;
+            if (e.key === 'ArrowRight') nextIdx = idx + 1;
+            else if (e.key === 'ArrowLeft') nextIdx = idx - 1;
+            else if (e.key === 'ArrowDown') nextIdx = idx + 7;
+            else if (e.key === 'ArrowUp') nextIdx = idx - 7;
+            else if (e.key === 'Home') {
+              e.preventDefault();
+              var $rowFirst = $target.closest('tr').find('a.ui-state-default').first();
+              if ($rowFirst.length) {
+                $links.attr('tabindex', '-1');
+                $rowFirst.attr('tabindex', '0')[0].focus();
+              }
+              return;
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              var $rowLast = $target.closest('tr').find('a.ui-state-default').last();
+              if ($rowLast.length) {
+                $links.attr('tabindex', '-1');
+                $rowLast.attr('tabindex', '0')[0].focus();
+              }
+              return;
+            } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+              e.preventDefault();
+              var navSel = e.key === 'PageUp' ? '.ui-datepicker-prev:not(.ui-state-disabled)' : '.ui-datepicker-next:not(.ui-state-disabled)';
+              var $nav = $dp.find(navSel);
+              if (e.shiftKey) {
+                var $yr = $dp.find('select.ui-datepicker-year');
+                if ($yr.length) {
+                  var opts = $yr.find('option');
+                  var curOpt = opts.index($yr.find('option:selected'));
+                  var targetOpt = e.key === 'PageUp' ? curOpt - 1 : curOpt + 1;
+                  if (targetOpt >= 0 && targetOpt < opts.length) {
+                    dpState.pendingFocus = 'day';
+                    dpState.pendingDayNumber = currentDayNum;
+                    $yr.val(opts.eq(targetOpt).val()).trigger('change');
+                  }
+                }
+              } else if ($nav.length) {
+                dpState.pendingFocus = 'day';
+                dpState.pendingDayNumber = currentDayNum;
+                $nav.trigger('click');
+              }
+              return;
+            }
+
+            if (nextIdx !== null) {
+              e.preventDefault();
+              if (nextIdx >= 0 && nextIdx < $links.length) {
+                $links.attr('tabindex', '-1');
+                $links.eq(nextIdx).attr('tabindex', '0')[0].focus();
+              } else if (nextIdx < 0) {
+                var $prevBtn = $dp.find('.ui-datepicker-prev:not(.ui-state-disabled)');
+                if ($prevBtn.length) {
+                  dpState.pendingFocus = 'day';
+                  dpState.pendingDayNumber = 'last';
+                  $prevBtn.trigger('click');
+                }
+              } else {
+                var $nextBtn = $dp.find('.ui-datepicker-next:not(.ui-state-disabled)');
+                if ($nextBtn.length) {
+                  dpState.pendingFocus = 'day';
+                  dpState.pendingDayNumber = 'first';
+                  $nextBtn.trigger('click');
+                }
+              }
+            }
+          }
+        });
       }
 
       function wrapDatepickerOnce() {
+        bindDialogKeyboardOnce();
         if (!$.datepicker || $.datepicker._sageA11yWrapped) return;
         $.datepicker._sageA11yWrapped = true;
 
@@ -498,7 +751,11 @@
         var origShow = $.datepicker._showDatepicker;
         $.datepicker._showDatepicker = function (input) {
           var el = input && input.target ? input.target : input;
+          if (dpState.allowTabAutoOpenBypass && $(el).closest('#gform_wrapper_5').length && (Date.now() - dpState.recentTabAt < 120)) {
+            return;
+          }
           dpState.activeInput = el;
+          if (!dpState.pendingFocus) dpState.pendingFocus = 'day';
           origShow.apply(this, arguments);
           enhanceDatepickerDialog(this._curInst, true);
         };
@@ -507,6 +764,11 @@
         $.datepicker._hideDatepicker = function () {
           origHide.apply(this, arguments);
           resetAllComboboxes();
+          var targetBack = dpState.returnFocusOnHide;
+          dpState.returnFocusOnHide = null;
+          if (targetBack && document.contains(targetBack)) {
+            setTimeout(function () { targetBack.focus(); }, 0);
+          }
         };
       }
 
