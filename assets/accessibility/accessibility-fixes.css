@@ -3552,3 +3552,83 @@ body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-
 body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new .sagecare-member p {
   color: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100122: SAGECARE HOVER & FOCUS CONTRAST (>= 4.5:1)
+ * ============================================================ */
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active {
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  background-image: none !important;
+  border-color: #1C689C !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus span,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg path,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg path,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg path,
+body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg path {
+  fill: #ffffff !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:hover,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:last-child:hover {
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:hover::after,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus::after,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible::after,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover::after,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus::after,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible::after {
+  opacity: 0 !important;
+}
+
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover svg path,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus svg path,
+body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible svg path {
+  stroke: #ffffff !important;
+}
