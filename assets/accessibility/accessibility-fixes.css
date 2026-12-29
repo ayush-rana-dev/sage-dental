@@ -3987,3 +3987,105 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
 }
+
+/* ============================================================
+ * ADA-100094: INSURANCE RESULT MODAL 400% REFLOW (WCAG 1.4.10)
+ * ============================================================ */
+#insurance-result-modal.insurance-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2147483647 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+#insurance-result-modal .insurance-modal-content {
+  margin: auto !important;
+  position: relative !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+}
+
+body.modal-open #podium-website-widget,
+body.modal-open [id^="podium-"],
+body.modal-open iframe[src*="podium"] {
+  z-index: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+  #insurance-result-modal.insurance-modal {
+    padding: 10px !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    border-radius: 14px !important;
+    overflow: visible !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content::after {
+    display: none !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content .insurance-modal-close {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    z-index: 15 !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #ffffff !important;
+    color: #0B253A !important;
+    border: 2px solid #164B6E !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content h2 {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+    padding: 12px 48px 12px 14px !important;
+    margin: 0 !important;
+    border-radius: 14px 14px 0 0 !important;
+    word-break: break-word !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content div#insurance-result-content {
+    width: 100% !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content div#insurance-result-content .sage-p {
+    background-color: #ffffff !important;
+    border-radius: 0 0 14px 14px !important;
+  }
+
+  #insurance-result-modal .insurance-modal-content div#insurance-result-content p {
+    max-width: 100% !important;
+    width: 100% !important;
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+    padding: 14px 14px 16px !important;
+    margin: 0 !important;
+    text-align: left !important;
+    word-break: break-word !important;
+  }
+}
