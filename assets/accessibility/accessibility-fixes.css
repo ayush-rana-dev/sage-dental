@@ -3692,7 +3692,13 @@ body:is(.page-template-template-sagecare, .page-template-template-about) .inner-
 
 body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:hover *,
 body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus *,
-body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible * {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:hover *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:focus *,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:focus-visible * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
