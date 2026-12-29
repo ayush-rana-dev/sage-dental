@@ -2520,9 +2520,10 @@ jQuery(document).ready(function($) {
     var $dialog = $('#insurance-modal-dialog');
     var $focusable = null;
 
-    // Get all focusable elements
+    // Get all focusable elements inside active dialog container
     function getFocusable() {
-        return $dialog.find('button, a, input, [tabindex]:not([tabindex="-1"])').filter(':visible');
+        var $box = $('#insurance-modal-dialog').length ? $('#insurance-modal-dialog') : $modal.find('.insurance-modal-content').first();
+        return $box.find('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])').filter(':visible');
     }
 
     // Open modal
@@ -2566,10 +2567,14 @@ jQuery(document).ready(function($) {
             if (!$focusable.length) return;
 
             var $focused = $(document.activeElement);
+            var $box = $('#insurance-modal-dialog').length ? $('#insurance-modal-dialog') : $modal.find('.insurance-modal-content').first();
             var first = $focusable.first();
             var last = $focusable.last();
 
-            if (e.shiftKey && $focused.is(first)) {
+            if ($box.length && !$box[0].contains(document.activeElement)) {
+                e.preventDefault();
+                first.focus();
+            } else if (e.shiftKey && ($focused.is(first) || $focused.is($box))) {
                 e.preventDefault();
                 last.focus();
             } else if (!e.shiftKey && $focused.is(last)) {

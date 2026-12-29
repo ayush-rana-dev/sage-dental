@@ -396,7 +396,7 @@ if (isSpanish) {
             'aria-modal': 'true',
             'aria-labelledby': 'modal-heading',
             tabindex: '-1'
-        });
+        }).removeAttr('aria-label');
 
         $('#modal-book-btn').toggle(found);
         var triggerEl = (lastModalTrigger && document.contains(lastModalTrigger) && lastModalTrigger !== document.body)
