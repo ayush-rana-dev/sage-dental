@@ -4124,3 +4124,39 @@ body.page-template-Records-request-template #gform_wrapper_5 .gfield_error selec
 body.page-template-Records-request-template #gform_wrapper_5 [aria-invalid="true"] {
   border-color: #B71C1C !important;
 }
+
+/* ============================================================
+ * ADA-100105: RECORDS REQUEST UI COMPONENT BORDER CONTRAST >= 3:1 (WCAG 1.4.11)
+ * ============================================================ */
+body.page-template-Records-request-template #gform_wrapper_5 {
+  --gf-ctrl-border-color: #595959;
+  --gf-ctrl-border-color-hover: #164B6E;
+  --gf-ctrl-border-color-focus: #0B253A;
+  --gf-ctrl-border-color-secondary: #595959;
+  --gf-ctrl-bg-color-checked: #164B6E;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input:not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield select,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea {
+  border: 1.5px solid #595959 !important;
+}
+
+body.page-template-Records-request-template div.iner-pages div.gform_wrapper form .gfield_radio input.gfield-choice-input,
+body.page-template-Records-request-template div.iner-pages div.gform_wrapper form .gfield_checkbox input.gfield-choice-input,
+body.page-template-Records-request-template #gform_wrapper_5 input[type="radio"],
+body.page-template-Records-request-template #gform_wrapper_5 input[type="checkbox"] {
+  border: 2px solid #595959 !important;
+  accent-color: #164B6E !important;
+  opacity: 1 !important;
+}
+
+body.page-template-Records-request-template #gform_wrapper_5 input[type="radio"]:not(:checked),
+body.page-template-Records-request-template #gform_wrapper_5 input[type="checkbox"]:not(:checked) {
+  background-color: #ffffff !important;
+}
+
+body.page-template-Records-request-template #gform_wrapper_5 input[type="radio"]:checked,
+body.page-template-Records-request-template #gform_wrapper_5 input[type="checkbox"]:checked {
+  border-color: #164B6E !important;
+}
