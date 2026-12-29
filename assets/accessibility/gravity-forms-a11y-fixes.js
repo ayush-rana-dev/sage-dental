@@ -480,6 +480,97 @@
         setComboboxState($(inputEl), true, calId);
       }
 
+      function enhanceAccCalendarDialog($cal) {
+        if (!$cal || !$cal.length) return;
+        var inputEl = findOpenAccInput($cal);
+        if (!inputEl || !$(inputEl).closest('#gform_wrapper_5').length) return;
+
+        var calId = $cal.attr('id') || 'gf5_acc_cal';
+        var titleId = calId + '_title';
+        var lbl = getDateFieldLabel($(inputEl));
+        var titleText = 'Choose ' + lbl.text;
+
+        if (!$cal.find('.ui-datepicker-a11y-bar').length) {
+          $cal.prepend(
+            '<div class="ui-datepicker-a11y-bar">' +
+              '<span id="' + titleId + '" class="ui-datepicker-a11y-title"></span>' +
+              '<button type="button" class="ui-datepicker-close-btn" aria-label="Close calendar">&times;</button>' +
+            '</div>'
+          );
+        }
+        var $title = $cal.find('.ui-datepicker-a11y-title');
+        if ($title.attr('id') !== titleId) $title.attr('id', titleId);
+        if ($title.text() !== titleText) $title.text(titleText);
+
+        setAttrIfChanged($cal, {
+          'role': 'dialog',
+          'aria-modal': 'true',
+          'aria-labelledby': titleId
+        });
+
+        var monthFull = '';
+        var yearText = '';
+        $cal.find('select').each(function () {
+          var selText = $.trim($(this).find('option:selected').text() || $(this).val() || '');
+          if (/^\d{4}$/.test(selText)) {
+            yearText = selText;
+            setAttrIfChanged($(this), { 'aria-label': 'Year' });
+          } else if (selText) {
+            monthFull = MONTH_FULL[selText] || selText;
+            setAttrIfChanged($(this), { 'aria-label': 'Month' });
+          }
+        });
+        var monthYearLabel = $.trim(monthFull + ' ' + yearText) || 'Calendar';
+
+        var MONTHS_ARR = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var currentMonthNum = MONTHS_ARR.indexOf(monthFull) + 1;
+        var currentYearNum = parseInt(yearText, 10) || 0;
+        var selM = 0, selD = 0, selY = 0;
+        var mVal = $.trim(inputEl.value || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (mVal) {
+          selM = parseInt(mVal[1], 10);
+          selD = parseInt(mVal[2], 10);
+          selY = parseInt(mVal[3], 10);
+        }
+
+        var $table = $cal.find('table').first();
+        if ($table.length) {
+          setAttrIfChanged($table, {
+            'role': 'grid',
+            'aria-label': monthYearLabel
+          });
+
+          $table.find('tr').each(function () {
+            var $tr = $(this);
+            setAttrIfChanged($tr, { 'role': 'row' });
+            if ($tr.attr('aria-hidden') !== undefined) $tr.removeAttr('aria-hidden');
+          });
+
+          $table.find('th').each(function () {
+            setAttrIfChanged($(this), {
+              'role': 'columnheader',
+              'scope': 'col'
+            });
+          });
+
+          $table.find('td').each(function () {
+            var $td = $(this);
+            setAttrIfChanged($td, { 'role': 'gridcell' });
+            var dayTxt = $.trim($td.text());
+            if (!/^\d{1,2}$/.test(dayTxt)) {
+              if ($td.attr('aria-selected') !== undefined) $td.removeAttr('aria-selected');
+              return;
+            }
+            var dayNum = parseInt(dayTxt, 10);
+            var isMatchedVal = (selM && currentMonthNum === selM && currentYearNum === selY && dayNum === selD);
+            var isMarked = $td.attr('aria-pressed') === 'true' || $td.hasClass('selected') || $td.hasClass('active') || $td.hasClass('is-selected') || $td.hasClass('current-day');
+            var isSelected = !!(isMatchedVal || isMarked);
+            setAttrIfChanged($td, { 'aria-selected': isSelected ? 'true' : 'false' });
+          });
+        }
+      }
+      window.__sageEnhanceAccCal = enhanceAccCalendarDialog;
+
       function observeAccCalendarOnce() {
         if (window.__sageAccCalObserver) return;
         window.__sageAccCalObserver = new MutationObserver(function () {
