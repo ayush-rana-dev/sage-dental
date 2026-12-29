@@ -3802,3 +3802,77 @@ body.page-template-template-about .about-faq-section .accordion-item button.acco
   outline-offset: 2px !important;
   border-radius: 15px !important;
 }
+
+/* ============================================================
+ * ADA-100111: ABOUT US REAL HTML TEXT FOR "GET STARTED TODAY" BADGE (WCAG 1.4.5)
+ * ============================================================ */
+body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about {
+  background: linear-gradient(135deg, #164B6E 0%, #1C689C 100%) !important;
+  border: 8px solid #ffffff !important;
+  box-sizing: border-box !important;
+  padding: 10px !important;
+  min-width: 138px;
+  min-height: 138px;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+}
+
+body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about .about-badge-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  max-width: 9.5em;
+}
+
+body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about .about-badge-label {
+  color: #ffffff !important;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about svg.arrow_svg {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 15px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1199px) {
+  body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about {
+    border-width: 6px !important;
+    padding: 8px !important;
+    min-width: 112px;
+    min-height: 112px;
+  }
+
+  body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about .about-badge-label {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 767px) {
+  body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about {
+    padding: 6px !important;
+    min-width: 104px;
+    min-height: 104px;
+  }
+
+  body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about .about-badge-label {
+    font-size: 0.65rem;
+  }
+
+  body.page-template-template-about .about-community-wrap .left-side .wrapper .aniamte_logo_about svg.arrow_svg {
+    width: 12px;
+    height: 11px;
+  }
+}
