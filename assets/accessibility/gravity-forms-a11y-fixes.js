@@ -21,6 +21,16 @@
     var $form = $('#gform_wrapper_' + formId);
     if (!$form.length) return;
 
+    if (!document.getElementById('a11y-live-announcer')) {
+      var liveRegion = document.createElement('div');
+      liveRegion.id = 'a11y-live-announcer';
+      liveRegion.className = 'screen-reader-text';
+      liveRegion.setAttribute('aria-live', 'polite');
+      liveRegion.setAttribute('aria-atomic', 'true');
+      liveRegion.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
+      document.body.appendChild(liveRegion);
+    }
+
     /* ------------------------------------------------------------
        0) RELIABLE ERROR ANNOUNCING VIA PERSISTENT LIVE REGION
        Your GF markup already has role="alert" aria-live="polite"
