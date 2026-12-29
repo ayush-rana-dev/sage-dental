@@ -3632,3 +3632,47 @@ body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.br
 body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible svg path {
   stroke: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100119: ABOUT US HEADINGS USAGE & VISUAL PARITY (WCAG 1.3.1)
+ * ============================================================ */
+body.page-template-template-about .inner-banner-main .wrapper p.about-banner-heading {
+  font-size: 75px;
+  line-height: 1;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1599px) {
+  body.page-template-template-about .inner-banner-main .wrapper p.about-banner-heading {
+    font-size: 50px;
+    line-height: 58px;
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 1365px) {
+  body.page-template-template-about .inner-banner-main .wrapper p.about-banner-heading {
+    max-width: 681px;
+  }
+}
+
+@media (max-width: 991px) {
+  body.page-template-template-about .inner-banner-main .wrapper p.about-banner-heading {
+    font-size: 35px;
+    line-height: 40px;
+    max-width: 441px;
+  }
+}
+
+body.page-template-template-about .about-community-section .main-iner h1.about-label {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+body.page-template-template-about .rating-card p.about-rating-number {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  color: #164B6E;
+}

@@ -12,7 +12,7 @@ $banner_heading = $about_banner_section['banner_heading'];
 <section class="inner-banner-main desktop-banner" style="background-image: url('<?php echo $background_image['url']; ?>');">
   <div class="container_main">
     <div class="wrapper">
-      <h1><?php echo $banner_heading; ?></h1>
+      <p class="about-banner-heading"><?php echo $banner_heading; ?></p>
       <div class="breadcrumb-wrap">
         <?php echo do_shortcode('[custom_breadcrumbs]'); ?>
       </div>
@@ -189,7 +189,9 @@ $about_community_description = $about_community_section['about_community_descrip
 
             <?php if (!empty($average_patient_number) || !empty($rating) || !empty($average_patient_text)): ?>
               <div class="rating-card">
-                <h4><?php echo $average_patient_number; ?></h4>
+                <?php if (!empty($average_patient_number)): ?>
+                  <p class="about-rating-number"><?php echo esc_html($average_patient_number); ?></p>
+                <?php endif; ?>
                 <div class="rating-stars">
                   <?php
                   $rating = is_numeric($rating) ? (int) $rating : 0;
@@ -218,7 +220,7 @@ $about_community_description = $about_community_section['about_community_descrip
       <div class="right-side">
         <div class="main-iner">
           <?php if (!empty($about_community_title)): ?>
-            <div class="about-label"><?php echo $about_community_title; ?></div>
+            <h1 class="about-label"><?php echo $about_community_title; ?></h1>
           <?php endif; ?>
 
           <?php if (!empty($about_community_content)): ?>
