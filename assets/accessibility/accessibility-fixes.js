@@ -2454,6 +2454,7 @@
                 fixIframeTitles();
                 stopInfinitePhoneAnimations();
                 fixJoinNowDecorativeImages();
+                fixLocationsCounterTag();
                 initBookNowAccessibility();
                 initHomepageAccessibility();
                 setHeaderOffset();
@@ -2471,6 +2472,42 @@
     // ============================================================
     // STEP 10: RUN
     // ============================================================
+    function fixLocationsCounterTag() {
+        const counters = document.querySelectorAll('[id="total-locations"]');
+        if (!counters.length) return;
+
+        counters.forEach(function(counter) {
+            if (counter.dataset.sageCounterObserved !== 'true') {
+                counter.dataset.sageCounterObserved = 'true';
+                const boxObserver = new MutationObserver(function() {
+                    if (counter.querySelector('b')) {
+                        fixLocationsCounterTag();
+                    }
+                });
+                boxObserver.observe(counter, { childList: true, subtree: true });
+            }
+
+            const bolds = counter.querySelectorAll('b');
+            bolds.forEach(function(bEl) {
+                const strong = document.createElement('strong');
+                strong.className = 'sage-locations-count-strong';
+                strong.textContent = bEl.textContent;
+                bEl.parentNode.replaceChild(strong, bEl);
+
+                // Keep cached jQuery references to the detached <b> synced into all live <strong> elements
+                if (!bEl._sageMirrorObserver) {
+                    bEl._sageMirrorObserver = new MutationObserver(function() {
+                        const text = bEl.textContent;
+                        document.querySelectorAll('[id="total-locations"] strong').forEach(function(s) {
+                            if (s.textContent !== text) s.textContent = text;
+                        });
+                    });
+                    bEl._sageMirrorObserver.observe(bEl, { childList: true, characterData: true, subtree: true });
+                }
+            });
+        });
+    }
+
     function run() {
         setHeaderOffset();
         initAccessibility();
@@ -2480,6 +2517,7 @@
         fixJoinNowDecorativeImages();
         fixEspanolLanguage();
         fixLeaveSiteModal();
+        fixLocationsCounterTag();
         initBookNowAccessibility();
         initHomepageAccessibility();
     }
