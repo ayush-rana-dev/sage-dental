@@ -4160,3 +4160,39 @@ body.page-template-Records-request-template #gform_wrapper_5 input[type="radio"]
 body.page-template-Records-request-template #gform_wrapper_5 input[type="checkbox"]:checked {
   border-color: #164B6E !important;
 }
+
+/* ============================================================
+ * ADA-100100: RECORDS REQUEST PLACEHOLDER & SUBMIT CONTRAST >= 4.5:1 (WCAG 1.4.3)
+ * ============================================================ */
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::-webkit-input-placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::-moz-placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::-webkit-input-placeholder {
+  color: #595959 !important;
+  -webkit-text-fill-color: #595959 !important;
+  opacity: 1 !important;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input#gform_submit_button_5,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input[type="submit"],
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label button[type="submit"] {
+  background: linear-gradient(90deg, #164B6E 0%, #1C689C 100%) !important;
+  background-color: #164B6E !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 2px solid #164B6E !important;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input#gform_submit_button_5:hover,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input#gform_submit_button_5:focus,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input#gform_submit_button_5:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input[type="submit"]:hover,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input[type="submit"]:focus,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer.gform_footer.top_label input[type="submit"]:focus-visible {
+  background: linear-gradient(90deg, #0B253A 0%, #164B6E 100%) !important;
+  background-color: #0B253A !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #0B253A !important;
+}
