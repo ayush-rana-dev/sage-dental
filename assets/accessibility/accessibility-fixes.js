@@ -2456,6 +2456,7 @@
                 fixJoinNowDecorativeImages();
                 fixLocationsCounterTag();
                 fixClinicMapPopupDialog();
+                fixMapMarkerAccessibleNames();
                 initBookNowAccessibility();
                 initHomepageAccessibility();
                 setHeaderOffset();
@@ -2675,6 +2676,93 @@
         }, true);
     }
 
+    // ADA-100072: Ensure every Leaflet map pinpoint button has a descriptive accessible name
+    function extractPopupClinicTitle(content) {
+        if (!content) return '';
+        let root = null;
+        if (typeof content === 'string') {
+            root = document.createElement('div');
+            root.innerHTML = content;
+        } else if (content.nodeType === 1) {
+            root = content;
+        }
+        if (!root) return '';
+        const titleEl = root.querySelector('.clinic-popup-title, .popup-title, h3, h2, strong');
+        return titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+
+    function applyMarkerIconAccessibility(iconEl, label) {
+        if (!iconEl) return;
+        if (label && iconEl.getAttribute('aria-label') !== label) {
+            iconEl.setAttribute('aria-label', label);
+        }
+        iconEl.querySelectorAll('svg').forEach(function(svg) {
+            if (svg.getAttribute('aria-hidden') !== 'true') {
+                svg.setAttribute('aria-hidden', 'true');
+            }
+            if (svg.getAttribute('focusable') !== 'false') {
+                svg.setAttribute('focusable', 'false');
+            }
+        });
+    }
+
+    function patchLeafletMarkerA11y() {
+        if (typeof window.L === 'undefined' || !window.L.Marker || !window.L.Marker.prototype) return;
+        const proto = window.L.Marker.prototype;
+        if (proto._sageA11yLabelPatched) return;
+        proto._sageA11yLabelPatched = true;
+
+        const origBindPopup = proto.bindPopup;
+        proto.bindPopup = function(content) {
+            const title = extractPopupClinicTitle(content);
+            if (title) {
+                this._sageMarkerLabel = title + ' location details';
+                applyMarkerIconAccessibility(this._icon, this._sageMarkerLabel);
+            }
+            return origBindPopup.apply(this, arguments);
+        };
+
+        if (typeof proto._initIcon === 'function') {
+            const origInitIcon = proto._initIcon;
+            proto._initIcon = function() {
+                const res = origInitIcon.apply(this, arguments);
+                let label = this._sageMarkerLabel || '';
+                if (!label && typeof this.getPopup === 'function') {
+                    const popup = this.getPopup();
+                    if (popup && typeof popup.getContent === 'function') {
+                        const title = extractPopupClinicTitle(popup.getContent());
+                        if (title) {
+                            label = title + ' location details';
+                            this._sageMarkerLabel = label;
+                        }
+                    }
+                }
+                applyMarkerIconAccessibility(this._icon, label);
+                return res;
+            };
+        }
+    }
+
+    function fixMapMarkerAccessibleNames() {
+        patchLeafletMarkerA11y();
+        const markers = document.querySelectorAll('#map .leaflet-marker-icon[role="button"], .leaflet-marker-icon[role="button"]');
+        if (!markers.length) return;
+
+        const cardTitles = Array.from(document.querySelectorAll('#locations-list .all-location-content-box, #locations-list .clinic-card')).map(function(card) {
+            const heading = card.querySelector('.clinic-card-title, h5, h3');
+            return heading ? heading.textContent.replace(/\s+/g, ' ').trim() : '';
+        }).filter(Boolean);
+
+        markers.forEach(function(marker, idx) {
+            let label = marker.getAttribute('aria-label') || '';
+            if (!label && !marker.getAttribute('aria-labelledby')) {
+                const fallbackTitle = (markers.length === cardTitles.length && cardTitles[idx]) ? cardTitles[idx] : '';
+                label = fallbackTitle ? (fallbackTitle + ' location details') : 'Clinic location details';
+            }
+            applyMarkerIconAccessibility(marker, label);
+        });
+    }
+
     // ADA-100075: Keep distance slider unfilled track high contrast (#04101B) vs banner gradient
     function syncDistanceSliderContrast(slider) {
         if (!slider) return;
@@ -2723,12 +2811,14 @@
         fixLeaveSiteModal();
         fixLocationsCounterTag();
         fixClinicMapPopupDialog();
+        fixMapMarkerAccessibleNames();
         fixDistanceSliderContrast();
         initBookNowAccessibility();
         initHomepageAccessibility();
     }
 
     fixLeaveSiteModal();
+    patchLeafletMarkerA11y();
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function() {
