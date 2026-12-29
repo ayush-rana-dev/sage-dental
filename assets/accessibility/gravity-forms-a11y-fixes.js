@@ -580,13 +580,17 @@
         if (calRect.top < minTop) {
           if (window.scrollY > 0 && !$cal.data('sageScrolledClear')) {
             $cal.data('sageScrolledClear', true);
-            window.scrollBy(0, Math.round(calRect.top - minTop));
+            window.scrollBy({ top: Math.round(calRect.top - minTop), left: 0, behavior: 'instant' });
             calRect = $cal[0].getBoundingClientRect();
           }
           if (calRect.top < minTop) {
             var currentTop = parseFloat($cal.css('top'));
             if (!isNaN(currentTop)) {
-              $cal.css('top', (currentTop + (minTop - calRect.top)) + 'px');
+              $cal.css({
+                top: (currentTop + (minTop - calRect.top)) + 'px',
+                bottom: 'auto',
+                height: 'auto'
+              });
             }
           }
         }
@@ -842,7 +846,7 @@
               if ($cal.is(':visible')) {
                 $cal.hide();
               }
-              $cal.removeData('sageScrolledClear');
+              $cal.css({ top: '', bottom: '', height: '' }).removeData('sageScrolledClear');
               resetAllComboboxes();
               if (targetBack && document.contains(targetBack) && !$(targetBack).closest('.gform-datepicker-calendar').length) {
                 targetBack.focus();
