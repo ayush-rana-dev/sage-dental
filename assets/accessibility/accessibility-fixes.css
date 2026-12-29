@@ -4557,3 +4557,18 @@ body .leaflet-popup[role="dialog"] .leaflet-popup-close-button {
   background-color: #164B6E !important;
   color: #ffffff !important;
 }
+
+/* ============================================================
+ * ADA-100073: LOCATIONS DISTANCE SLIDER BUBBLE CONTRAST (WCAG 1.4.3)
+ * ============================================================ */
+body .banner-location-list .slider-wrapper #current-mile-value,
+body .slider-wrapper #current-mile-value {
+  background: #164B6E !important;
+  background-color: #164B6E !important;
+  color: #ffffff !important;
+}
+
+body .banner-location-list .slider-wrapper #current-mile-value::after,
+body .slider-wrapper #current-mile-value::after {
+  border-top-color: #164B6E !important;
+}
