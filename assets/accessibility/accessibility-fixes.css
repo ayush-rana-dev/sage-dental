@@ -3974,10 +3974,10 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-
 /* ============================================================
  * ADA-100095: INSURANCE RESULT MODAL FOCUS VISIBILITY (WCAG 2.4.3 / 2.4.7)
  * ============================================================ */
-#insurance-result-modal #modal-heading:focus,
-#insurance-result-modal .insurance-modal-content:focus {
+#insurance-result-modal #modal-heading:focus-visible,
+#insurance-result-modal .insurance-modal-content:focus-visible {
   outline: 3px solid #0B253A !important;
-  outline-offset: -3px !important;
+  outline-offset: 2px !important;
 }
 
 #insurance-result-modal .insurance-modal-close:focus,
@@ -4008,7 +4008,7 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-
 #insurance-result-modal .insurance-modal-content {
   margin: auto !important;
   position: relative !important;
-  max-width: calc(100vw - 24px) !important;
+  max-width: min(708px, calc(100vw - 24px)) !important;
   box-sizing: border-box !important;
 }
 
