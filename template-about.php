@@ -205,10 +205,11 @@ $about_community_description = $about_community_section['about_community_descrip
                   for ($i = 1; $i <= 5; $i++):
                     ?>
                     <span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="0 0 22 21" fill="none" aria-hidden="true" focusable="false">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="-1 -1 24 23" fill="none" aria-hidden="true" focusable="false">
                         <path
                           d="M10.767 0L13.3087 7.82265H21.5339L14.8796 12.6573L17.4213 20.48L10.767 15.6453L4.11261 20.48L6.65434 12.6573L0 7.82265H8.22522L10.767 0Z"
-                          fill="<?php echo $i <= $rating ? '#1C689C' : '#badae8'; ?>" />
+                          fill="<?php echo $i <= $rating ? '#1C689C' : '#EAF4FA'; ?>"
+                          stroke="#1C689C" stroke-width="1.5" stroke-linejoin="round" />
                       </svg>
                     </span>
                   <?php endfor; ?>
