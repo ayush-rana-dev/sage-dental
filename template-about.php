@@ -483,12 +483,12 @@ $faq_questions_and_answer = $frequently_asked_questions_section['faq_questions_a
           $faq_answer = $faq_item['faq_answer'];
           ?>
           <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button collapsed" type="button" aria-label="accordion button"
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
                 data-bs-toggle="collapse" data-bs-target="#faq<?php echo $faq_index; ?>" aria-expanded="false">
                 <?php echo esc_html($faq_question); ?>
               </button>
-            </h2>
+            </h3>
             <div id="faq<?php echo $faq_index; ?>" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 <?php echo wp_kses_post($faq_answer); ?>
