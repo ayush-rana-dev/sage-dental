@@ -299,7 +299,7 @@ if (!empty($why_choose_section)):
                   <?php if (!empty($item['why_choose_button_text']) && !empty($item['why_choose_button_link'])): ?>
                     <div class="btn-wpper">
                       <a class="animate-btn-main" href="<?php echo esc_url($item['why_choose_button_link']); ?>"
-                        aria-label="animate btn">
+                        aria-label="<?php echo esc_attr($item['why_choose_button_text']); ?>">
                         <span class="text"><?php echo esc_html($item['why_choose_button_text']); ?></span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
                           <path
