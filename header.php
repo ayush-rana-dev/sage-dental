@@ -282,13 +282,13 @@ $logo_home_label = $is_spanish
     <a class="phone-number" 
        aria-label="Call us at <?php echo $phone_text; ?>" 
        href="<?php echo $phone_url; ?>">
-        <?php echo $svg_contact; ?>
+        <?php echo preg_replace(['/<(animate|animateTransform|animateMotion|set)\b[^>]*(?:\/>|>[^<]*<\/\1>)/is', '/<svg\b(?![^>]*\baria-hidden)/i'], ['', '<svg aria-hidden="true" focusable="false"'], (string) $svg_contact); ?>
         <?php echo $phone_text; ?>
     </a>
     <?php } else { ?>
 
     <a class="phone-number" aria-label="Call us at (855) 697-2439" href="tel:8556972439">
-        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20" fill="none"> <!-- Phone body --> <path d="M14.9175 12.9801C14.2765 12.3473 13.4762 12.3473 12.8392 12.9801L11.3897 14.4337C11.259 14.5685 11.1488 14.597 10.9896 14.5072C8.62954 13.123 6.40426 10.7018 5.10175 8.61532C5.03642 8.46016 5.04867 8.35808 5.17525 8.23151L6.61249 6.79834C7.27804 6.12872 7.27804 5.34476 6.60841 4.67105L4.2933 2.35186C3.65225 1.72715 2.85197 1.72715 2.21501 2.35594L0.757342 3.80544C0.0632169 4.77722 -0.0633588 6.41862 0.536855 8.31317C2.34975 11.9675 5.46923 15.675 10.1117 18.5781C13.6762 19.6152 14.55 19.6642 15.9179 18.7618L17.2449 17.4266C17.9022 16.7652 17.9022 15.9649 17.253 15.3116L14.9175 12.9801Z" fill="#257CE1"></path>     <!-- First wave --> <path d="M14.1376 9.72592C13.9539 8.65615 13.4517 7.68437 12.684 6.91675C11.8715 6.10422 10.8426 5.59383 9.71156 5.43459" fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"> <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"></animate> </path>     <!-- Second wave --> <path d="M18.1146 9.4646C17.7757 7.4843 16.8406 5.68366 15.4156 4.25866C13.9131 2.76017 12.0103 1.80881 9.91163 1.51483" fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"> <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.3s" repeatCount="indefinite"></animate> </path>   </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"> <!-- Phone body --> <path d="M14.9175 12.9801C14.2765 12.3473 13.4762 12.3473 12.8392 12.9801L11.3897 14.4337C11.259 14.5685 11.1488 14.597 10.9896 14.5072C8.62954 13.123 6.40426 10.7018 5.10175 8.61532C5.03642 8.46016 5.04867 8.35808 5.17525 8.23151L6.61249 6.79834C7.27804 6.12872 7.27804 5.34476 6.60841 4.67105L4.2933 2.35186C3.65225 1.72715 2.85197 1.72715 2.21501 2.35594L0.757342 3.80544C0.0632169 4.77722 -0.0633588 6.41862 0.536855 8.31317C2.34975 11.9675 5.46923 15.675 10.1117 18.5781C13.6762 19.6152 14.55 19.6642 15.9179 18.7618L17.2449 17.4266C17.9022 16.7652 17.9022 15.9649 17.253 15.3116L14.9175 12.9801Z" fill="#257CE1"></path>     <!-- First wave --> <path d="M14.1376 9.72592C13.9539 8.65615 13.4517 7.68437 12.684 6.91675C11.8715 6.10422 10.8426 5.59383 9.71156 5.43459" fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"></path>     <!-- Second wave --> <path d="M18.1146 9.4646C17.7757 7.4843 16.8406 5.68366 15.4156 4.25866C13.9131 2.76017 12.0103 1.80881 9.91163 1.51483" fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"></path>   </svg>
         (855) 697-2439
     </a>
 
@@ -331,14 +331,18 @@ $current_post_type = get_post_type($current_post_id);
 
         <button class="language-toggle">
             <span class="language-icon">
-                <img src="https://simpleseogroup.co/sage/wp-content/uploads/2026/08/icons8-global.gif" alt="global-gif">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9.5" stroke="#1C689C" stroke-width="1.6"></circle>
+                    <ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="#1C689C" stroke-width="1.6"></ellipse>
+                    <path d="M2.8 9.2H21.2M2.8 14.8H21.2" stroke="#1C689C" stroke-width="1.6" stroke-linecap="round"></path>
+                </svg>
             </span>
 
             <span class="current-language">
                 <?php echo $current_language === 'es' ? 'ES' : 'EN'; ?>
             </span>
 
-           <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 451.847 451.847" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M225.923 354.706c-8.098 0-16.195-3.092-22.369-9.263L9.27 151.157c-12.359-12.359-12.359-32.397 0-44.751 12.354-12.354 32.388-12.354 44.748 0l171.905 171.915 171.906-171.909c12.359-12.354 32.391-12.354 44.744 0 12.365 12.354 12.365 32.392 0 44.751L248.292 345.449c-6.177 6.172-14.274 9.257-22.369 9.257" fill="#000000" opacity="1" data-original="#000000" class=""></path></g></svg></span>
+           <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 451.847 451.847" style="enable-background:new 0 0 512 512" xml:space="preserve" class="" aria-hidden="true" focusable="false"><g><path d="M225.923 354.706c-8.098 0-16.195-3.092-22.369-9.263L9.27 151.157c-12.359-12.359-12.359-32.397 0-44.751 12.354-12.354 32.388-12.354 44.748 0l171.905 171.915 171.906-171.909c12.359-12.354 32.391-12.354 44.744 0 12.365 12.354 12.365 32.392 0 44.751L248.292 345.449c-6.177 6.172-14.274 9.257-22.369 9.257" fill="#000000" opacity="1" data-original="#000000" class=""></path></g></svg></span>
       
         </button>
 <div class="language-dropdown">

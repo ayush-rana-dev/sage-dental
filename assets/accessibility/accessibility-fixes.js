@@ -477,19 +477,43 @@
     }
 
     // ============================================================
-    // RAMP #100194: Stop infinite SMIL phone animations (WCAG 2.2.2)
+    // RAMP #100194: Stop infinite SMIL phone & animated globe icons (WCAG 2.2.2)
     // ============================================================
     function stopInfinitePhoneAnimations() {
         document.querySelectorAll(
-            'header nav.navbar .phone svg animate, header nav.navbar .phone svg animateTransform, header nav.navbar .phone svg animateMotion, ' +
-            'footer.main-footer .contact-item svg animate, footer.main-footer .contact-item svg animateTransform, footer.main-footer .contact-item svg animateMotion, ' +
-            '.weston-hours_sec .sage-phn svg animate, .weston-hours_sec .sage-phn svg animateTransform, .weston-hours_sec .sage-phn svg animateMotion, ' +
-            '.cta-buttons.with_icons a.animate-btn-main.first svg animate, .cta-buttons.with_icons a.animate-btn-main.first svg animateTransform'
+            'header svg animate, header svg animateTransform, header svg animateMotion, header svg set, ' +
+            'footer svg animate, footer svg animateTransform, footer svg animateMotion, footer svg set, ' +
+            '.weston-hours_sec svg animate, .weston-hours_sec svg animateTransform, .weston-hours_sec svg animateMotion, .weston-hours_sec svg set, ' +
+            '.cta-buttons.with_icons svg animate, .cta-buttons.with_icons svg animateTransform, .cta-buttons.with_icons svg animateMotion, .cta-buttons.with_icons svg set'
         ).forEach(function(anim) {
             const repeat = (anim.getAttribute('repeatCount') || '').toLowerCase();
             if (!repeat || repeat === 'indefinite' || parseFloat(repeat) > 3) {
                 anim.remove();
             }
+        });
+
+        document.querySelectorAll('header .language-switcher .language-icon img').forEach(function(img) {
+            const src = (img.getAttribute('src') || '').toLowerCase();
+            if (src.indexOf('.gif') !== -1 || src.indexOf('global') !== -1) {
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('width', '26');
+                svg.setAttribute('height', '26');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('fill', 'none');
+                svg.setAttribute('aria-hidden', 'true');
+                svg.setAttribute('focusable', 'false');
+                svg.innerHTML =
+                    '<circle cx="12" cy="12" r="9.5" stroke="#1C689C" stroke-width="1.6"></circle>' +
+                    '<ellipse cx="12" cy="12" rx="4.2" ry="9.5" stroke="#1C689C" stroke-width="1.6"></ellipse>' +
+                    '<path d="M2.8 9.2H21.2M2.8 14.8H21.2" stroke="#1C689C" stroke-width="1.6" stroke-linecap="round"></path>';
+                img.replaceWith(svg);
+            }
+        });
+
+        document.querySelectorAll('header .language-switcher .arrow svg').forEach(function(arrowSvg) {
+            arrowSvg.setAttribute('aria-hidden', 'true');
+            arrowSvg.setAttribute('focusable', 'false');
         });
     }
 

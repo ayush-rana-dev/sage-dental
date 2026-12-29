@@ -733,12 +733,47 @@ footer.main-footer [tabindex]:focus-visible {
 }
 
 /* ============================================================
-   RAMP #100194: Stop continuous phone icon shake (WCAG 2.2.2)
+   RAMP #100194: Stop continuous phone and language globe animations (WCAG 2.2.2)
    ============================================================ */
-header nav.navbar .phone svg,
-.main-footer .col_div.col_4 .contact-item span.icon svg,
-.cta-buttons.with_icons a.animate-btn-main.first svg {
+body header nav.navbar .phone,
+body header nav.navbar .phone svg,
+body header nav.navbar .phone svg *,
+body header a.phone-number svg,
+body header a.phone-number svg *,
+body footer.main-footer .col_div.col_4 .contact-item span.icon,
+body footer.main-footer .col_div.col_4 .contact-item span.icon svg,
+body footer.main-footer .col_div.col_4 .contact-item span.icon svg *,
+body footer.main-footer .contact-item svg,
+body footer.main-footer .contact-item svg *,
+body .cta-buttons.with_icons a.animate-btn-main.first svg,
+body .cta-buttons.with_icons a.animate-btn-main.first svg *,
+body .weston-hours_sec .sage-phn svg,
+body .weston-hours_sec .sage-phn svg *,
+body header .language-switcher .language-icon,
+body header .language-switcher .language-icon img,
+body header .language-switcher .language-icon svg,
+body header .language-switcher .language-icon svg * {
   animation: none !important;
+}
+
+.language-switcher span.language-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+@media (max-width: 1199px) {
+  .language-switcher span.language-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .language-switcher span.language-icon svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 /* ============================================================

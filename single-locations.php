@@ -84,21 +84,16 @@ $notification = get_field('notification');
           <a href="tel:<?php echo esc_attr($raw_phone); ?>" aria-label="Phone Number: <?php echo esc_attr($formatted_phone); ?>" class="sage-phn">
             <span class="svg_wraper">
               <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 20 20" fill="none"
-                aria-hidden="true"> <!-- Phone body -->
+                aria-hidden="true" focusable="false"> <!-- Phone body -->
                 <path
                   d="M14.9175 12.9801C14.2765 12.3473 13.4762 12.3473 12.8392 12.9801L11.3897 14.4337C11.259 14.5685 11.1488 14.597 10.9896 14.5072C8.62954 13.123 6.40426 10.7018 5.10175 8.61532C5.03642 8.46016 5.04867 8.35808 5.17525 8.23151L6.61249 6.79834C7.27804 6.12872 7.27804 5.34476 6.60841 4.67105L4.2933 2.35186C3.65225 1.72715 2.85197 1.72715 2.21501 2.35594L0.757342 3.80544C0.0632169 4.77722 -0.0633588 6.41862 0.536855 8.31317C2.34975 11.9675 5.46923 15.675 10.1117 18.5781C13.6762 19.6152 14.55 19.6642 15.9179 18.7618L17.2449 17.4266C17.9022 16.7652 17.9022 15.9649 17.253 15.3116L14.9175 12.9801Z"
                   fill="#257CE1"></path> <!-- First wave -->
                 <path
                   d="M14.1376 9.72592C13.9539 8.65615 13.4517 7.68437 12.684 6.91675C11.8715 6.10422 10.8426 5.59383 9.71156 5.43459"
-                  fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round">
-                  <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"></animate>
-                </path> <!-- Second wave -->
+                  fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"></path> <!-- Second wave -->
                 <path
                   d="M18.1146 9.4646C17.7757 7.4843 16.8406 5.68366 15.4156 4.25866C13.9131 2.76017 12.0103 1.80881 9.91163 1.51483"
-                  fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round">
-                  <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.3s" repeatCount="indefinite">
-                  </animate>
-                </path>
+                  fill="none" stroke="#257CE1" stroke-width="1" stroke-linecap="round"></path>
               </svg>
             </span>
 
