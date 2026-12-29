@@ -194,13 +194,8 @@ document.addEventListener("DOMContentLoaded", function () {
     (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          counters.forEach((counter, index) => {
-            setTimeout(() => {
-              counter.classList.add("open");
-            }, index * 150);
-          });
-        } else {
-          counters.forEach(counter => counter.classList.remove("open"));
+          counters.forEach(counter => counter.classList.add("open"));
+          observer.disconnect();
         }
       });
     },

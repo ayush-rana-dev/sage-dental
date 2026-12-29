@@ -3446,3 +3446,19 @@ body.page-template-template-sagecare section.sagecare-member-sec p.sagecare-bene
     font-size: 35px;
   }
 }
+
+/* ============================================================
+ * ADA-100124: SAGECARE BENEFITS ICONS STATIC PRESENTATION (WCAG 2.2.2)
+ * ============================================================ */
+body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new .sagecare-member,
+body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new .sagecare-member.open {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-new .sagecare-member img {
+  transition: none !important;
+  animation: none !important;
+}
