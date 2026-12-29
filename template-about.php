@@ -195,15 +195,13 @@ $about_community_description = $about_community_section['about_community_descrip
             <?php endif; ?>
 
             <?php if (!empty($average_patient_number) || !empty($rating) || !empty($average_patient_text)): ?>
+              <?php $rating = is_numeric($rating) ? (int) $rating : 0; ?>
               <div class="rating-card">
                 <?php if (!empty($average_patient_number)): ?>
                   <p class="about-rating-number"><?php echo esc_html($average_patient_number); ?></p>
                 <?php endif; ?>
-                <div class="rating-stars">
-                  <?php
-                  $rating = is_numeric($rating) ? (int) $rating : 0;
-                  for ($i = 1; $i <= 5; $i++):
-                    ?>
+                <div class="rating-stars" role="img" aria-label="<?php echo esc_attr(sprintf('%d out of 5 stars', $rating)); ?>">
+                  <?php for ($i = 1; $i <= 5; $i++): ?>
                     <span>
                       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="-1 -1 24 23" fill="none" aria-hidden="true" focusable="false">
                         <path
