@@ -336,17 +336,39 @@
         };
       }
 
-      function setComboboxState($input, isOpen) {
+      function setAttrIfChanged($el, attrs) {
+        for (var k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k) && $el.attr(k) !== String(attrs[k])) {
+            $el.attr(k, attrs[k]);
+          }
+        }
+      }
+
+      function setComboboxState($input, isOpen, dialogId) {
         if (!$input || !$input.length) return;
-        $input.attr('aria-expanded', isOpen ? 'true' : 'false');
+        var ctrlId = dialogId || 'ui-datepicker-div';
+        setAttrIfChanged($input, { 'aria-expanded': isOpen ? 'true' : 'false' });
+        if ($input.attr('aria-activedescendant') !== undefined) $input.removeAttr('aria-activedescendant');
         if (isOpen) {
-          $input.attr('aria-controls', 'ui-datepicker-div');
-        } else {
+          setAttrIfChanged($input, { 'aria-controls': ctrlId });
+        } else if ($input.attr('aria-controls') !== undefined) {
           $input.removeAttr('aria-controls');
         }
-        var $trig = $input.siblings('img.ui-datepicker-trigger');
+        var $trig = $input.siblings('img.ui-datepicker-trigger, button.gform-datepicker-toggle');
         if ($trig.length) {
-          $trig.attr('aria-expanded', isOpen ? 'true' : 'false');
+          setAttrIfChanged($trig, { 'aria-expanded': isOpen ? 'true' : 'false' });
+          if ($trig.hasClass('gform-datepicker-toggle')) {
+            if (isOpen) {
+              if ($trig.data('origControls') === undefined) {
+                $trig.data('origControls', $trig.attr('aria-controls') || '');
+              }
+              setAttrIfChanged($trig, { 'aria-controls': ctrlId });
+            } else if ($trig.data('origControls') !== undefined) {
+              var origC = $trig.data('origControls');
+              if (origC) setAttrIfChanged($trig, { 'aria-controls': origC });
+              else if ($trig.attr('aria-controls') !== undefined) $trig.removeAttr('aria-controls');
+            }
+          }
         }
       }
 
@@ -365,7 +387,7 @@
           $input.attr('aria-label', lbl.text);
         }
 
-        var $trigger = $input.siblings('img.ui-datepicker-trigger');
+        var $trigger = $input.siblings('img.ui-datepicker-trigger, button.gform-datepicker-toggle');
         if ($trigger.length) {
           $trigger.attr({
             'aria-haspopup': 'dialog',
@@ -416,6 +438,75 @@
         var targetInput = $(this).siblings('input.datepicker')[0] || null;
         openDatepickerForInput(targetInput, this);
       });
+
+      $form.on('mousedown.sageDpCombo keydown.sageDpCombo', 'button.gform-datepicker-toggle', function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        dpState.activeInput = $(this).siblings('input.datepicker, input[type="text"]')[0] || null;
+        dpState.activeTrigger = this;
+      });
+
+      function findOpenAccInput($cal) {
+        if (dpState.activeInput && document.contains(dpState.activeInput)) {
+          return dpState.activeInput;
+        }
+        var $expandedBtn = $('#gform_wrapper_5 button.gform-datepicker-toggle[aria-expanded="true"]').first();
+        if ($expandedBtn.length) {
+          return $expandedBtn.siblings('input.datepicker, input[type="text"]')[0] || null;
+        }
+        var calId = $cal.attr('id');
+        if (calId) {
+          var $byCtrl = $('#gform_wrapper_5 button.gform-datepicker-toggle[aria-controls="' + calId + '"]').first();
+          if ($byCtrl.length) return $byCtrl.siblings('input.datepicker, input[type="text"]')[0] || null;
+        }
+        return null;
+      }
+
+      function syncAccCalendarComboboxState($cal) {
+        if (!$cal || !$cal.length || !$cal.is(':visible')) {
+          resetAllComboboxes();
+          return;
+        }
+        var inputEl = findOpenAccInput($cal);
+        if (!inputEl || !$(inputEl).closest('#gform_wrapper_5').length) return;
+        dpState.activeInput = inputEl;
+        var calId = $cal.attr('id');
+        if (!calId) {
+          calId = 'gf5_acc_cal_' + Math.random().toString(36).slice(2, 7);
+          $cal.attr('id', calId);
+        }
+        $('#gform_wrapper_5 .ginput_container_date input.datepicker').each(function () {
+          if (this !== inputEl) setComboboxState($(this), false, calId);
+        });
+        setComboboxState($(inputEl), true, calId);
+      }
+
+      function observeAccCalendarOnce() {
+        if (window.__sageAccCalObserver) return;
+        window.__sageAccCalObserver = new MutationObserver(function () {
+          if (dpState.enhancingAcc) return;
+          dpState.enhancingAcc = true;
+          try {
+            var $cal = $('.gform-datepicker-calendar:visible').first();
+            if ($cal.length) {
+              syncAccCalendarComboboxState($cal);
+              if (typeof window.__sageEnhanceAccCal === 'function') {
+                window.__sageEnhanceAccCal($cal);
+              }
+            } else if (!$('#ui-datepicker-div').is(':visible')) {
+              resetAllComboboxes();
+            }
+          } finally {
+            dpState.enhancingAcc = false;
+          }
+        });
+        window.__sageAccCalObserver.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['style', 'hidden']
+        });
+      }
+      observeAccCalendarOnce();
 
       var MONTH_FULL = {
         Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April',
