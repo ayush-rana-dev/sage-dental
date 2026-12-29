@@ -4196,3 +4196,34 @@ body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform
   -webkit-text-fill-color: #ffffff !important;
   border-color: #0B253A !important;
 }
+
+/* ============================================================
+ * ADA-100098: RECORDS REQUEST VISIBLE FOCUS STATE >= 3:1 (WCAG 2.4.7)
+ * ============================================================ */
+body.page-template-Records-request-template #gform_wrapper_5 .gfield_checkbox,
+body.page-template-Records-request-template #gform_wrapper_5 .gfield_radio,
+body.page-template-Records-request-template #gform_wrapper_5 .gchoice {
+  overflow: visible !important;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input[type="checkbox"]:focus,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input[type="checkbox"]:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input[type="radio"]:focus,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input[type="radio"]:focus-visible,
+body.page-template-Records-request-template #gform_wrapper_5 .gfield-choice-input:focus,
+body.page-template-Records-request-template #gform_wrapper_5 .gfield-choice-input:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(11, 37, 58, 0.25) !important;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield select:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea:focus-visible,
+body.page-template-Records-request-template #gform_wrapper_5 img.ui-datepicker-trigger:focus,
+body.page-template-Records-request-template #gform_wrapper_5 img.ui-datepicker-trigger:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer input:focus-visible,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper .gform-footer button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
