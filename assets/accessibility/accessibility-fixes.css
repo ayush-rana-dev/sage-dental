@@ -3413,3 +3413,20 @@ body.page-template-sagecare-savings-template section.disclimer-saving p a:focus-
   outline-offset: 2px !important;
   border-radius: 3px;
 }
+
+/* ============================================================
+ * ADA-100125: SAGECARE MEMBERSHIP BENEFITS HEADING LEVEL (WCAG 1.3.1)
+ * ============================================================ */
+body.page-template-template-sagecare section.sagecare-member-sec h2.sagecare-benefits-heading {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: var(--black, #212121);
+}
+
+@media (max-width: 1199px) {
+  body.page-template-template-sagecare section.sagecare-member-sec h2.sagecare-benefits-heading {
+    font-size: 20px;
+  }
+}

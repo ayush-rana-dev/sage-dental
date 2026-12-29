@@ -149,7 +149,7 @@ if ($show_section && !empty($member_is_fast_section)) :
     <section class="sagecare-member-sec padding-100">
         <div class="container">
 			<?php if(!empty($sagecare_top_text)): ?>
-            <p class="small-p"><?php echo $sagecare_top_text; ?></p>
+            <h2 class="small-p sagecare-benefits-heading"><?php echo $sagecare_top_text; ?></h2>
 				 <?php endif; ?>
 			<?php if(!empty($sagecare_heading)): ?>
             <h2 class="h2 mb-20"><?php echo $sagecare_heading; ?></h2>
