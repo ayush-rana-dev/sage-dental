@@ -24,7 +24,7 @@
             <!--<h5> <?php // the_title(); ?> </h5>-->
 						 <?php if(!empty($banner_left_side_image['url'])): ?>
                         <img src="<?php echo $banner_left_side_image['url']; ?>"
-                            class="img-fluid" alt="<?php echo $banner_heading; ?>" aria-hidden="true">
+                            class="img-fluid" alt="SageCare+ Logo">
 						  <?php endif; ?>
 						   <?php if(!empty($banner_heading)): ?>
                         <h1><?php echo $banner_heading; ?></h1>
@@ -34,8 +34,8 @@
 							 <?php endif; ?>
 					 <?php if(!empty($banner_cta_button['url']) && !empty($banner_cta_button['title'])) : ?>
 					  <div class="btn-wpper">
-          <a class="animate-btn-main" href="<?php echo $banner_cta_button['url']; ?>" class="main-btn left fit-content" aria-label="<?php echo $banner_cta_button['title']; ?>"><span class="text"><?php echo $banner_cta_button['title']; ?></span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+          <a class="animate-btn-main" href="<?php echo $banner_cta_button['url']; ?>" aria-label="<?php echo esc_attr($banner_cta_button['title']); ?>"><span class="text"><?php echo $banner_cta_button['title']; ?></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
               <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
             </svg>
           </a>
@@ -57,15 +57,15 @@
             <!--<h5> <?php // the_title(); ?> </h5>-->
 						 <?php if(!empty($banner_left_side_image['url'])): ?>
                         <img src="<?php echo $banner_left_side_image['url']; ?>"
-                            class="img-fluid" alt="<?php echo $banner_heading; ?>" aria-hidden="true">
+                            class="img-fluid" alt="SageCare+ Logo">
 						  <?php endif; ?>
 						 <?php if(!empty($banner_description)): ?>
                         <p class="small-p"><?php echo $banner_description; ?></p>
 							 <?php endif; ?>
 					 <?php if(!empty($banner_cta_button['url']) && !empty($banner_cta_button['title'])) : ?>
 					  <div class="btn-wpper">
-          <a class="animate-btn-main" href="<?php echo $banner_cta_button['url']; ?>" class="main-btn left fit-content" aria-label="<?php echo $banner_cta_button['title']; ?>"><span class="text"><?php echo $banner_cta_button['title']; ?></span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+          <a class="animate-btn-main" href="<?php echo $banner_cta_button['url']; ?>" aria-label="<?php echo esc_attr($banner_cta_button['title']); ?>"><span class="text"><?php echo $banner_cta_button['title']; ?></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
               <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
             </svg>
           </a>
@@ -109,9 +109,9 @@ if ($show_section && !empty($member_is_fast_section)) :
 
 					  <?php if(!empty($member_is_fast_button['url']) && !empty($member_is_fast_button['title'])) : ?>
 					  <div class="btn-wpper">
-                    <a class="animate-btn-main" href="<?php echo $member_is_fast_button['url']; ?>" aria-label="<?php echo $member_is_fast_button['title']; ?>">
+                    <a class="animate-btn-main" href="<?php echo $member_is_fast_button['url']; ?>" aria-label="<?php echo esc_attr($member_is_fast_button['title']); ?>">
                         <span class="text"><?php echo $member_is_fast_button['title']; ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg>
                     </a>
@@ -120,7 +120,7 @@ if ($show_section && !empty($member_is_fast_section)) :
                 </div>
                 <div class="col-md-6">
  <?php if(!empty($member_image['url'])): ?>
-                    <img src="<?php echo $member_image['url']; ?>" alt="<?php echo $member_image; ?>" aria-hidden="true"
+                    <img src="<?php echo $member_image['url']; ?>" alt="" aria-hidden="true"
                         class="img-fluid w-100">
 					 <?php endif; ?>
                 </div>
@@ -156,7 +156,7 @@ if ($show_section && !empty($member_is_fast_section)) :
                 <div class="col-md-4 col-6">
                     <div class="sagecare-member text-center">
                         <img src="<?php echo $value['images']['url']; ?>"
-                            alt="<?php echo $value['text']; ?>" class="img-fluid" aria-hidden="true">
+                            alt="" class="img-fluid" aria-hidden="true">
                         <p><?php echo $value['text']; ?></p>
                     </div>
                 </div>
@@ -193,9 +193,9 @@ if ($show_section && !empty($member_is_fast_section)) :
 
 					  <?php if(!empty($no_insurance_button['url']) && !empty($no_insurance_button['title'])) : ?>
 					  <div class="btn-wpper">
-                    <a class="animate-btn-main" href="<?php echo $no_insurance_button['url']; ?>" aria-label="<?php echo $no_insurance_button['title']; ?>">
+                    <a class="animate-btn-main" href="<?php echo $no_insurance_button['url']; ?>" aria-label="<?php echo esc_attr($no_insurance_button['title']); ?>">
                         <span class="text"><?php echo $no_insurance_button['title']; ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg>
                     </a>
@@ -204,7 +204,7 @@ if ($show_section && !empty($member_is_fast_section)) :
                 </div>
                 <div class="col-md-6">
  <?php if(!empty($no_insurance_image['url'])): ?>
-                    <img src="<?php echo $no_insurance_image['url']; ?>" alt="<?php echo $no_insurance_heading; ?>" aria-hidden="true"
+                    <img src="<?php echo $no_insurance_image['url']; ?>" alt="" aria-hidden="true"
                         class="img-fluid w-100">
 					 <?php endif; ?>
                 </div>
@@ -245,9 +245,9 @@ if ($show_section && !empty($member_is_fast_section)) :
 			
 			 <?php if(!empty($no_insurance_button['url']) && !empty($no_insurance_button['title'])) : ?>
             	  <div class="btn-wpper">
-                    <a class="animate-btn-main" href="<?php echo $no_insurance_button['url']; ?>" aria-label="<?php echo $no_insurance_button['title']; ?>">
+                    <a class="animate-btn-main" href="<?php echo $no_insurance_button['url']; ?>" aria-label="<?php echo esc_attr($no_insurance_button['title']); ?>">
                         <span class="text"><?php echo $no_insurance_button['title']; ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
             <path d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z" fill="white"></path>
           </svg>
                     </a>
