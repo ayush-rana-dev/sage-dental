@@ -3938,8 +3938,8 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h1.dental-
   }
 }
 
-body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading,
-body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading sup {
+body.page-template-template-dental-insurance-plans .inner-banner-main .dental-insurance-banner-heading,
+body.page-template-template-dental-insurance-plans .inner-banner-main .dental-insurance-banner-heading sup {
   background: linear-gradient(185.65deg, #1C689C 33.11%, #0AA7D6 78.74%, #76A449 103.06%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -3951,21 +3951,21 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-
 }
 
 @media (max-width: 1599px) {
-  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper h2.dental-insurance-banner-heading {
+  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper .dental-insurance-banner-heading {
     font-size: 50px;
     line-height: 58px;
   }
 }
 
 @media (max-width: 991px) {
-  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper h2.dental-insurance-banner-heading {
+  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper .dental-insurance-banner-heading {
     font-size: 35px;
     line-height: 40px;
   }
 }
 
 @media (max-width: 767px) {
-  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper h2.dental-insurance-banner-heading {
+  body.page-template-template-dental-insurance-plans .inner-banner-main .wrapper .dental-insurance-banner-heading {
     font-size: 30px;
     line-height: 1.2;
   }
@@ -4458,8 +4458,8 @@ body.page-template-template-dental-insurance-plans .inner-banner-main .container
   z-index: 2;
 }
 
-body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading,
-body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading sup {
+body.page-template-template-dental-insurance-plans .inner-banner-main .dental-insurance-banner-heading,
+body.page-template-template-dental-insurance-plans .inner-banner-main .dental-insurance-banner-heading sup {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;

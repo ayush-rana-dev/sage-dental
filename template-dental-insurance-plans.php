@@ -22,15 +22,15 @@
         <div class="wrapper">
 
                     <?php if (!empty($dental_insurance_tag)) : ?>
-                        <h1 class="dental-insurance-eyebrow-heading" tabindex="0"><?php echo $dental_insurance_tag; ?></h1>
+                        <h1 class="dental-insurance-eyebrow-heading"><?php echo $dental_insurance_tag; ?></h1>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_heading)) : ?>
-                        <h2 class="dental-insurance-banner-heading" tabindex="0"><?php echo $dental_insurance_heading; ?></h2>
+                        <p class="dental-insurance-banner-heading"><?php echo $dental_insurance_heading; ?></p>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_title)) : ?>
-                        <p class="small-p" tabindex="0"><?php echo $dental_insurance_title; ?></p>
+                        <p class="small-p"><?php echo $dental_insurance_title; ?></p>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_link['url']) && !empty($dental_insurance_link['title'])) : ?>
@@ -56,11 +56,11 @@
         <div class="wrapper">
 
                     <?php if (!empty($dental_insurance_tag)) : ?>
-                        <h1 class="dental-insurance-eyebrow-heading" tabindex="0"><?php echo $dental_insurance_tag; ?></h1>
+                        <h1 class="dental-insurance-eyebrow-heading"><?php echo $dental_insurance_tag; ?></h1>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_title)) : ?>
-                        <p class="small-p" tabindex="0"><?php echo $dental_insurance_title; ?></p>
+                        <p class="small-p"><?php echo $dental_insurance_title; ?></p>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_link['url']) && !empty($dental_insurance_link['title'])) : ?>
@@ -102,7 +102,7 @@
         <div class="btn-wpper">
                        
           <a class="animate-btn-main" href="<?php echo $button_link; ?>" aria-label="<?php echo $button_label; ?>">
-            <span class="text" tabindex="0"><?php echo $button_label; ?></span>
+            <span class="text"><?php echo $button_label; ?></span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="23"
