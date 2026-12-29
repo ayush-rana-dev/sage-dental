@@ -4434,3 +4434,76 @@ body.page-template-template-dental-insurance-plans section.full-width-content h3
     font-size: 18px;
   }
 }
+
+/* ============================================================
+ * ADA-100089: DENTAL INSURANCE PLANS TEXT CONTRAST >= 4.5:1 (WCAG 1.4.3)
+ * ============================================================ */
+body.page-template-template-dental-insurance-plans .inner-banner-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 66%, rgba(255, 255, 255, 0.62) 86%, rgba(255, 255, 255, 0.16) 100%) !important;
+  opacity: 1 !important;
+  z-index: 1;
+}
+
+@media (max-width: 991px) {
+  body.page-template-template-dental-insurance-plans .inner-banner-main::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 100%) !important;
+  }
+}
+
+body.page-template-template-dental-insurance-plans .inner-banner-main .container_main {
+  position: relative;
+  z-index: 2;
+}
+
+body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading,
+body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-insurance-banner-heading sup {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-template-dental-insurance-plans .inner-banner-main p.small-p {
+  color: #164B6E !important;
+}
+
+body.page-template-template-dental-insurance-plans section.full-width-content a:not(.animate-btn-main) {
+  color: #164B6E !important;
+  text-decoration: underline !important;
+}
+
+body.page-template-template-dental-insurance-plans section.full-width-content a:not(.animate-btn-main):hover,
+body.page-template-template-dental-insurance-plans section.full-width-content a:not(.animate-btn-main):focus-visible {
+  color: #0B253A !important;
+}
+
+#insurance-result-modal .insurance-modal-content h2,
+.insurance-modal .insurance-modal-content h2 {
+  background: linear-gradient(90deg, #265924 0%, #164B6E 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+#insurance-result-modal .insurance-modal-content div#insurance-result-content p strong,
+#insurance-result-modal .insurance-modal-content div#insurance-result-content p a,
+.insurance-modal .insurance-modal-content div#insurance-result-content p strong,
+.insurance-modal .insurance-modal-content div#insurance-result-content p a {
+  color: #164B6E !important;
+}
+
+#insurance-result-modal .insurance-modal-content div#insurance-result-content p a,
+.insurance-modal .insurance-modal-content div#insurance-result-content p a {
+  text-decoration: underline !important;
+}
+
+#insurance-result-modal .insurance-modal-content div#insurance-result-content p a:hover,
+#insurance-result-modal .insurance-modal-content div#insurance-result-content p a:focus-visible,
+.insurance-modal .insurance-modal-content div#insurance-result-content p a:hover,
+.insurance-modal .insurance-modal-content div#insurance-result-content p a:focus-visible {
+  color: #0B253A !important;
+}
