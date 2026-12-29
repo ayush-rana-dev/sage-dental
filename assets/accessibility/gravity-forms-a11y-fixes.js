@@ -296,6 +296,74 @@
           applyClientFieldError($input, '');
         }
       });
+
+      /* ------------------------------------------------------------
+         9) ADA-100099: DATE PICKER COMBOBOX WITH DIALOG POPUP
+         ------------------------------------------------------------ */
+      var activeDpInput = null;
+      var activeDpTrigger = null;
+
+      function getDateFieldLabel($input) {
+        var $field = $input.closest('.gfield');
+        var $lbl = $field.find('label.gfield_label, legend.gfield_label').first();
+        if (!$lbl.length) return { id: '', text: 'Date' };
+        if (!$lbl.attr('id')) {
+          $lbl.attr('id', 'gf5_lbl_' + ($input.attr('id') || Math.random().toString(36).slice(2, 7)));
+        }
+        return {
+          id: $lbl.attr('id'),
+          text: $.trim($lbl.text()).replace(/\s*\(Required\)\s*/i, '') || 'Date'
+        };
+      }
+
+      function setComboboxState($input, isOpen) {
+        if (!$input || !$input.length) return;
+        $input.attr('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+          $input.attr('aria-controls', 'ui-datepicker-div');
+        } else {
+          $input.removeAttr('aria-controls');
+        }
+        var $trig = $input.siblings('img.ui-datepicker-trigger');
+        if ($trig.length) {
+          $trig.attr('aria-expanded', isOpen ? 'true' : 'false');
+        }
+      }
+
+      $form.find('.ginput_container_date input.datepicker, .gfield--type-date input[type="text"]').each(function () {
+        var $input = $(this);
+        var lbl = getDateFieldLabel($input);
+        $input.attr({
+          'role': 'combobox',
+          'aria-haspopup': 'dialog',
+          'aria-expanded': 'false',
+          'aria-autocomplete': 'none'
+        }).removeAttr('aria-activedescendant').removeAttr('aria-controls');
+        if (lbl.id) {
+          $input.attr('aria-labelledby', lbl.id);
+        } else {
+          $input.attr('aria-label', lbl.text);
+        }
+
+        var $trigger = $input.siblings('img.ui-datepicker-trigger');
+        if ($trigger.length) {
+          $trigger.attr({
+            'aria-haspopup': 'dialog',
+            'aria-expanded': 'false',
+            'aria-label': 'Choose ' + lbl.text
+          });
+        }
+      });
+
+      $form.off('.sageDpCombo').on('click.sageDpCombo focus.sageDpCombo', '.ginput_container_date input.datepicker', function (e) {
+        if (e.type === 'focus') return;
+        activeDpInput = this;
+        activeDpTrigger = this;
+      }).on('click.sageDpCombo keydown.sageDpCombo', 'img.ui-datepicker-trigger', function (e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        activeDpInput = $(this).siblings('input.datepicker')[0] || null;
+        activeDpTrigger = this;
+      });
     }
 
   });
