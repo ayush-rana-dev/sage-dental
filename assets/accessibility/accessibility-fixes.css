@@ -3770,7 +3770,20 @@ body.page-template-template-about .rating-card small.text-muted {
   color: #495057 !important;
 }
 
-body.page-template-template-about .about-faq-section button.accordion-button:focus-visible {
+/* ============================================================
+ * ADA-100117: ABOUT US FAQ VISIBLE FOCUS INDICATOR (>= 3:1)
+ * ============================================================ */
+body.page-template-template-about .about-faq-section .accordion-item {
+  overflow: visible;
+}
+
+body.page-template-template-about .about-faq-section .accordion-item:focus-within {
+  position: relative;
+  z-index: 2;
+}
+
+body.page-template-template-about .about-faq-section .accordion-item button.accordion-button:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
+  border-radius: 15px !important;
 }
