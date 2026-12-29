@@ -152,7 +152,7 @@ if ($show_section && !empty($member_is_fast_section)) :
             <h2 class="small-p sagecare-benefits-heading"><?php echo $sagecare_top_text; ?></h2>
 				 <?php endif; ?>
 			<?php if(!empty($sagecare_heading)): ?>
-            <h2 class="h2 mb-20"><?php echo $sagecare_heading; ?></h2>
+            <p class="h2 mb-20 sagecare-benefits-tagline"><?php echo $sagecare_heading; ?></p>
 				 <?php endif; ?>
 				<?php if(!empty($sagecare_description)): ?>
             <p class="small-p"><?php echo $sagecare_semantic_html($sagecare_description); ?></p>
@@ -191,8 +191,9 @@ if ($show_section && !empty($member_is_fast_section)) :
                 <div class="col-md-6">
                     <h2 class="h2 mb-20">
 					 <?php if(!empty($no_insurance_heading)): ?>
-                      <?php echo $no_insurance_heading; ?></h3>
+                      <?php echo $no_insurance_heading; ?>
 					 <?php endif; ?>
+                    </h2>
 						 <?php if(!empty($no_insurance_description)): ?>
                     
 						 <?php echo $sagecare_semantic_html($no_insurance_description); ?>
@@ -246,9 +247,9 @@ if ($show_section && !empty($member_is_fast_section)) :
                 </div>
             
 			 <?php if(!empty($care_you_need_button_heading)): ?>
-            <h4 class="care-you-need-bottom mb-20 mt-3"><strong> <?php echo $sagecare_semantic_html($care_you_need_button_heading); ?></strong>
+            <p class="care-you-need-bottom mb-20 mt-3"><strong> <?php echo $sagecare_semantic_html($care_you_need_button_heading); ?></strong>
 				
-            </h4>
+            </p>
 				<?php endif; ?>
 			
 			 <?php if(!empty($no_insurance_button['url']) && !empty($no_insurance_button['title'])) : ?>
