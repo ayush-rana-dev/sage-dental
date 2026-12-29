@@ -494,11 +494,14 @@ $faq_questions_and_answer = $frequently_asked_questions_section['faq_questions_a
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button class="accordion-button collapsed" type="button"
-                data-bs-toggle="collapse" data-bs-target="#faq<?php echo $faq_index; ?>" aria-expanded="false">
+                id="faqBtn<?php echo $faq_index; ?>"
+                data-bs-toggle="collapse" data-bs-target="#faq<?php echo $faq_index; ?>" aria-expanded="false"
+                aria-controls="faq<?php echo $faq_index; ?>">
                 <?php echo esc_html($faq_question); ?>
               </button>
             </h3>
-            <div id="faq<?php echo $faq_index; ?>" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div id="faq<?php echo $faq_index; ?>" class="accordion-collapse collapse"
+              role="region" aria-labelledby="faqBtn<?php echo $faq_index; ?>" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 <?php echo wp_kses_post($faq_answer); ?>
               </div>
