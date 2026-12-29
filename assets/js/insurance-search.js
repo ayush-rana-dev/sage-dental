@@ -22,6 +22,9 @@ jQuery(document).ready(function($) {
         }
         $input.attr({ 'aria-describedby': 'insurance-error', 'aria-invalid': 'false' });
         $error.attr({ role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' }).text('').show();
+        $(document).on('click keydown', '#insurance-search-form .search-button, #insurance-search-input', function() {
+            lastModalTrigger = this;
+        });
         setupEventListeners();
         setupModal();
     }
@@ -157,7 +160,11 @@ function performSearch(searchTerm, actionType) {
             }
 
             if (actionType === 'search') {
-                lastModalTrigger = document.activeElement;
+                if (document.activeElement && document.activeElement !== document.body && $(document.activeElement).closest('#insurance-search-form').length) {
+                    lastModalTrigger = document.activeElement;
+                } else if (!lastModalTrigger || !document.contains(lastModalTrigger)) {
+                    lastModalTrigger = document.querySelector('#insurance-search-form .search-button') || document.getElementById('insurance-search-input');
+                }
                 showResultModal(response, response.found);
                 $input.val('');
             } else if (response.suggestions?.length) {
@@ -327,17 +334,33 @@ if (isSpanish) {
             </div>
         `);
 
+        var $resultModal = $('#insurance-result-modal');
+        var $modalBox = $('#insurance-modal-dialog').length ? $('#insurance-modal-dialog') : $resultModal.find('.insurance-modal-content').first();
+        $modalBox.attr({
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-labelledby': 'modal-heading',
+            tabindex: '-1'
+        });
+
         $('#modal-book-btn').toggle(found);
-        $('#insurance-result-modal').data('prevFocus', $(lastModalTrigger || '#insurance-search-input'));
-        $('#insurance-result-modal').css('display', 'flex');
+        var triggerEl = (lastModalTrigger && document.contains(lastModalTrigger) && lastModalTrigger !== document.body)
+            ? lastModalTrigger
+            : (document.querySelector('#insurance-search-form .search-button') || document.getElementById('insurance-search-input'));
+        $resultModal.data('prevFocus', $(triggerEl));
+        $resultModal.css('display', 'flex').scrollTop(0);
         $('body').addClass('modal-open');
 
-        requestAnimationFrame(function() {
-            const $heading = $('#modal-heading');
-            if ($heading.length) {
-                $heading.focus();
+        var focusModalTarget = function() {
+            var headingEl = document.getElementById('modal-heading');
+            if (headingEl) {
+                headingEl.focus();
+            } else if ($modalBox.length) {
+                $modalBox[0].focus();
             }
-        });
+        };
+        focusModalTarget();
+        requestAnimationFrame(focusModalTarget);
     }
 
     function showLoading() {

@@ -3970,3 +3970,20 @@ body.page-template-template-dental-insurance-plans .inner-banner-main h2.dental-
     line-height: 1.2;
   }
 }
+
+/* ============================================================
+ * ADA-100095: INSURANCE RESULT MODAL FOCUS VISIBILITY (WCAG 2.4.3 / 2.4.7)
+ * ============================================================ */
+#insurance-result-modal #modal-heading:focus,
+#insurance-result-modal .insurance-modal-content:focus {
+  outline: 3px solid #0B253A !important;
+  outline-offset: -3px !important;
+}
+
+#insurance-result-modal .insurance-modal-close:focus,
+#insurance-result-modal .insurance-modal-close:focus-visible,
+#insurance-result-modal a:focus-visible,
+#insurance-result-modal button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}

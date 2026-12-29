@@ -2527,14 +2527,20 @@ jQuery(document).ready(function($) {
 
     // Open modal
     $(document).on('insurance:open', function() {
-        $modal.show();
+        $modal.css('display', 'flex').scrollTop(0);
         $('body').addClass('modal-open');
-        // Store previous focus
-        var $prev = $(document.activeElement);
-        $modal.data('prevFocus', $prev);
-        // Focus first element
-        $focusable = getFocusable();
-        if ($focusable.length) $focusable.first().focus();
+        // Preserve trigger captured before async search when already set
+        var $existingPrev = $modal.data('prevFocus');
+        if (!$existingPrev || !$existingPrev.length) {
+            $modal.data('prevFocus', $(document.activeElement));
+        }
+        var $heading = $('#modal-heading');
+        if ($heading.length) {
+            $heading.focus();
+        } else {
+            $focusable = getFocusable();
+            if ($focusable.length) $focusable.first().focus();
+        }
     });
 
     // Close modal

@@ -241,9 +241,8 @@ $search_error = $is_spanish
         tabindex="-1"
     >
         <button
+            type="button"
             class="insurance-modal-close"
-            tabindex="0"
-            role="button"
             aria-label="Close dialog"
         >
             &times;
