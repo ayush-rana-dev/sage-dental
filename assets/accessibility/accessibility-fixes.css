@@ -4165,12 +4165,22 @@ body.page-template-Records-request-template #gform_wrapper_5 input[type="checkbo
  * ADA-100100: RECORDS REQUEST PLACEHOLDER & SUBMIT CONTRAST >= 4.5:1 (WCAG 1.4.3)
  * ============================================================ */
 body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::placeholder {
+  color: #595959 !important;
+  -webkit-text-fill-color: #595959 !important;
+  opacity: 1 !important;
+}
+
 body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::-webkit-input-placeholder,
-body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::-moz-placeholder,
-body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::placeholder,
 body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::-webkit-input-placeholder {
   color: #595959 !important;
   -webkit-text-fill-color: #595959 !important;
+  opacity: 1 !important;
+}
+
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield input::-moz-placeholder,
+body.page-template-Records-request-template .iner-pages div.gform_wrapper form .gform-body .gfield textarea::-moz-placeholder {
+  color: #595959 !important;
   opacity: 1 !important;
 }
 
