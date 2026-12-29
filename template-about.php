@@ -3,6 +3,13 @@
 Template Name: About
 */
 get_header();
+
+$about_hide_decorative = static function ($markup) {
+  $out = preg_replace('/<svg\b(?![^>]*\baria-hidden)/i', '<svg aria-hidden="true" focusable="false"', (string) $markup);
+  $out = preg_replace('/(<img\b[^>]*?)\s+alt=(["\']).*?\2/i', '$1 alt=""', $out);
+  $out = preg_replace('/<img\b(?![^>]*\balt=)/i', '<img alt=""', $out);
+  return preg_replace('/<img\b(?![^>]*\baria-hidden)/i', '<img aria-hidden="true"', $out);
+};
 ?>
 <?php
 $about_banner_section = get_field('about_banner_section');
@@ -171,12 +178,12 @@ $about_community_description = $about_community_section['about_community_descrip
           <div class="iner_left">
             <?php if (!empty($about_community_image_main['url'])): ?>
               <img src="<?php echo $about_community_image_main['url']; ?>" class="main-img"
-                alt="<?php echo $about_community_content; ?>" aria-hidden="true">
+                alt="" aria-hidden="true">
             <?php endif; ?>
             <?php if (!empty($get_start_image['url'])): ?>
               <div class="circle-badge">
                 <img src="<?php echo $get_start_image['url']; ?>" class="circle-img"
-                  alt="<?php echo $about_community_content; ?>" aria-hidden="true">
+                  alt="" aria-hidden="true">
               </div>
             <?php endif; ?>
           </div>
@@ -184,7 +191,7 @@ $about_community_description = $about_community_section['about_community_descrip
           <div class="inner-right">
             <?php if (!empty($about_community_image_small['url'])): ?>
               <img src="<?php echo $about_community_image_small['url']; ?>" class="small-img mb-3"
-                alt="<?php echo $about_community_content; ?>" aria-hidden="true">
+                alt="" aria-hidden="true">
             <?php endif; ?>
 
             <?php if (!empty($average_patient_number) || !empty($rating) || !empty($average_patient_text)): ?>
@@ -198,7 +205,7 @@ $about_community_description = $about_community_section['about_community_descrip
                   for ($i = 1; $i <= 5; $i++):
                     ?>
                     <span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="0 0 22 21" fill="none">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="0 0 22 21" fill="none" aria-hidden="true" focusable="false">
                         <path
                           d="M10.767 0L13.3087 7.82265H21.5339L14.8796 12.6573L17.4213 20.48L10.767 15.6453L4.11261 20.48L6.65434 12.6573L0 7.82265H8.22522L10.767 0Z"
                           fill="<?php echo $i <= $rating ? '#1C689C' : '#badae8'; ?>" />
@@ -273,7 +280,7 @@ if (!empty($why_choose_section)):
               <div class="left">
                 <?php if ($cart_image): ?>
                   <div class="img-div">
-                    <img src="<?php echo esc_url($cart_image); ?>" alt="Payment Types & Financing"
+                    <img src="<?php echo esc_url($cart_image); ?>" alt=""
                       aria-hidden="true">
                   </div>
                 <?php endif; ?>
@@ -294,7 +301,7 @@ if (!empty($why_choose_section)):
                       <a class="animate-btn-main" href="<?php echo esc_url($item['why_choose_button_link']); ?>"
                         aria-label="animate btn">
                         <span class="text"><?php echo esc_html($item['why_choose_button_text']); ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
                           <path
                             d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z"
                             fill="white" />
@@ -338,16 +345,16 @@ if ($section && !empty($section['scroll_rows'])):
           ?>
           <div class="main-row">
             <?php if ($add_svg_line): ?>
-              <div class="svg-wrap-new">
-                <?php echo $blank_line_svg; ?>
-                <?php echo $fill_line_svg; ?>
+              <div class="svg-wrap-new" aria-hidden="true">
+                <?php echo $about_hide_decorative($blank_line_svg); ?>
+                <?php echo $about_hide_decorative($fill_line_svg); ?>
               </div>
             <?php endif; ?>
             <div class="left">
               <?php if ($layout === 'image_left'): ?>
                 <?php if (!empty($image['url'])): ?>
                   <div class="img-div">
-                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo $heading; ?>"
+                    <img src="<?php echo esc_url($image['url']); ?>" alt=""
                       aria-hidden="true">
                   </div>
                 <?php endif; ?>
@@ -360,7 +367,7 @@ if ($section && !empty($section['scroll_rows'])):
                     <div class="btn-wpper">
                       <a class="animate-btn-main" href="<?php echo esc_url($btn_link['url']); ?>" aria-label="<?php echo esc_html($btn_text); ?>">
                         <span class="text"><?php echo esc_html($btn_text); ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
                           <path
                             d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z"
                             fill="white"></path>
@@ -376,7 +383,7 @@ if ($section && !empty($section['scroll_rows'])):
               <?php if ($layout === 'image_right'): ?>
                 <?php if (!empty($image['url'])): ?>
                   <div class="img-div">
-                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo $heading; ?>"
+                    <img src="<?php echo esc_url($image['url']); ?>" alt=""
                       aria-hidden="true">
                   </div>
                 <?php endif; ?>
@@ -389,7 +396,7 @@ if ($section && !empty($section['scroll_rows'])):
                     <div class="btn-wpper">
                       <a class="animate-btn-main" href="<?php echo esc_url($btn_link['url']); ?>" aria-label="<?php echo esc_html($btn_text); ?>">
                         <span class="text"><?php echo esc_html($btn_text); ?></span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="15" viewBox="0 0 23 15" fill="none" aria-hidden="true" focusable="false">
                           <path
                             d="M22.496 8.07112C22.8865 7.6806 22.8865 7.04743 22.496 6.65691L16.132 0.292946C15.7415 -0.0975785 15.1083 -0.0975785 14.7178 0.292946C14.3273 0.68347 14.3273 1.31664 14.7178 1.70716L20.3747 7.36401L14.7178 13.0209C14.3273 13.4114 14.3273 14.0446 14.7178 14.4351C15.1083 14.8256 15.7415 14.8256 16.132 14.4351L22.496 8.07112ZM0 7.36401V8.36401H21.7889V7.36401V6.36401H0V7.36401Z"
                             fill="white"></path>
@@ -402,8 +409,8 @@ if ($section && !empty($section['scroll_rows'])):
             </div>
 
             <?php if ($show_icon && $svg_icon): ?>
-              <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>">
-                <?php echo $svg_icon; ?>
+              <span class="icon-comon icon_<?php echo esc_attr($icon_pos); ?>" aria-hidden="true">
+                <?php echo $about_hide_decorative($svg_icon); ?>
               </span>
             <?php endif; ?>
 
@@ -442,7 +449,7 @@ if (!empty($important_tips_section && !empty($important_tips_section['important_
                 <?php if (!empty($tip_image['url'])): ?>
                   <div class="tip-icon">
                     <img src="<?php echo esc_url($tip_image['url']); ?>"
-                      alt="<?php echo !empty($tip_image['alt']) ? esc_attr($tip_image['alt']) : esc_attr($tip_title); ?>"
+                      alt=""
                       aria-hidden="true">
                   </div>
                 <?php endif; ?>
