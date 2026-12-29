@@ -2455,6 +2455,7 @@
                 stopInfinitePhoneAnimations();
                 fixJoinNowDecorativeImages();
                 fixLocationsCounterTag();
+                fixClinicMapPopupDialog();
                 initBookNowAccessibility();
                 initHomepageAccessibility();
                 setHeaderOffset();
@@ -2508,6 +2509,172 @@
         });
     }
 
+    let clinicPopupCounter = 0;
+    let lastClinicPopupTrigger = null;
+    let lastFocusedPopupEl = null;
+
+    function getClinicPopupFocusables(popupEl) {
+        if (!popupEl) return [];
+        return Array.from(popupEl.querySelectorAll(
+            'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        )).filter(function(el) {
+            const st = window.getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+        });
+    }
+
+    function enhanceClinicPopupNode(popupEl) {
+        if (!popupEl || popupEl.classList.contains('leaflet-popup') === false) return;
+
+        if (popupEl.getAttribute('role') !== 'dialog') popupEl.setAttribute('role', 'dialog');
+        if (popupEl.getAttribute('aria-modal') !== 'true') popupEl.setAttribute('aria-modal', 'true');
+        if (popupEl.getAttribute('tabindex') !== '-1') popupEl.setAttribute('tabindex', '-1');
+
+        const titleEl = popupEl.querySelector('.clinic-popup-title, .popup-title, h3, h2');
+        if (titleEl && titleEl.textContent.trim()) {
+            if (!titleEl.id) {
+                clinicPopupCounter += 1;
+                titleEl.id = 'clinic-popup-dialog-title-' + clinicPopupCounter;
+            }
+            if (popupEl.getAttribute('aria-labelledby') !== titleEl.id) {
+                popupEl.setAttribute('aria-labelledby', titleEl.id);
+            }
+            if (popupEl.hasAttribute('aria-label')) popupEl.removeAttribute('aria-label');
+        } else {
+            if (popupEl.hasAttribute('aria-labelledby')) popupEl.removeAttribute('aria-labelledby');
+            if (popupEl.getAttribute('aria-label') !== 'Location details') {
+                popupEl.setAttribute('aria-label', 'Location details');
+            }
+        }
+
+        const descEl = popupEl.querySelector('.clinic-popup-address-row, .clinic-popup-address-text');
+        if (descEl && descEl.textContent.trim()) {
+            if (!descEl.id) {
+                clinicPopupCounter += 1;
+                descEl.id = 'clinic-popup-dialog-desc-' + clinicPopupCounter;
+            }
+            if (popupEl.getAttribute('aria-describedby') !== descEl.id) {
+                popupEl.setAttribute('aria-describedby', descEl.id);
+            }
+        }
+
+        const closeBtn = popupEl.querySelector('.leaflet-popup-close-button');
+        if (closeBtn) {
+            if (closeBtn.getAttribute('role') !== 'button') closeBtn.setAttribute('role', 'button');
+            if (closeBtn.getAttribute('aria-label') !== 'Close dialog') closeBtn.setAttribute('aria-label', 'Close dialog');
+            if (closeBtn.getAttribute('tabindex') !== '0') closeBtn.setAttribute('tabindex', '0');
+            if (closeBtn.dataset.sageCloseWired !== 'true') {
+                closeBtn.dataset.sageCloseWired = 'true';
+                closeBtn.addEventListener('keydown', function(e) {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        e.preventDefault();
+                        closeBtn.click();
+                    }
+                });
+            }
+        }
+
+        if (lastFocusedPopupEl !== popupEl) {
+            lastFocusedPopupEl = popupEl;
+            setTimeout(function() {
+                if (!document.contains(popupEl)) return;
+                if (popupEl.contains(document.activeElement) && document.activeElement !== popupEl) return;
+                const focusables = getClinicPopupFocusables(popupEl);
+                const target = focusables[0] || popupEl;
+                try {
+                    target.focus({ preventScroll: true });
+                } catch (err) {
+                    target.focus();
+                }
+            }, 60);
+        }
+    }
+
+    function fixClinicMapPopupDialog() {
+        const popups = Array.from(document.querySelectorAll('.leaflet-popup'));
+        if (popups.length) {
+            popups.forEach(enhanceClinicPopupNode);
+        } else if (lastFocusedPopupEl) {
+            lastFocusedPopupEl = null;
+            const restoreTarget = lastClinicPopupTrigger;
+            if (restoreTarget && document.contains(restoreTarget)) {
+                setTimeout(function() {
+                    try {
+                        restoreTarget.focus({ preventScroll: true });
+                    } catch (err) {
+                        restoreTarget.focus();
+                    }
+                }, 30);
+            }
+        }
+
+        if (document.documentElement.dataset.sageLeafletModalBound === 'true') return;
+        document.documentElement.dataset.sageLeafletModalBound = 'true';
+
+        document.addEventListener('pointerdown', function(e) {
+            const trigger = e.target && e.target.closest ? e.target.closest('.leaflet-marker-icon, .clickable-clinic, .clinic-card a, .clinic-card button') : null;
+            if (trigger) lastClinicPopupTrigger = trigger;
+        }, true);
+
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.closest && e.target.closest('.leaflet-marker-icon, .clickable-clinic, .leaflet-popup-close-button')) {
+                setTimeout(fixClinicMapPopupDialog, 50);
+            }
+        }, true);
+
+        document.addEventListener('keydown', function(e) {
+            const marker = e.target && e.target.closest ? e.target.closest('.leaflet-marker-icon') : null;
+            if (marker && (e.key === 'Enter' || e.key === ' ')) {
+                lastClinicPopupTrigger = marker;
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    marker.click();
+                    return;
+                }
+            }
+
+            const activePopups = Array.from(document.querySelectorAll('.leaflet-popup[role="dialog"]')).filter(function(p) {
+                const r = p.getBoundingClientRect();
+                return window.getComputedStyle(p).display !== 'none' && r.width > 0 && r.height > 0;
+            });
+            if (!activePopups.length) return;
+            const activePopup = activePopups[activePopups.length - 1];
+
+            if (e.key === 'Escape') {
+                const closeBtn = activePopup.querySelector('.leaflet-popup-close-button');
+                if (closeBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeBtn.click();
+                }
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusables = getClinicPopupFocusables(activePopup);
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                const active = document.activeElement;
+
+                if (!activePopup.contains(active)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    first.focus({ preventScroll: true });
+                } else if (e.shiftKey && (active === first || active === activePopup)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    last.focus({ preventScroll: true });
+                } else if (!e.shiftKey && active === last) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    first.focus({ preventScroll: true });
+                }
+            }
+        }, true);
+    }
+
     function run() {
         setHeaderOffset();
         initAccessibility();
@@ -2518,6 +2685,7 @@
         fixEspanolLanguage();
         fixLeaveSiteModal();
         fixLocationsCounterTag();
+        fixClinicMapPopupDialog();
         initBookNowAccessibility();
         initHomepageAccessibility();
     }

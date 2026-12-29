@@ -4535,3 +4535,25 @@ body.page-template-template-dental-insurance-plans section.full-width-content a:
 .mob-sage h3#total-locations strong {
   font-weight: 700;
 }
+
+/* ============================================================
+ * ADA-100078: LEAFLET LOCATION POPUP DIALOG FOCUS VISIBILITY (WCAG 4.1.2 / 2.4.7)
+ * ============================================================ */
+body .leaflet-popup[role="dialog"]:focus {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
+
+body .leaflet-popup[role="dialog"] .leaflet-popup-close-button:hover,
+body .leaflet-popup[role="dialog"] .leaflet-popup-close-button:focus-visible,
+body .leaflet-popup[role="dialog"] a:focus-visible,
+body .leaflet-popup[role="dialog"] button:focus-visible,
+body .leaflet-marker-icon:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+}
+
+body .leaflet-popup[role="dialog"] .leaflet-popup-close-button {
+  background-color: #164B6E !important;
+  color: #ffffff !important;
+}
