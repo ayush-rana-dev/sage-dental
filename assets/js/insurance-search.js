@@ -17,7 +17,9 @@ jQuery(document).ready(function($) {
     var errorTimer = null;
 
     function init() {
-        if ($error.length && !$error.attr('id')) {
+        if (!$error.length) {
+            $error = $('<div id="insurance-error" class="search-error" role="alert" aria-live="assertive" aria-atomic="true"></div>').insertAfter($input.closest('.search-container').first());
+        } else if (!$error.attr('id')) {
             $error.attr('id', 'insurance-error');
         }
         $input.attr({ 'aria-describedby': 'insurance-error', 'aria-invalid': 'false' });

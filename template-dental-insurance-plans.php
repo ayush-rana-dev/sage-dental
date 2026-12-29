@@ -200,9 +200,7 @@ $search_error = $is_spanish
     : 'Please enter at least 2 characters to search';
 ?>
 
-    <p class="search-error" style="display:none;color:red;margin-top:6px;" role="alert" aria-live="assertive"  aria-atomic="true">
-        <?php echo esc_html($search_error); ?>
-    </p>
+    <div id="insurance-error" class="search-error" role="alert" aria-live="assertive" aria-atomic="true"></div>
     
     <!-- Suggestions Dropdown -->
     <div id="insurance-suggestions" class="suggestions-dropdown" style="display:none;" tabindex="0">
