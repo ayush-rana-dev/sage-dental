@@ -573,11 +573,21 @@
         }
 
         // Prevent calendar dialog from clipping above the viewport or behind sticky header
+        var $hdr = $('header.main-new-header:visible, .main-header:visible').first();
+        var hdrBottom = $hdr.length ? Math.max(0, $hdr[0].getBoundingClientRect().bottom) : 0;
+        var minTop = Math.max(12, Math.ceil(hdrBottom) + 8);
         var calRect = $cal[0].getBoundingClientRect();
-        if (calRect.top < 12) {
-          var currentTop = parseFloat($cal.css('top'));
-          if (!isNaN(currentTop)) {
-            $cal.css('top', (currentTop + (12 - calRect.top)) + 'px');
+        if (calRect.top < minTop) {
+          if (window.scrollY > 0 && !$cal.data('sageScrolledClear')) {
+            $cal.data('sageScrolledClear', true);
+            window.scrollBy(0, Math.round(calRect.top - minTop));
+            calRect = $cal[0].getBoundingClientRect();
+          }
+          if (calRect.top < minTop) {
+            var currentTop = parseFloat($cal.css('top'));
+            if (!isNaN(currentTop)) {
+              $cal.css('top', (currentTop + (minTop - calRect.top)) + 'px');
+            }
           }
         }
       }
@@ -815,28 +825,64 @@
           $.datepicker._hideDatepicker();
         });
 
-        $(document).on('click.sageAccCtrl', '.gform-datepicker-calendar .ui-datepicker-close-btn', function (e) {
+        function closeAccCalendar($cal, restoreTarget) {
+          if (!$cal || !$cal.length) return;
+          var calEl = $cal[0];
+          var targetBack = (restoreTarget && document.contains(restoreTarget)) ? restoreTarget : dpState.activeInput;
+          var appEl = calEl.querySelector('[role="application"]') || calEl;
+          appEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true }));
+          setTimeout(function () {
+            if ($cal.is(':visible')) {
+              var $toggleBtn = dpState.activeInput ? $(dpState.activeInput).siblings('button.gform-datepicker-toggle').first() : $();
+              if ($toggleBtn.length && $toggleBtn.attr('aria-expanded') === 'true') {
+                $toggleBtn[0].click();
+              }
+            }
+            setTimeout(function () {
+              if ($cal.is(':visible')) {
+                $cal.hide();
+              }
+              $cal.removeData('sageScrolledClear');
+              resetAllComboboxes();
+              if (targetBack && document.contains(targetBack) && !$(targetBack).closest('.gform-datepicker-calendar').length) {
+                targetBack.focus();
+              } else if (dpState.activeInput && document.contains(dpState.activeInput)) {
+                dpState.activeInput.focus();
+              }
+            }, 15);
+          }, 15);
+        }
+
+        document.addEventListener('click', function (e) {
+          var closeBtn = e.target && e.target.closest ? e.target.closest('.gform-datepicker-calendar .ui-datepicker-close-btn') : null;
+          if (!closeBtn) return;
+          var calEl = closeBtn.closest('.gform-datepicker-calendar');
+          if (!calEl || !dpState.activeInput || !$(dpState.activeInput).closest('#gform_wrapper_5').length) return;
           e.preventDefault();
           e.stopPropagation();
-          var calEl = $(this).closest('.gform-datepicker-calendar')[0];
-          var restoreTarget = dpState.activeTrigger || dpState.activeInput;
-          if (calEl) {
-            calEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true }));
-          }
-          setTimeout(function () {
-            var $openCal = $('.gform-datepicker-calendar:visible').first();
-            if ($openCal.length) {
-              $openCal.hide();
-              resetAllComboboxes();
-              if (restoreTarget && document.contains(restoreTarget)) restoreTarget.focus();
-            }
-          }, 25);
-        });
+          closeAccCalendar($(calEl), dpState.activeTrigger || dpState.activeInput);
+        }, true);
 
         document.addEventListener('keydown', function (e) {
-          if (e.key !== 'Tab') return;
+          var closeBtn = e.target && e.target.closest ? e.target.closest('.gform-datepicker-calendar .ui-datepicker-close-btn') : null;
           var calEl = e.target && e.target.closest ? e.target.closest('.gform-datepicker-calendar') : null;
           if (!calEl || !dpState.activeInput || !$(dpState.activeInput).closest('#gform_wrapper_5').length) return;
+
+          if (e.key === 'Escape' && (!e.target.closest('[role="application"]') || closeBtn)) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeAccCalendar($(calEl), dpState.activeTrigger || dpState.activeInput);
+            return;
+          }
+
+          if (closeBtn && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeAccCalendar($(calEl), dpState.activeTrigger || dpState.activeInput);
+            return;
+          }
+
+          if (e.key !== 'Tab') return;
           var focusables = Array.prototype.slice.call(
             calEl.querySelectorAll('button:not(:disabled), select:not(:disabled), a[href], td[tabindex], [tabindex]')
           ).filter(function (el) {
