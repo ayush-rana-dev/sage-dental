@@ -4714,29 +4714,71 @@ body .slider-wrapper input#distance-slider.styled-slider::-moz-range-progress {
 /* ============================================================
  * ADA-100069: LOCATIONS SORT VISIBLE LABEL (WCAG 3.3.2)
  * ============================================================ */
-body .mac-sec-container-left .all-location-top.list-with-search {
-  flex-wrap: wrap !important;
-  row-gap: 12px !important;
-}
-
-body .mac-sec-container-left .toggle-with-button {
-  gap: 16px !important;
-}
-
 body .mac-sec-container-left .wrap-btn-reset {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  flex-wrap: wrap !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
 }
 
 body .mac-sec-container-left .wrap-btn-reset .sage-sort-label {
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
   color: #0B253A !important;
   margin: 0 !important;
   white-space: nowrap !important;
   line-height: 1.2 !important;
+  cursor: pointer !important;
+}
+
+@media (min-width: 1200px) {
+  body .mac-sec-container-left .all-location-top.list-with-search {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding-right: 12px !important;
+  }
+
+  body .mac-sec-container-left .all-location-top.list-with-search h3#total-locations {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    min-width: 120px !important;
+  }
+
+  body .mac-sec-container-left .toggle-with-button {
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  body .mac-sec-container-left .toggle-with-button .map-toggle {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body .mac-sec-container-left .toggle-with-button .map-toggle span:not(.slider):not(.icon) {
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  body .mac-sec-container-left .wrap-btn-reset select.form-select {
+    min-width: 112px !important;
+    width: auto !important;
+    padding: 6px 26px 6px 32px !important;
+    background-position: 10px 50% !important;
+    font-size: 14px !important;
+  }
+
+  body .mac-sec-container-left .wrap-btn-reset .all-location-top-select::after {
+    top: 50% !important;
+    right: 4px !important;
+    background-position: center !important;
+    transform: translateY(-50%) !important;
+  }
 }
 
 @media (max-width: 991px) {
