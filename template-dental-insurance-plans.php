@@ -22,11 +22,11 @@
         <div class="wrapper">
 
                     <?php if (!empty($dental_insurance_tag)) : ?>
-                        <h5 tabindex="0"><?php echo $dental_insurance_tag; ?></h5>
+                        <h1 class="dental-insurance-eyebrow-heading" tabindex="0"><?php echo $dental_insurance_tag; ?></h1>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_heading)) : ?>
-                        <h1 tabindex="0"><?php echo $dental_insurance_heading; ?></h1>
+                        <h2 class="dental-insurance-banner-heading" tabindex="0"><?php echo $dental_insurance_heading; ?></h2>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_title)) : ?>
@@ -56,7 +56,7 @@
         <div class="wrapper">
 
                     <?php if (!empty($dental_insurance_tag)) : ?>
-                        <h5 tabindex="0"><?php echo $dental_insurance_tag; ?></h5>
+                        <h1 class="dental-insurance-eyebrow-heading" tabindex="0"><?php echo $dental_insurance_tag; ?></h1>
                     <?php endif; ?>
 
                     <?php if (!empty($dental_insurance_title)) : ?>
