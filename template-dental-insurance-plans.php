@@ -300,7 +300,29 @@ $our_dental_insurance_images = is_array($our_dental_insurance_group) ? ($our_den
 								  ?>
 <div class="row">
 <?php if( !empty($dental_insurance_text)): ?>
-<?php echo $dental_insurance_text; ?>
+<?php
+$dental_insurance_text = preg_replace_callback(
+    '/<p(\b[^>]*)>\s*<strong\b[^>]*>(.*?)<\/strong>\s*<\/p>/is',
+    function ($m) {
+        $plain = rtrim(trim(html_entity_decode(wp_strip_all_tags($m[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8')), ':');
+        $normalized = str_replace(array("\xE2\x80\x99", "\xE2\x80\x98", '&#8217;', '&rsquo;'), "'", $plain);
+        if (
+            strcasecmp($normalized, 'Dental Insurance companies and Discount Plans we accept') === 0 ||
+            strcasecmp($normalized, "Children's Medicaid") === 0 ||
+            strcasecmp($normalized, 'TennCare Medicaid Plans') === 0
+        ) {
+            $extra_class = '';
+            if (preg_match('/class=["\']([^"\']*)["\']/i', $m[1], $cm)) {
+                $extra_class = ' ' . trim($cm[1]);
+            }
+            return '<h3 class="insurance-content-subheading' . esc_attr($extra_class) . '">' . trim($m[2]) . '</h3>';
+        }
+        return $m[0];
+    },
+    $dental_insurance_text
+);
+echo $dental_insurance_text;
+?>
 <?php endif; ?> 
 </div>
 </div>
