@@ -3464,9 +3464,9 @@ body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-
 }
 
 /* ============================================================
- * ADA-100128: SAGECARE REST-STATE TEXT CONTRAST (>= 4.5:1)
+ * ADA-100128 / ADA-100120: SAGECARE & ABOUT US REST CONTRAST (>= 4.5:1)
  * ============================================================ */
-body.page-template-template-sagecare .inner-banner-main::before {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -3476,17 +3476,17 @@ body.page-template-template-sagecare .inner-banner-main::before {
 }
 
 @media (max-width: 991px) {
-  body.page-template-template-sagecare .inner-banner-main::before {
+  body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main::before {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.92) 100%) !important;
   }
 }
 
-body.page-template-template-sagecare .inner-banner-main .container_main {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .container_main {
   position: relative;
   z-index: 2;
 }
 
-body.page-template-template-sagecare .inner-banner-main h1 {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main h1 {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;
@@ -3495,17 +3495,17 @@ body.page-template-template-sagecare .inner-banner-main h1 {
   color: #164B6E !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main p.small-p {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main p.small-p {
   color: #164B6E !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs {
   background-color: #ffffff !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator),
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:last-child {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator),
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;
@@ -3514,12 +3514,12 @@ body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > sp
   color: #164B6E !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home svg path {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs a.breadcrumb-home svg path {
   stroke: #164B6E !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited {
   background: #ffffff !important;
   background-color: #ffffff !important;
   background-image: none !important;
@@ -3529,8 +3529,8 @@ body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-b
   border-image: none !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main span,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited span {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main span,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:visited span {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;
@@ -3539,8 +3539,8 @@ body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-b
   color: #164B6E !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main svg,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main svg path {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main svg,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main svg path {
   fill: #164B6E !important;
 }
 
@@ -3554,12 +3554,12 @@ body.page-template-template-sagecare section.sagecare-member-sec .row.blue-sect-
 }
 
 /* ============================================================
- * ADA-100122: SAGECARE HOVER & FOCUS CONTRAST (>= 4.5:1)
+ * ADA-100122 / ADA-100120: SAGECARE & ABOUT US HOVER & FOCUS CONTRAST (>= 4.5:1)
  * ============================================================ */
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:active {
   background: #1C689C !important;
   background-color: #1C689C !important;
   background-image: none !important;
@@ -3568,15 +3568,15 @@ body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-b
   -webkit-text-fill-color: #ffffff !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus span,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active span {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover span,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus span,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible span,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:active span {
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: border-box !important;
@@ -3585,24 +3585,24 @@ body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-b
   -webkit-text-fill-color: #ffffff !important;
 }
 
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg path,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg path,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg path,
-body.page-template-template-sagecare .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg path {
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:hover svg path,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus svg path,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:focus-visible svg path,
+body:is(.page-template-template-sagecare, .page-template-template-about) .btn-wpper:not(.white_wraper) > a.animate-btn-main:active svg path {
   fill: #ffffff !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:hover,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:last-child:hover {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:hover,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:last-child:hover {
   background: #1C689C !important;
   background-color: #1C689C !important;
   background-image: none !important;
@@ -3612,24 +3612,24 @@ body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > sp
   -webkit-text-fill-color: #ffffff !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible {
   outline: 3px solid #0B253A !important;
   outline-offset: 2px !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:hover::after,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus::after,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > a:focus-visible::after,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover::after,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus::after,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible::after {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:hover::after,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus::after,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > a:focus-visible::after,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):hover::after,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus::after,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs > span:not(.breadcrumb-separator):focus-visible::after {
   opacity: 0 !important;
 }
 
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover svg path,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus svg path,
-body.page-template-template-sagecare .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible svg path {
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:hover svg path,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus svg path,
+body:is(.page-template-template-sagecare, .page-template-template-about) .inner-banner-main .custom-breadcrumbs a.breadcrumb-home:focus-visible svg path {
   stroke: #ffffff !important;
 }
 
@@ -3675,4 +3675,26 @@ body.page-template-template-about .rating-card p.about-rating-number {
   font-weight: 700;
   margin: 0;
   color: #164B6E;
+}
+
+/* ============================================================
+ * ADA-100120: ABOUT US SPECIFIC TEXT CONTRAST & FOCUS (>= 4.5:1)
+ * ============================================================ */
+body.page-template-template-about .inner-banner-main .wrapper p.about-banner-heading,
+body.page-template-template-about .about-community-section .main-iner h1.about-label {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #164B6E !important;
+  color: #164B6E !important;
+}
+
+body.page-template-template-about .rating-card small.text-muted {
+  color: #495057 !important;
+}
+
+body.page-template-template-about .about-faq-section button.accordion-button:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
 }
