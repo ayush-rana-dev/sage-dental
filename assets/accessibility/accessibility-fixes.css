@@ -4710,3 +4710,42 @@ body .slider-wrapper input#distance-slider.styled-slider::-moz-range-progress {
   background: #ffffff !important;
   border-radius: 999px !important;
 }
+
+/* ============================================================
+ * ADA-100069: LOCATIONS SORT VISIBLE LABEL (WCAG 3.3.2)
+ * ============================================================ */
+body .mac-sec-container-left .all-location-top.list-with-search {
+  flex-wrap: wrap !important;
+  row-gap: 12px !important;
+}
+
+body .mac-sec-container-left .toggle-with-button {
+  gap: 16px !important;
+}
+
+body .mac-sec-container-left .wrap-btn-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+body .mac-sec-container-left .wrap-btn-reset .sage-sort-label {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0B253A !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 991px) {
+  body .mac-sec-container-left .wrap-btn-reset {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  body .mac-sec-container-left .wrap-btn-reset .all-location-top-select {
+    flex: 1 1 auto !important;
+  }
+}

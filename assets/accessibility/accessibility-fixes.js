@@ -2455,6 +2455,7 @@
                 stopInfinitePhoneAnimations();
                 fixJoinNowDecorativeImages();
                 fixLocationsCounterTag();
+                fixLocationsSortLabel();
                 fixClinicMapPopupDialog();
                 fixMapMarkerAccessibleNames();
                 initBookNowAccessibility();
@@ -2676,6 +2677,33 @@
         }, true);
     }
 
+    // ADA-100069: Add visible label associated with #location-sort matching its accessible name
+    function fixLocationsSortLabel() {
+        const sortSelect = document.getElementById('location-sort');
+        if (!sortSelect) return;
+
+        const isEs = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 ||
+            window.location.pathname.indexOf('/es/') === 0;
+        const labelText = isEs ? 'Ordenar ubicaciones' : 'Sort locations';
+
+        let labelEl = document.querySelector('label.sage-sort-label[for="location-sort"]');
+        if (!labelEl) {
+            labelEl = document.createElement('label');
+            labelEl.className = 'sage-sort-label';
+            labelEl.setAttribute('for', 'location-sort');
+            labelEl.textContent = labelText;
+
+            const selectWrap = sortSelect.closest('.all-location-top-select');
+            const resetWrap = sortSelect.closest('.wrap-btn-reset');
+            if (resetWrap && selectWrap && selectWrap.parentNode === resetWrap) {
+                resetWrap.insertBefore(labelEl, selectWrap);
+            } else {
+                sortSelect.parentNode.insertBefore(labelEl, sortSelect);
+            }
+        }
+        sortSelect.removeAttribute('aria-label');
+    }
+
     // ADA-100072: Ensure every Leaflet map pinpoint button has a descriptive accessible name
     function extractPopupClinicTitle(content) {
         if (!content) return '';
@@ -2810,6 +2838,7 @@
         fixEspanolLanguage();
         fixLeaveSiteModal();
         fixLocationsCounterTag();
+        fixLocationsSortLabel();
         fixClinicMapPopupDialog();
         fixMapMarkerAccessibleNames();
         fixDistanceSliderContrast();
