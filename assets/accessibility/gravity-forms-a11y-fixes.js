@@ -196,6 +196,106 @@
         while (el.firstChild) p.appendChild(el.firstChild);
         el.parentNode.replaceChild(p, el);
       });
+
+      /* ------------------------------------------------------------
+         8) ADA-100106: REAL-TIME FORMAT ERROR IDENTIFICATION & LIVE REGION
+         ------------------------------------------------------------ */
+      $form.find('form').attr('novalidate', 'novalidate');
+
+      function announceErrorText(msg) {
+        var live = document.getElementById('a11y-live-announcer');
+        if (!live || !msg) return;
+        live.textContent = '';
+        setTimeout(function () {
+          live.textContent = msg;
+        }, 40);
+      }
+
+      function validateFormatValue($input) {
+        var val = $.trim($input.val() || '');
+        if (!val) return '';
+        var $field = $input.closest('.gfield');
+        var label = $.trim($field.find('label.gfield_label, legend.gfield_label').first().text()).replace(/\(Required\)/gi, '');
+
+        if ($input.attr('type') === 'email' || $field.hasClass('gfield--type-email')) {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+            return 'Invalid email. Required format: email@email.com.';
+          }
+        } else if ($input.hasClass('datepicker') || $field.hasClass('gfield--type-date')) {
+          var dm = val.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+          if (!dm) {
+            return 'Invalid date. Required format: MM/DD/YYYY (e.g., 01/31/2000).';
+          }
+          var m = parseInt(dm[1], 10), d = parseInt(dm[2], 10), y = parseInt(dm[3], 10);
+          var dt = new Date(y, m - 1, d);
+          if (y < 1900 || y > 2100 || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+            return 'Invalid date. Required format: MM/DD/YYYY (e.g., 01/31/2000).';
+          }
+        } else if ($input.attr('type') === 'tel' || $field.hasClass('gfield--type-phone')) {
+          var digits = val.replace(/\D+/g, '');
+          if (/[A-Za-z0-9]/.test(val) && (/[A-Za-z]/.test(val) || (digits.length !== 10 && !(digits.length === 11 && digits.charAt(0) === '1')))) {
+            return 'Invalid phone number. Required format: (555) 555-5555.';
+          }
+        } else if ($input.closest('.address_zip').length) {
+          if (!/^\d{5}(-\d{4})?$/.test(val)) {
+            return 'Invalid ZIP Code. Required format: 12345 or 12345-6789.';
+          }
+        } else if (/Social Security/i.test(label)) {
+          if (!/^\d{4}$/.test(val)) {
+            return 'Invalid Social Security Number (Last 4 Digits). Required format: 4 digits (e.g., 1234).';
+          }
+        }
+        return '';
+      }
+
+      function applyClientFieldError($input, errMsg) {
+        var $field = $input.closest('.gfield');
+        var errId = ($input.attr('id') || ('gf5_' + Math.random().toString(36).slice(2, 7))) + '_a11y_error';
+        var $errBox = $field.find('#' + errId);
+
+        if (errMsg) {
+          if (!$errBox.length) {
+            $errBox = $('<div class="gfield_description validation_message gfield_validation_message sage-client-format-error" role="status" aria-live="polite" aria-atomic="true"></div>').attr('id', errId);
+            $field.append($errBox);
+          }
+          $errBox.text(errMsg).show();
+          $field.addClass('gfield_error');
+          $input.attr('aria-invalid', 'true');
+          var existingDesc = ($input.attr('aria-describedby') || '').split(/\s+/).filter(Boolean);
+          if (existingDesc.indexOf(errId) === -1) {
+            existingDesc.push(errId);
+            $input.attr('aria-describedby', existingDesc.join(' '));
+          }
+          var fieldName = $.trim($field.find('label.gfield_label, legend.gfield_label').first().text()).replace(/\(Required\)/gi, '');
+          announceErrorText((fieldName ? fieldName + ': ' : '') + errMsg);
+        } else if ($errBox.length) {
+          $errBox.remove();
+          if (!$field.find('.gfield_validation_message, .validation_message').length) {
+            $field.removeClass('gfield_error');
+            $input.attr('aria-invalid', 'false');
+          }
+          var filteredDesc = ($input.attr('aria-describedby') || '').split(/\s+/).filter(function (id) {
+            return id && id !== errId;
+          });
+          if (filteredDesc.length) {
+            $input.attr('aria-describedby', filteredDesc.join(' '));
+          } else {
+            $input.removeAttr('aria-describedby');
+          }
+        }
+      }
+
+      $form.off('.sageA11yErr').on('blur.sageA11yErr change.sageA11yErr', 'input[type="text"], input[type="tel"], input[type="email"]', function () {
+        var $input = $(this);
+        if ($input.hasClass('datepicker') && $('#ui-datepicker-div').is(':visible')) return;
+        applyClientFieldError($input, validateFormatValue($input));
+      }).on('input.sageA11yErr', 'input[type="text"], input[type="tel"], input[type="email"]', function () {
+        var $input = $(this);
+        var errId = ($input.attr('id') || '') + '_a11y_error';
+        if ($input.closest('.gfield').find('#' + errId).length && !validateFormatValue($input)) {
+          applyClientFieldError($input, '');
+        }
+      });
     }
 
   });

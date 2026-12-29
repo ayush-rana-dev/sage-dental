@@ -4625,6 +4625,73 @@ function sage_records_request_validation_message($message, $form) {
     return preg_replace('/<(\/?)h[1-6]\b([^>]*)>/i', '<$1p$2>', (string) $message);
 }
 
+/**
+ * ADA-100106: Disable browser native validation tooltips on Form #5 so text/live-region errors always show.
+ */
+add_filter('gform_form_tag_5', 'sage_records_request_form_tag', 10, 2);
+function sage_records_request_form_tag($form_tag, $form) {
+    if (stripos($form_tag, 'novalidate') === false) {
+        $form_tag = preg_replace('/^<form\b/i', '<form novalidate="novalidate"', $form_tag);
+    }
+    return $form_tag;
+}
+
+/**
+ * ADA-100106: Enforce descriptive format error messages on non-empty malformed Form #5 values.
+ */
+add_filter('gform_field_validation_5', 'sage_records_request_field_validation', 10, 4);
+function sage_records_request_field_validation($result, $value, $form, $field) {
+    if (empty($result['is_valid']) || rgblank($value)) {
+        return $result;
+    }
+
+    $type  = (string) ($field->type ?? '');
+    $label = trim(wp_strip_all_tags((string) ($field->label ?? '')));
+
+    if ($type === 'email' && !is_array($value)) {
+        $email = trim((string) $value);
+        if ($email !== '' && !is_email($email)) {
+            $result['is_valid'] = false;
+            $result['message']  = 'Invalid email. Required format: email@email.com.';
+        }
+    } elseif ($type === 'date' && !is_array($value)) {
+        $date_str = trim((string) $value);
+        if ($date_str !== '') {
+            $valid_date = false;
+            if (preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $date_str, $m)) {
+                $y = (int) $m[3];
+                $valid_date = ($y >= 1900 && $y <= 2100 && checkdate((int) $m[1], (int) $m[2], $y));
+            }
+            if (!$valid_date) {
+                $result['is_valid'] = false;
+                $result['message']  = 'Invalid date. Required format: MM/DD/YYYY (e.g., 01/31/2000).';
+            }
+        }
+    } elseif ($type === 'phone' && !is_array($value)) {
+        $raw = trim((string) $value);
+        $digits = preg_replace('/\D+/', '', $raw);
+        if ($raw !== '' && preg_match('/[A-Za-z0-9]/', $raw) && (preg_match('/[A-Za-z]/', $raw) || (strlen($digits) !== 10 && !(strlen($digits) === 11 && $digits[0] === '1')))) {
+            $result['is_valid'] = false;
+            $result['message']  = 'Invalid phone number. Required format: (555) 555-5555.';
+        }
+    } elseif ($type === 'address' && is_array($value)) {
+        $fid = (int) ($field->id ?? 0);
+        $zip = trim((string) ($value[$fid . '.5'] ?? ''));
+        if ($zip !== '' && !preg_match('/^\d{5}(-\d{4})?$/', $zip)) {
+            $result['is_valid'] = false;
+            $result['message']  = 'Invalid ZIP Code. Required format: 12345 or 12345-6789.';
+        }
+    } elseif (stripos($label, 'Social Security') !== false && !is_array($value)) {
+        $ssn = trim((string) $value);
+        if ($ssn !== '' && !preg_match('/^\d{4}$/', $ssn)) {
+            $result['is_valid'] = false;
+            $result['message']  = 'Invalid Social Security Number (Last 4 Digits). Required format: 4 digits (e.g., 1234).';
+        }
+    }
+
+    return $result;
+}
+
 
 
 
