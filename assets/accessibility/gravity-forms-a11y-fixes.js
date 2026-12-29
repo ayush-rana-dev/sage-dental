@@ -161,6 +161,30 @@
       });
     });
 
+    /* ------------------------------------------------------------
+       6) ADA-100107: RECORDS REQUEST AUTOCOMPLETE (Form #5)
+       ------------------------------------------------------------ */
+    if (String(formId) === '5') {
+      var recipientTop = $('#field_5_12').length ? $('#field_5_12').offset().top : Infinity;
+      $form.find('.gfield').each(function () {
+        var $field = $(this);
+        if ($field.offset().top >= recipientTop) return;
+        var labelText = $.trim($field.find('label.gfield_label, legend.gfield_label').first().text());
+        if (/^Patient Name/i.test(labelText)) {
+          $field.find('input[type="text"]').attr('autocomplete', 'name');
+        } else if (/^Date of Birth/i.test(labelText)) {
+          $field.find('input[type="text"]').attr('autocomplete', 'bday');
+        } else if (/^Phone/i.test(labelText) || $field.find('.ginput_container_phone').length) {
+          $field.find('input').attr('autocomplete', 'tel');
+        } else if ($field.find('.ginput_container_address').length) {
+          $field.find('.address_line_1 input').attr('autocomplete', 'street-address');
+          $field.find('.address_city input').attr('autocomplete', 'address-level2');
+          $field.find('.address_state select, .address_state input').attr('autocomplete', 'address-level1');
+          $field.find('.address_zip input').attr('autocomplete', 'postal-code');
+        }
+      });
+    }
+
   });
 
 })(jQuery);

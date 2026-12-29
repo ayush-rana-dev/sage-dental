@@ -4537,6 +4537,86 @@ function sage_records_request_section_headings($form) {
     return $form;
 }
 
+/**
+ * Set or replace an HTML attribute on matched tags cleanly without duplicates.
+ */
+function sage_set_html_attr($html, $tag, $attr, $val) {
+    return preg_replace_callback('/<' . $tag . '\b([^>]*)>/i', function($m) use ($tag, $attr, $val) {
+        $attrs = $m[1];
+        if (stripos($attrs, 'type="hidden"') !== false || stripos($attrs, "type='hidden'") !== false) {
+            return $m[0];
+        }
+        $clean = preg_replace('/\s+' . preg_quote($attr, '/') . '\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $attrs);
+        return '<' . $tag . $clean . ' ' . $attr . '="' . esc_attr($val) . '">';
+    }, $html);
+}
+
+/**
+ * ADA-100107: Add HTML5 autocomplete attributes to Records Request Patient fields.
+ */
+add_filter('gform_field_content', 'sage_records_request_autocomplete', 10, 5);
+function sage_records_request_autocomplete($content, $field, $value, $lead_id, $form_id) {
+    if ((int) $form_id !== 5 || is_admin()) {
+        return $content;
+    }
+
+    static $recipient_id = null;
+    if ($recipient_id === null && class_exists('GFAPI')) {
+        $recipient_id = 12;
+        $form = GFAPI::get_form(5);
+        if (!empty($form['fields']) && is_array($form['fields'])) {
+            foreach ($form['fields'] as $f) {
+                if (($f->type ?? '') === 'html' && stripos((string) ($f->content ?? ''), 'Recipient (Entity or Person Receiving Information)') !== false) {
+                    $recipient_id = (int) $f->id;
+                    break;
+                }
+            }
+        }
+    } elseif ($recipient_id === null) {
+        $recipient_id = 12;
+    }
+
+    $fid = (int) ($field->id ?? 0);
+    $label = trim(wp_strip_all_tags((string) ($field->label ?? '')));
+    $type = (string) ($field->type ?? '');
+
+    if ($fid >= $recipient_id) {
+        return $content;
+    }
+
+    if (strcasecmp($label, 'Patient Name') === 0 || ($fid === 1 && $type === 'text')) {
+        return sage_set_html_attr($content, 'input', 'autocomplete', 'name');
+    }
+
+    if (stripos($label, 'Date of Birth') !== false) {
+        return sage_set_html_attr($content, 'input', 'autocomplete', 'bday');
+    }
+
+    if (strcasecmp($label, 'Phone') === 0 || $type === 'phone') {
+        return sage_set_html_attr($content, 'input', 'autocomplete', 'tel');
+    }
+
+    if ($type === 'address' || strcasecmp($label, 'Address') === 0) {
+        $sub_map = array(
+            '_1' => array('input', 'street-address'),
+            '_2' => array('input', 'address-line2'),
+            '_3' => array('input', 'address-level2'),
+            '_4' => array('select', 'address-level1'),
+            '_5' => array('input', 'postal-code'),
+        );
+        foreach ($sub_map as $suffix => $spec) {
+            list($tag, $token) = $spec;
+            $pattern = '/<' . $tag . '\b(?=[^>]*\bid=["\']input_5_' . $fid . preg_quote($suffix, '/') . '["\'])([^>]*)>/i';
+            $content = preg_replace_callback($pattern, function($m) use ($tag, $token) {
+                $clean = preg_replace('/\s+autocomplete\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $m[1]);
+                return '<' . $tag . $clean . ' autocomplete="' . esc_attr($token) . '">';
+            }, $content);
+        }
+    }
+
+    return $content;
+}
+
 
 
 
