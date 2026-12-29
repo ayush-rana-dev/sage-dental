@@ -4572,3 +4572,42 @@ body .banner-location-list .slider-wrapper #current-mile-value::after,
 body .slider-wrapper #current-mile-value::after {
   border-top-color: #164B6E !important;
 }
+
+/* ============================================================
+ * ADA-100074: LOCATIONS SEARCH PLACEHOLDER & BUTTON CONTRAST (WCAG 1.4.3)
+ * ============================================================ */
+body .banner-location-list #location-search::placeholder,
+body #location-search::placeholder {
+  color: #595959 !important;
+  opacity: 1 !important;
+}
+
+body .banner-location-list #location-search::-webkit-input-placeholder,
+body #location-search::-webkit-input-placeholder {
+  color: #595959 !important;
+  opacity: 1 !important;
+}
+
+body .banner-location-list #location-search::-moz-placeholder,
+body #location-search::-moz-placeholder {
+  color: #595959 !important;
+  opacity: 1 !important;
+}
+
+body .banner-location-list a#main-search-btn.search-button,
+body a#main-search-btn.search-button {
+  background: #164B6E !important;
+  background-color: #164B6E !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+body .banner-location-list a#main-search-btn.search-button span,
+body a#main-search-btn.search-button span {
+  color: #ffffff !important;
+}
+
+body .banner-location-list a#main-search-btn.search-button svg path,
+body a#main-search-btn.search-button svg path {
+  fill: #ffffff !important;
+}
