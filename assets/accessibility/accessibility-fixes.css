@@ -3447,6 +3447,18 @@ body.page-template-template-sagecare section.sagecare-member-sec p.sagecare-bene
   }
 }
 
+body.page-template-template-sagecare section.care-you-need p.care-you-need-bottom {
+  font-size: calc(1.275rem + 0.3vw);
+  line-height: 1.2;
+}
+
+@media (max-width: 767px) {
+  body.page-template-template-sagecare section.care-you-need p.care-you-need-bottom,
+  body.page-template-template-sagecare section.care-you-need p.care-you-need-bottom strong {
+    font-size: 20px;
+  }
+}
+
 /* ============================================================
  * ADA-100124: SAGECARE BENEFITS ICONS STATIC PRESENTATION (WCAG 2.2.2)
  * ============================================================ */
