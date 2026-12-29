@@ -4,6 +4,14 @@
  **/
  
  get_header();
+
+ $sagecare_semantic_html = static function ($html) {
+     return preg_replace(
+         ['/<b(?=\s|>)/i', '/<\/b>/i', '/<i(?=\s|>)/i', '/<\/i>/i'],
+         ['<strong', '</strong>', '<em', '</em>'],
+         (string) $html
+     );
+ };
 ?>
 
 <?php
@@ -103,7 +111,7 @@ if ($show_section && !empty($member_is_fast_section)) :
 					 <?php endif; ?>
 						 <?php if(!empty($member_is_fast_description)): ?>
                     
-						 <?php echo $member_is_fast_description; ?>
+						 <?php echo $sagecare_semantic_html($member_is_fast_description); ?>
                      
 					 <?php endif; ?>
 
@@ -147,7 +155,7 @@ if ($show_section && !empty($member_is_fast_section)) :
             <h2 class="h2 mb-20"><?php echo $sagecare_heading; ?></h2>
 				 <?php endif; ?>
 				<?php if(!empty($sagecare_description)): ?>
-            <p class="small-p"><?php echo $sagecare_description; ?></p>
+            <p class="small-p"><?php echo $sagecare_semantic_html($sagecare_description); ?></p>
 						 <?php endif; ?>
 			
             <div class="row align-items-center blue-sect-new">
@@ -187,7 +195,7 @@ if ($show_section && !empty($member_is_fast_section)) :
 					 <?php endif; ?>
 						 <?php if(!empty($no_insurance_description)): ?>
                     
-						 <?php echo $no_insurance_description; ?>
+						 <?php echo $sagecare_semantic_html($no_insurance_description); ?>
                      
 					 <?php endif; ?>
 
@@ -232,13 +240,13 @@ if ($show_section && !empty($member_is_fast_section)) :
 				<?php endif; ?>
 					
 					 <?php if(!empty($care_you_need_description)): ?>
-                     <?php echo $care_you_need_description; ?>
+                     <?php echo $sagecare_semantic_html($care_you_need_description); ?>
                       	<?php endif; ?>
                   
                 </div>
             
 			 <?php if(!empty($care_you_need_button_heading)): ?>
-            <h4 class="care-you-need-bottom mb-20 mt-3"><b> <?php echo $care_you_need_button_heading; ?></b>
+            <h4 class="care-you-need-bottom mb-20 mt-3"><strong> <?php echo $sagecare_semantic_html($care_you_need_button_heading); ?></strong>
 				
             </h4>
 				<?php endif; ?>
