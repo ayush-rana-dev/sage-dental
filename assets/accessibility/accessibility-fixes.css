@@ -5047,7 +5047,7 @@ body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-col-header-cell-
 }
 
 body #sage-form.book-an-appointmen-new #step-2 .calendar-section .fc-daygrid-day-frame {
-  min-height: 66px !important;
+  min-height: 80px !important;
   padding: 6px 4px !important;
 }
 
