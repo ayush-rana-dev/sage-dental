@@ -881,9 +881,17 @@
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         const calSection = document.querySelector('#sage-form .calendar-section');
-                        if (calSection) calSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        const fcBtn = document.querySelector('#fc-calendar button, #fc-calendar a.fc-daygrid-day-number');
-                        if (fcBtn) fcBtn.focus();
+                        if (window.innerWidth < 992) {
+                            if (calSection && !calSection.classList.contains('show-calendar')) {
+                                openCalBtn.click();
+                            }
+                        } else if (calSection) {
+                            calSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                        setTimeout(function() {
+                            const fcBtn = document.querySelector('#fc-calendar button, #fc-calendar a.fc-daygrid-day-number');
+                            if (fcBtn) fcBtn.focus();
+                        }, 120);
                     }
                 });
             }
