@@ -51,6 +51,20 @@
         slider.addEventListener('mouseenter', () => hoverPaused = true);
         slider.addEventListener('mouseleave', () => hoverPaused = false);
 
+        const applyPos = function() {
+          list.style.transform = `translateY(${pos}px)`;
+          clone.style.transform = `translateY(${pos + height}px)`;
+        };
+
+        slider._sageStep = function(dir) {
+          const firstItem = list.querySelector('.carousel__item');
+          const stepPx = firstItem ? (firstItem.offsetHeight + 32) : Math.max(240, Math.round(height / 3));
+          pos += (dir < 0 ? stepPx : -stepPx);
+          while (pos <= -height) pos += height;
+          while (pos > 0) pos -= height;
+          applyPos();
+        };
+
         function animate() {
           if (!hoverPaused && slider.dataset.paused !== 'true') {
             pos -= speed;
@@ -59,8 +73,7 @@
               pos = 0;
             }
 
-            list.style.transform = `translateY(${pos}px)`;
-            clone.style.transform = `translateY(${pos + height}px)`;
+            applyPos();
           }
           requestAnimationFrame(animate);
         }

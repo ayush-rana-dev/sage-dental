@@ -2200,36 +2200,7 @@ body .baner .sage-hero-slide-caption {
   }
 }
 
-/* ============================================================
- * ADA-100023: HIGH-CONTRAST SVG WHEEL SLICES (>= 4.5:1 WITH WHITE TEXT)
- * ============================================================ */
-body .tabs-sec .wrapper .left svg path#path-1[fill^="url"] {
-  fill: #1C689C !important;
-}
-
-body .tabs-sec .wrapper .left svg [id="path-2"] { fill: #0A708D !important; }
-body .tabs-sec .wrapper .left svg [id="path-2"] + [id="path-2"] { fill: #08586E !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-3"] { fill: #4B640E !important; }
-body .tabs-sec .wrapper .left svg [id="path-3"] + [id="path-3"] { fill: #384C09 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-4"] { fill: #524D7A !important; }
-body .tabs-sec .wrapper .left svg [id="path-4"] + [id="path-4"] { fill: #3E3A63 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-5"] { fill: #1D5687 !important; }
-body .tabs-sec .wrapper .left svg [id="path-5"] + [id="path-5"] { fill: #144068 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-6"] { fill: #415377 !important; }
-body .tabs-sec .wrapper .left svg [id="path-6"] + [id="path-6"] { fill: #194071 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-7"] { fill: #0A6A6B !important; }
-body .tabs-sec .wrapper .left svg [id="path-7"] + [id="path-7"] { fill: #074F50 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-8"] { fill: #195C8C !important; }
-body .tabs-sec .wrapper .left svg [id="path-8"] + [id="path-8"] { fill: #094A78 !important; }
-
-body .tabs-sec .wrapper .left svg [id="path-9"] { fill: #2F622D !important; }
-body .tabs-sec .wrapper .left svg [id="path-9"] + [id="path-9"] { fill: #1F4A1E !important; }
+/* ADA-100023: Original SVG wheel slice colors retained; tabs + visible HTML intro carry text alternatives */
 
 /* ============================================================
  * ADA-100027: HORIZONTAL ACCESSIBLE TABLIST FOR PATIENT WHEEL
@@ -2441,15 +2412,58 @@ body .slider-sec .slider_arrow:hover svg path {
   stroke: #ffffff !important;
 }
 
+body .insurance_box .search-container {
+  display: flex !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #1C689C !important;
+  border-radius: 12px !important;
+  padding: 5px 6px !important;
+  box-shadow: 0 4px 14px rgba(11, 37, 58, 0.08) !important;
+  overflow: visible !important;
+}
+
+body .insurance_box .search-container .inner {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+body .insurance_box .search-container input#insurance-search-input {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-height: 46px !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  color: #0B253A !important;
+}
+
 body .insurance_box .search-container:focus-within {
-  outline: 2px solid #0B253A;
-  outline-offset: 2px;
+  outline: none !important;
+  border-color: #164B6E !important;
 }
 
 body .few_dental #insurance-search-input:focus-visible {
   outline: 3px solid #0B253A !important;
-  outline-offset: -3px !important;
-  box-shadow: inset 0 0 0 5px #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+body .few_dental .search-container button.search-button {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 8px !important;
+  background: #1C689C !important;
+  background-color: #1C689C !important;
+  flex-shrink: 0 !important;
 }
 
 body .few_dental .search-container button.search-button:hover {
@@ -2459,8 +2473,8 @@ body .few_dental .search-container button.search-button:hover {
 
 body .few_dental .search-container button.search-button:focus-visible {
   outline: 3px solid #0B253A !important;
-  outline-offset: -3px !important;
-  box-shadow: inset 0 0 0 6px #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
   background: #164B6E !important;
   background-color: #164B6E !important;
 }
@@ -2506,12 +2520,9 @@ body .tips_sec .loop-card:not(.active) button {
 /* ============================================================
  * ADA-100025: PAUSE, STOP, HIDE TIMED / MOVING ANIMATIONS
  * ============================================================ */
-body .insurance_box .search-container {
-  border: 2px solid #1C689C;
-}
-
 body .insurance_box .search-container::after {
-  animation: rotate 4s linear 1 forwards !important;
+  animation: none !important;
+  display: none !important;
 }
 
 body .slider_sec .logo-slider.sage-motion-paused .slick-track {
@@ -2613,6 +2624,13 @@ body .sage-hero-controls button.sage-carousel-toggle {
   font-size: 14px !important;
 }
 
+body .sage-hero-controls button.sage-carousel-prev,
+body .sage-hero-controls button.sage-carousel-next {
+  font-size: 26px !important;
+  line-height: 1 !important;
+  padding-bottom: 3px !important;
+}
+
 body .sage-hero-controls button:hover {
   background-color: #ffffff !important;
   border-color: #ffffff !important;
@@ -2664,9 +2682,27 @@ body .slider_btn.desktop-btn .sage-carousel-toggle,
 body .slider_btn.responsive-btn .sage-carousel-toggle {
   width: 60px;
   height: 60px;
+  border-radius: 10px;
   background: transparent !important;
   border: 1px solid #ffffff !important;
   color: #ffffff !important;
+}
+
+body .testimonial_sec .slider_btn {
+  align-items: center !important;
+}
+
+body .testimonial_sec .slider_btn .slick_btn svg rect,
+body .testimonial_sec .slider_btn .slick_btn svg path {
+  stroke: #ffffff !important;
+}
+
+@media (max-width: 1199px) {
+  body .slider_btn.desktop-btn .sage-carousel-toggle,
+  body .slider_btn.responsive-btn .sage-carousel-toggle {
+    width: 50px !important;
+    height: 50px !important;
+  }
 }
 
 body .testimonial_sec .slider_btn .slick_btn:hover {
@@ -4950,7 +4986,7 @@ html body .main-wrapper .form-wrapper.iner-pages .title-heading h2 strong {
 }
 
 /* ============================================================
- * ADA-100025: ABOUT US & TIPS PAUSE BUTTON VISIBILITY & MOUSE CLICKABILITY
+ * ADA-100025: ABOUT US (< || >) & TIPS / REVIEWS CAROUSEL CONTROLS
  * ============================================================ */
 body .technology_sec .wrapper .left::before,
 body .technology_sec .wrapper .left::after {
@@ -4963,29 +4999,110 @@ body .technology_sec .wrapper .left {
   overflow: visible !important;
 }
 
-body .technology_sec #sage-tech-pause-btn.sage-motion-toggle-btn {
+body .technology_sec .marquee-main {
   position: relative !important;
-  z-index: 20 !important;
-  background: #0B253A !important;
-  background-color: #0B253A !important;
-  color: #ffffff !important;
-  border: 2px solid #ffffff !important;
-  box-shadow: 0 4px 12px rgba(11, 37, 58, 0.35) !important;
 }
 
-body .technology_sec #sage-tech-pause-btn.sage-motion-toggle-btn:hover {
+body .technology_sec .sage-tech-controls {
+  position: absolute !important;
+  bottom: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 20 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+body .technology_sec .sage-tech-controls button.sage-tech-ctrl-btn {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(11, 37, 58, 0.14) !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0B253A !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(11, 37, 58, 0.22) !important;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+}
+
+body .technology_sec .sage-tech-controls button.sage-tech-ctrl-btn:hover {
   background: #164B6E !important;
   background-color: #164B6E !important;
   color: #ffffff !important;
+  transform: translateY(-1px);
 }
 
-body .tips_sec .slider_btn_card .slick_btn {
-  z-index: 20 !important;
+body .technology_sec .sage-tech-controls button.sage-tech-ctrl-btn:focus-visible {
+  outline: 3px solid #0B253A !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
 }
 
-body .tips_sec .slider_btn_card button.sage-carousel-toggle {
+body .cards-loop-sec.tips_sec .slider_btn_card {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 104px !important;
   position: relative !important;
   z-index: 20 !important;
+}
+
+body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.slick_btn {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #1C689C !important;
+  border: 2px solid #1C689C !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+}
+
+body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg {
+  width: 44px !important;
+  height: 44px !important;
+  border: none !important;
+}
+
+body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg path {
+  stroke: #ffffff !important;
+}
+
+body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg rect {
+  stroke: none !important;
+}
+
+body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn:hover {
+  background-color: #164B6E !important;
+  border-color: #164B6E !important;
+}
+
+@media (max-width: 991px) {
+  body .cards-loop-sec.tips_sec .slider_btn_card {
+    margin-top: 24px !important;
+  }
 }
 
 /* ============================================================

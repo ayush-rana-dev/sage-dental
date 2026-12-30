@@ -2085,23 +2085,64 @@
 
     function initHomepageMotionControls() {
         const techSlider = document.querySelector('.technology_sec .js-carousel');
-        if (techSlider && !document.getElementById('sage-tech-pause-btn')) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = 'sage-tech-pause-btn';
-            btn.className = 'sage-motion-toggle-btn';
-            const isPaused = techSlider.dataset.paused === 'true';
-            btn.setAttribute('aria-label', isPaused ? 'Start image scroll' : 'Stop image scroll');
-            btn.textContent = isPaused ? 'Play' : 'Pause';
-            btn.addEventListener('click', function() {
-                const nextPaused = techSlider.dataset.paused !== 'true';
-                techSlider.dataset.paused = nextPaused ? 'true' : 'false';
-                btn.setAttribute('aria-label', nextPaused ? 'Start image scroll' : 'Stop image scroll');
-                btn.textContent = nextPaused ? 'Play' : 'Pause';
-            });
-            const marqueeHost = techSlider.closest('.marquee-main') || techSlider.parentElement;
-            if (marqueeHost) marqueeHost.appendChild(btn);
-        }
+        if (!techSlider) return;
+
+        const marqueeHost = techSlider.closest('.marquee-main') || techSlider.parentElement;
+        if (!marqueeHost || document.getElementById('sage-tech-pause-btn')) return;
+
+        const controls = document.createElement('div');
+        controls.className = 'sage-tech-controls';
+        controls.setAttribute('role', 'group');
+        controls.setAttribute('aria-label', 'Image showcase controls');
+
+        const prevSvg = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10.5 3.5L5.5 8L10.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const nextSvg = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 3.5L10.5 8L5.5 12.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const pauseSvg = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/></svg>';
+        const playSvg = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 3.2L12.5 8L4.5 12.8V3.2Z" fill="currentColor"/></svg>';
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'sage-tech-ctrl-btn sage-tech-prev';
+        prevBtn.setAttribute('aria-label', 'Previous image');
+        prevBtn.innerHTML = prevSvg;
+
+        const pauseBtn = document.createElement('button');
+        pauseBtn.type = 'button';
+        pauseBtn.id = 'sage-tech-pause-btn';
+        pauseBtn.className = 'sage-tech-ctrl-btn sage-motion-toggle-btn';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'sage-tech-ctrl-btn sage-tech-next';
+        nextBtn.setAttribute('aria-label', 'Next image');
+        nextBtn.innerHTML = nextSvg;
+
+        const syncPauseUI = function(paused) {
+            pauseBtn.setAttribute('aria-label', paused ? 'Start image scroll' : 'Stop image scroll');
+            pauseBtn.innerHTML = paused ? playSvg : pauseSvg;
+        };
+        syncPauseUI(techSlider.dataset.paused === 'true');
+
+        const stepMarquee = function(dir) {
+            techSlider.dataset.paused = 'true';
+            syncPauseUI(true);
+            if (typeof techSlider._sageStep === 'function') {
+                techSlider._sageStep(dir);
+            }
+        };
+
+        prevBtn.addEventListener('click', function() { stepMarquee(-1); });
+        nextBtn.addEventListener('click', function() { stepMarquee(1); });
+        pauseBtn.addEventListener('click', function() {
+            const nextPaused = techSlider.dataset.paused !== 'true';
+            techSlider.dataset.paused = nextPaused ? 'true' : 'false';
+            syncPauseUI(nextPaused);
+        });
+
+        controls.appendChild(prevBtn);
+        controls.appendChild(pauseBtn);
+        controls.appendChild(nextBtn);
+        marqueeHost.appendChild(controls);
     }
 
     function wireHomepageCarousels() {
