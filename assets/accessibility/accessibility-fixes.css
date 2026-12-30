@@ -5005,6 +5005,25 @@ body #sage-form.book-an-appointmen-new #step-2 .calendar-section #fc-calendar.wr
   padding: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-view-harness,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-view-harness-active > .fc-view,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scroller-harness,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scroller,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scroller-liquid-absolute,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scrollgrid-section-liquid > td,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-daygrid-body,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scrollgrid,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-scrollgrid-sync-table,
+body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-col-header {
+  position: static !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
 }
 
 body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-header-toolbar {
@@ -5028,8 +5047,13 @@ body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-col-header-cell-
 }
 
 body #sage-form.book-an-appointmen-new #step-2 .calendar-section .fc-daygrid-day-frame {
-  min-height: 58px !important;
+  min-height: 66px !important;
   padding: 6px 4px !important;
+}
+
+body #sage-form.book-an-appointmen-new #step-2 .calendar-section .fc-daygrid-day-events {
+  min-height: 0 !important;
+  margin: 0 !important;
 }
 
 body #sage-form.book-an-appointmen-new #step-2 .calendar-section td.available-day:not(.selected-day) .fc-daygrid-day-frame::after,
