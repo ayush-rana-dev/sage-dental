@@ -2059,12 +2059,12 @@ body .technology_sec .sage-about-eyebrow {
 }
 
 body .slider-sec .my-carousel__swiper {
-  padding-bottom: 175px !important;
+  padding-bottom: 195px !important;
 }
 
 body .slider-sec .my-carousel__swiper .swiper-wrapper {
   height: auto !important;
-  margin-bottom: 20px !important;
+  margin-bottom: 28px !important;
 }
 
 body .slider-sec .my-carousel__swiper .swiper-slide {
@@ -2091,18 +2091,55 @@ body .slider-sec .swiper-slide a {
 }
 
 body .slider-sec .swiper-slide a .sage-offer-card-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
   margin-top: 8px;
   padding: 8px 12px;
   border-radius: 8px;
   background-color: #1C689C;
   background: linear-gradient(90deg, #1C689C 0%, #086888 52%, #2F622D 100%);
   color: #ffffff !important;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
   transition: background 0.2s ease, transform 0.2s ease;
+}
+
+body .tabs-sec .sage-tabs-visible-intro {
+  margin: 0 auto 14px;
+  max-width: 1200px;
+  text-align: center;
+}
+
+body .tabs-sec .sage-tabs-intro-eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background-color: #164B6E;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+body .tabs-sec .sage-tabs-intro-title {
+  margin: 8px 0 0;
+  color: #0B253A !important;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 767px) {
+  body .tabs-sec .sage-tabs-intro-title {
+    font-size: 22px;
+  }
 }
 
 body .slider-sec .swiper-slide a:hover .sage-offer-card-label,

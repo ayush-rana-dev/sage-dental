@@ -1719,12 +1719,30 @@
         return 'View ' + text.replace(/\b\w/g, function(ch) { return ch.toUpperCase(); }) + ' special offer';
     }
 
+    function resolveOfferFullText(href, imgSrc, currentAlt) {
+        const hay = ((imgSrc || '') + ' ' + (href || '') + ' ' + (currentAlt || '')).toLowerCase();
+        if (hay.indexOf('new-patient') !== -1) {
+            return 'New Patient Package*: FREE Exam & X-rays, FREE Gum Disease & Oral Cancer Screening, 25% OFF General Treatment | Learn More';
+        }
+        if (hay.indexOf('500-off') !== -1 || hay.indexOf('implant') !== -1) {
+            return 'Restore Your Smile with Dental Implants* — $500 OFF | Learn More';
+        }
+        if (hay.indexOf('ortho') !== -1 || hay.indexOf('braces') !== -1 || hay.indexOf('aligner') !== -1) {
+            return 'Braces or Clear Aligners: Zero Down, Zero Interest* | Learn More';
+        }
+        if (hay.indexOf('sagecare') !== -1) {
+            return 'No insurance? Save up to 65% with SageCare+ | Learn More';
+        }
+        return '';
+    }
+
     function fixHomepageOfferLinks() {
         let offersChanged = false;
         document.querySelectorAll('.slider-sec .swiper-slide a').forEach(function(link, i) {
             const label = (link.getAttribute('aria-label') || '').trim();
             const img = link.querySelector('img');
             const imgAlt = img ? (img.getAttribute('alt') || '').trim() : '';
+            const imgSrc = img ? (img.getAttribute('src') || '') : '';
             const cleanSlug = function(s) {
                 if (!s) return s;
                 let cleaned = s.replace(/\s*\(\d+\)\s*$/g, '').trim();
@@ -1733,16 +1751,17 @@
                 }
                 return cleaned;
             };
+            const fullOfferText = resolveOfferFullText(link.getAttribute('href'), imgSrc, imgAlt);
             const generic = !label || /^cta click$/i.test(label) || /^learn more$/i.test(label);
-            let finalLabel = cleanSlug(label);
-            if (generic) {
+            let finalLabel = fullOfferText || cleanSlug(label);
+            if (!fullOfferText && generic) {
                 const better = (imgAlt && !/^cta click$/i.test(imgAlt))
                     ? cleanSlug(imgAlt)
                     : humanizeOfferLabel(link.getAttribute('href'), 'View Sage Dental special offer ' + (i + 1));
                 finalLabel = better;
             }
             if (finalLabel && finalLabel !== label) link.setAttribute('aria-label', finalLabel);
-            if (img && (!imgAlt || /^cta click$/i.test(imgAlt) || imgAlt.indexOf('-') !== -1 || /\(\d+\)\s*$/.test(imgAlt))) {
+            if (img && img.getAttribute('alt') !== finalLabel && (fullOfferText || !imgAlt || /^cta click$/i.test(imgAlt) || imgAlt.indexOf('-') !== -1 || /\(\d+\)\s*$/.test(imgAlt))) {
                 img.setAttribute('alt', finalLabel || cleanSlug(imgAlt));
             }
             if (img && img.hasAttribute('aria-hidden')) img.removeAttribute('aria-hidden');
@@ -1893,6 +1912,26 @@
         const wrapper = tabsSec.querySelector('.wrapper');
         const panels = Array.from(tabsSec.querySelectorAll('.content-right-svg-only[data-index]'));
         if (!wrapper || !panels.length) return;
+
+        // ADA-100031: Ensure visible HTML text for wheel center & Group-102 graphic
+        if (!document.getElementById('sage-tabs-visible-intro')) {
+            const srOld = Array.from(tabsSec.querySelectorAll('p.sage-sr-only')).find(function(p) {
+                return /sage dental difference/i.test(p.textContent || '');
+            });
+            const isEs = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 ||
+                window.location.pathname.indexOf('/es/') === 0;
+            const intro = document.createElement('div');
+            intro.id = 'sage-tabs-visible-intro';
+            intro.className = 'sage-tabs-visible-intro';
+            intro.innerHTML =
+                '<p class="sage-tabs-intro-eyebrow">' + (isEs ? 'Por qu\u00e9 los pacientes aman a Sage Dental' : 'Why Patients Love Sage Dental') + '</p>' +
+                '<p class="sage-tabs-intro-title">' + (isEs ? 'Vive la diferencia de Sage Dental' : 'Experience the Sage Dental Difference') + '</p>';
+            if (srOld && srOld.parentNode) {
+                srOld.parentNode.replaceChild(intro, srOld);
+            } else {
+                wrapper.parentNode.insertBefore(intro, wrapper);
+            }
+        }
 
         if (!document.getElementById('sage-wheel-tablist')) {
             const tablist = document.createElement('div');

@@ -153,8 +153,12 @@ foreach ($posts as $p) {
   <div class="container container_main">
       <div class="mobile-image-set-sage">
         <img src="<?php echo site_url(); ?>/wp-content/uploads/2025/12/Group-102.png" alt="Experience the Sage Dental Difference">
-</div>
-      <p class="sage-sr-only">Experience the Sage Dental Difference</p>
+      </div>
+      <?php $is_es_tabs = (apply_filters('wpml_current_language', null) === 'es'); ?>
+      <div class="sage-tabs-visible-intro" id="sage-tabs-visible-intro">
+        <p class="sage-tabs-intro-eyebrow"><?php echo $is_es_tabs ? 'Por qué los pacientes aman a Sage Dental' : 'Why Patients Love Sage Dental'; ?></p>
+        <p class="sage-tabs-intro-title"><?php echo $is_es_tabs ? 'Vive la diferencia de Sage Dental' : 'Experience the Sage Dental Difference'; ?></p>
+      </div>
     <div class="wrapper">
       <div class="left">
 
@@ -1325,19 +1329,30 @@ $offer_heading = $offer_box_group['offer_heading'];
         if (!empty($offer_box_link) && !empty($offer_box_image['url'])):
             $raw_alt = trim((string)($offer_box_image['alt'] ?? ''));
             $raw_title = trim((string)($offer_box_image['title'] ?? ''));
-            $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
-            if (!$is_generic_alt) {
-                $offer_label = (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt))
-                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_alt)))
-                    : $raw_alt;
-            } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
-                $offer_label = (strpos($raw_title, ' ') === false && preg_match('/[-_]/', $raw_title))
-                    ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_title)))
-                    : $raw_title;
+            $match_src = strtolower(($offer_box_image['url'] ?? '') . ' ' . $offer_box_link . ' ' . $raw_alt);
+            if (strpos($match_src, 'new-patient') !== false) {
+                $offer_label = 'New Patient Package*: FREE Exam & X-rays, FREE Gum Disease & Oral Cancer Screening, 25% OFF General Treatment | Learn More';
+            } elseif (strpos($match_src, '500-off') !== false || strpos($match_src, 'implant') !== false) {
+                $offer_label = 'Restore Your Smile with Dental Implants* — $500 OFF | Learn More';
+            } elseif (strpos($match_src, 'ortho') !== false || strpos($match_src, 'braces') !== false || strpos($match_src, 'aligner') !== false) {
+                $offer_label = 'Braces or Clear Aligners: Zero Down, Zero Interest* | Learn More';
+            } elseif (strpos($match_src, 'sagecare') !== false) {
+                $offer_label = 'No insurance? Save up to 65% with SageCare+ | Learn More';
             } else {
-                $slug = basename(parse_url($offer_box_link, PHP_URL_PATH) ?: '');
-                $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
-                $offer_label = $clean ? ('View ' . $clean . ' special offer') : ('View Sage Dental special offer ' . $counts);
+                $is_generic_alt = ($raw_alt === '' || strcasecmp($raw_alt, 'CTA Click') === 0 || strcasecmp($raw_alt, 'Learn More') === 0);
+                if (!$is_generic_alt) {
+                    $offer_label = (strpos($raw_alt, ' ') === false && preg_match('/[-_]/', $raw_alt))
+                        ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_alt)))
+                        : $raw_alt;
+                } elseif ($raw_title !== '' && strcasecmp($raw_title, 'CTA Click') !== 0) {
+                    $offer_label = (strpos($raw_title, ' ') === false && preg_match('/[-_]/', $raw_title))
+                        ? ucwords(trim(str_replace(['-', '_'], ' ', $raw_title)))
+                        : $raw_title;
+                } else {
+                    $slug = basename(parse_url($offer_box_link, PHP_URL_PATH) ?: '');
+                    $clean = ucwords(trim(str_replace(['-', '_'], ' ', $slug)));
+                    $offer_label = $clean ? ('View ' . $clean . ' special offer') : ('View Sage Dental special offer ' . $counts);
+                }
             }
 ?>
         <div class="swiper-slide">
