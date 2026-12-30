@@ -1008,6 +1008,18 @@
         const calendar = document.getElementById('fc-calendar');
         if (!calendar) return;
 
+        // ADA-100058: Ensure FullCalendar grid has a clear accessible name including visible month/year
+        const titleEl = calendar.querySelector('.fc-toolbar-title');
+        const monthTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+        const gridLabel = monthTitle
+            ? ('Appointment Availability Calendar, ' + monthTitle)
+            : 'Appointment Availability Calendar';
+        calendar.querySelectorAll('table[role="grid"], .fc-scrollgrid[role="grid"]').forEach(function(grid) {
+            if (grid.getAttribute('aria-label') !== gridLabel) {
+                grid.setAttribute('aria-label', gridLabel);
+            }
+        });
+
         calendar.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function(td) {
             const dayEl = td.querySelector('.fc-daygrid-day-number') || td;
             const raw = (dayEl.getAttribute('aria-label') || dayEl.getAttribute('title') || td.getAttribute('data-date') || dayEl.textContent || '');
