@@ -4946,3 +4946,42 @@ html body .main-wrapper .form-wrapper.iner-pages .title-heading h2 strong {
     letter-spacing: -0.02em !important;
   }
 }
+
+/* ============================================================
+ * ADA-100025: ABOUT US & TIPS PAUSE BUTTON VISIBILITY & MOUSE CLICKABILITY
+ * ============================================================ */
+body .technology_sec .wrapper .left::before,
+body .technology_sec .wrapper .left::after {
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+body .technology_sec .wrapper .left {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+body .technology_sec #sage-tech-pause-btn.sage-motion-toggle-btn {
+  position: relative !important;
+  z-index: 20 !important;
+  background: #0B253A !important;
+  background-color: #0B253A !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 4px 12px rgba(11, 37, 58, 0.35) !important;
+}
+
+body .technology_sec #sage-tech-pause-btn.sage-motion-toggle-btn:hover {
+  background: #164B6E !important;
+  background-color: #164B6E !important;
+  color: #ffffff !important;
+}
+
+body .tips_sec .slider_btn_card .slick_btn {
+  z-index: 20 !important;
+}
+
+body .tips_sec .slider_btn_card button.sage-carousel-toggle {
+  position: relative !important;
+  z-index: 20 !important;
+}
