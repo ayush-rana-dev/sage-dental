@@ -4892,3 +4892,14 @@ html body .main-wrapper .form-wrapper.iner-pages .title-heading h2 strong {
     font-size: 30px !important;
   }
 }
+
+/* ============================================================
+ * ADA-100057: REFLOW CALENDAR WEEKDAY LABELS AT 320PX (WCAG 1.4.10)
+ * ============================================================ */
+@media (max-width: 420px) {
+  body #sage-form.book-an-appointmen-new #step-2 #fc-calendar .fc-col-header-cell-cushion {
+    font-size: 10px !important;
+    padding: 4px 1px !important;
+    letter-spacing: -0.02em !important;
+  }
+}
