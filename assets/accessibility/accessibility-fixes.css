@@ -717,13 +717,15 @@ header.main-new-header nav.navbar > a.main-btn:not(:hover) {
   }
 }
 
-footer.main-footer {
-  background-color: #3C5D4D;
-  background-image: linear-gradient(-60.03deg, #336930 6.1%, #3C5D4D 49.5%);
+.main-footer .copy-right {
+  background-color: hsl(0deg 0% 100% / 30%);
+  margin-top: 52px;
 }
 
-footer.main-footer > .copy-right {
-  background-color: rgba(0, 0, 0, 0.25);
+footer.main-footer {
+  background-color: #3C5D4D;
+  background-image: linear-gradient(-60.03deg, #6DBB69 6.1%, #6FA189 49.5%);
+  background-position: 100% 100%;
 }
 
 footer.main-footer a:focus-visible,
