@@ -16,7 +16,7 @@ if ($is_spanish) {
     $step_1_heading = 'Encuentra un Sage Dental cerca de ti';
 }
     ?>
-        <h2 class="find-lication-title"><?php echo $step_1_heading;?></h2>
+        <h1 class="find-lication-title"><?php echo $step_1_heading;?></h1>
         <?php echo do_shortcode('[clinic_search_map]'); ?>
     <?php endif; ?>
 <?php

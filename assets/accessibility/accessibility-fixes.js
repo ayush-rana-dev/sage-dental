@@ -2477,11 +2477,31 @@
     // ============================================================
     // STEP 10: RUN
     // ============================================================
+    function replaceHeadingTag(el, nextTag) {
+        if (!el || !el.parentNode) return el;
+        const wanted = String(nextTag || '').toUpperCase();
+        if (!wanted || el.tagName === wanted) return el;
+        const replacement = document.createElement(wanted.toLowerCase());
+        Array.from(el.attributes).forEach(function(attr) {
+            replacement.setAttribute(attr.name, attr.value);
+        });
+        while (el.firstChild) {
+            replacement.appendChild(el.firstChild);
+        }
+        el.parentNode.replaceChild(replacement, el);
+        return replacement;
+    }
+
     function fixLocationsCounterTag() {
+        document.querySelectorAll('.main-wrapper h2.find-lication-title').forEach(function(titleHeading) {
+            replaceHeadingTag(titleHeading, 'h1');
+        });
+
         const counters = document.querySelectorAll('[id="total-locations"]');
         if (!counters.length) return;
 
-        counters.forEach(function(counter) {
+        counters.forEach(function(node) {
+            const counter = node.tagName === 'H3' ? replaceHeadingTag(node, 'h2') : node;
             if (counter.dataset.sageCounterObserved !== 'true') {
                 counter.dataset.sageCounterObserved = 'true';
                 const boxObserver = new MutationObserver(function() {
