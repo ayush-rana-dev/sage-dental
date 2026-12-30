@@ -2414,30 +2414,45 @@ body .slider-sec .slider_arrow:hover svg path {
 
 body .insurance_box form.search-container {
   display: flex !important;
-  align-items: center !important;
-  background: #ffffff !important;
-  background-color: #ffffff !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border: 2px solid #1C689C !important;
-  border-radius: 12px !important;
-  padding: 5px 6px !important;
-  box-shadow: 0 4px 14px rgba(11, 37, 58, 0.08) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
   overflow: visible !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
 
 body .insurance_box form.search-container > div.search-container {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
   width: 100% !important;
   min-width: 0 !important;
-  border: 0 !important;
-  border-radius: 8px !important;
-  padding: 0 !important;
+  border: 2px solid #1C689C !important;
+  border-radius: 12px !important;
+  padding: 5px 6px !important;
   margin: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 4px 14px rgba(11, 37, 58, 0.08) !important;
   overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+body .insurance_box form.search-container > #insurance-error,
+body .insurance_box form.search-container > .search-error {
+  width: 100% !important;
+  margin: 8px 0 0 !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
 }
 
 body .insurance_box .search-container .inner {
@@ -2469,7 +2484,7 @@ body .insurance_box .search-container input#insurance-search-input {
   color: #0B253A !important;
 }
 
-body .insurance_box .search-container:focus-within {
+body .insurance_box form.search-container > div.search-container:focus-within {
   outline: none !important;
   border-color: #164B6E !important;
 }
