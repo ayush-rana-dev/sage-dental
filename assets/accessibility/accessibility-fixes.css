@@ -2423,6 +2423,7 @@ body .insurance_box .search-container {
   padding: 5px 6px !important;
   box-shadow: 0 4px 14px rgba(11, 37, 58, 0.08) !important;
   overflow: visible !important;
+  width: 100% !important;
 }
 
 body .insurance_box .search-container .inner {
