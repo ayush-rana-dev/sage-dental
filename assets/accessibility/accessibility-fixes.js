@@ -1258,6 +1258,8 @@
         root.querySelectorAll('.step-header-first').forEach(function(el) {
             const want = step2Visible ? 'none' : '';
             if (el.style.display !== want) el.style.display = want;
+            const heading = el.querySelector('h1, h2, h3');
+            if (heading) replaceHeadingTag(heading, step2Visible ? 'h2' : 'h1');
         });
         root.querySelectorAll('.step-header-second').forEach(function(el) {
             if (!step2Visible && el.style.display !== 'none') {
@@ -1265,6 +1267,8 @@
             } else if (step2Visible && el.style.display === 'none') {
                 el.style.display = '';
             }
+            const heading = el.querySelector('h1, h2, h3');
+            if (heading) replaceHeadingTag(heading, step2Visible ? 'h1' : 'h2');
         });
 
         if (step1Item) {
