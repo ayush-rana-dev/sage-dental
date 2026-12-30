@@ -959,17 +959,36 @@
             const isAvail = td.classList.contains('available-day');
             const isUnavail = td.classList.contains('unavailable-day');
 
-            let label = base;
+            let statusText = '';
             if (isSelected) {
-                label += ', Selected, Available';
+                statusText = 'Selected, Available';
             } else if (isAvail) {
-                label += ', Available';
+                statusText = 'Available';
             } else if (isUnavail) {
-                label += ', Not available';
+                statusText = 'Not available';
             }
+
+            const label = statusText ? (base + ', ' + statusText) : base;
 
             if (dayEl.getAttribute('aria-label') !== label) {
                 dayEl.setAttribute('aria-label', label);
+            }
+
+            // ADA-100060: Provide real HTML availability status in cell when CSS is disabled
+            const frame = td.querySelector('.fc-daygrid-day-frame') || td;
+            let srStatus = frame.querySelector(':scope > .sage-cal-status');
+            if (statusText) {
+                if (!srStatus) {
+                    srStatus = document.createElement('span');
+                    srStatus.className = 'sage-sr-only sage-cal-status';
+                    frame.appendChild(srStatus);
+                }
+                const wantedSrText = ' ' + statusText;
+                if (srStatus.textContent !== wantedSrText) {
+                    srStatus.textContent = wantedSrText;
+                }
+            } else if (srStatus) {
+                srStatus.remove();
             }
 
             if (isUnavail) {
