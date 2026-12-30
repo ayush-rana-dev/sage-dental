@@ -1347,17 +1347,14 @@
         const step2Item = root.querySelector('.step-indicator .step-item[data-step="2"]');
 
         root.querySelectorAll('.step-header-first').forEach(function(el) {
-            const want = step2Visible ? 'none' : '';
+            const want = step2Visible ? 'none' : 'block';
             if (el.style.display !== want) el.style.display = want;
             const heading = el.querySelector('h1, h2, h3');
             if (heading) replaceHeadingTag(heading, step2Visible ? 'h2' : 'h1');
         });
         root.querySelectorAll('.step-header-second').forEach(function(el) {
-            if (!step2Visible && el.style.display !== 'none') {
-                el.style.display = 'none';
-            } else if (step2Visible && el.style.display === 'none') {
-                el.style.display = '';
-            }
+            const want = step2Visible ? 'block' : 'none';
+            if (el.style.display !== want) el.style.display = want;
             const heading = el.querySelector('h1, h2, h3');
             if (heading) replaceHeadingTag(heading, step2Visible ? 'h1' : 'h2');
         });
