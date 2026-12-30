@@ -945,6 +945,65 @@
         });
     }
 
+    function activateCalendarDateCell(td) {
+        if (!td) return;
+        const dateStr = td.getAttribute('data-date') || '';
+        const target = td.querySelector('.fc-daygrid-day-frame') || td;
+        const r = target.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const pointerOpts = {
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            isPrimary: true,
+            pointerId: 1,
+            pointerType: 'mouse',
+            button: 0,
+            buttons: 1,
+            clientX: cx,
+            clientY: cy
+        };
+
+        if (typeof window.PointerEvent === 'function') {
+            target.dispatchEvent(new PointerEvent('pointerdown', pointerOpts));
+        }
+        target.dispatchEvent(new MouseEvent('mousedown', {
+            bubbles: true, cancelable: true, view: window, button: 0, buttons: 1, clientX: cx, clientY: cy
+        }));
+        if (typeof window.PointerEvent === 'function') {
+            target.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, pointerOpts, { buttons: 0 })));
+        }
+        target.dispatchEvent(new MouseEvent('mouseup', {
+            bubbles: true, cancelable: true, view: window, button: 0, clientX: cx, clientY: cy
+        }));
+        target.dispatchEvent(new MouseEvent('click', {
+            bubbles: true, cancelable: true, view: window, detail: 1, button: 0, clientX: cx, clientY: cy
+        }));
+
+        const sel = document.getElementById('selected-date');
+        if (sel && dateStr && sel.value !== dateStr) {
+            if (typeof window.jQuery !== 'undefined') {
+                window.jQuery(sel).val(dateStr).trigger('change');
+            } else {
+                sel.value = dateStr;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            if (window.innerWidth < 992) {
+                const overlay = document.querySelector('.calendar-overlay');
+                if (overlay) overlay.click();
+            }
+        }
+
+        if (dateStr) {
+            setTimeout(function() {
+                if (document.activeElement && document.activeElement !== document.body) return;
+                const activeDay = document.querySelector('#fc-calendar .fc-daygrid-day[data-date="' + dateStr + '"] .fc-daygrid-day-number');
+                if (activeDay) activeDay.focus({ preventScroll: true });
+            }, 90);
+        }
+    }
+
     function fixBookNowCalendarStates() {
         const calendar = document.getElementById('fc-calendar');
         if (!calendar) return;
@@ -1005,7 +1064,8 @@
                     dayEl.addEventListener('keydown', function(e) {
                         if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            td.click();
+                            e.stopPropagation();
+                            activateCalendarDateCell(td);
                         }
                     });
                 }
