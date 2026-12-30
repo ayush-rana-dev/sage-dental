@@ -1033,6 +1033,66 @@
             }
         });
 
+        // ADA-100056: 2D Grid arrow-key, Home, and End keyboard navigation across calendar cells
+        if (calendar.dataset.sageGridNavBound !== 'true') {
+            calendar.dataset.sageGridNavBound = 'true';
+            calendar.addEventListener('keydown', function(e) {
+                const curCell = e.target && e.target.closest ? e.target.closest('td.fc-daygrid-day') : null;
+                if (!curCell) return;
+                const key = e.key;
+                if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(key) === -1) return;
+
+                const rows = Array.from(calendar.querySelectorAll('.fc-scrollgrid-sync-table tr[role="row"]'));
+                const rowEl = curCell.closest('tr');
+                const rowIdx = rows.indexOf(rowEl);
+                if (rowIdx === -1) return;
+
+                const rowCells = Array.from(rowEl.querySelectorAll('td.fc-daygrid-day'));
+                const colIdx = rowCells.indexOf(curCell);
+                if (colIdx === -1) return;
+
+                let nextCell = null;
+                if (key === 'ArrowRight') {
+                    if (colIdx + 1 < rowCells.length) {
+                        nextCell = rowCells[colIdx + 1];
+                    } else if (rows[rowIdx + 1]) {
+                        nextCell = rows[rowIdx + 1].querySelector('td.fc-daygrid-day');
+                    }
+                } else if (key === 'ArrowLeft') {
+                    if (colIdx > 0) {
+                        nextCell = rowCells[colIdx - 1];
+                    } else if (rows[rowIdx - 1]) {
+                        const prevCells = rows[rowIdx - 1].querySelectorAll('td.fc-daygrid-day');
+                        nextCell = prevCells[prevCells.length - 1] || null;
+                    }
+                } else if (key === 'ArrowDown' && rows[rowIdx + 1]) {
+                    nextCell = rows[rowIdx + 1].querySelectorAll('td.fc-daygrid-day')[colIdx] || null;
+                } else if (key === 'ArrowUp' && rows[rowIdx - 1]) {
+                    nextCell = rows[rowIdx - 1].querySelectorAll('td.fc-daygrid-day')[colIdx] || null;
+                } else if (key === 'Home') {
+                    if (e.ctrlKey && rows[0]) {
+                        nextCell = rows[0].querySelector('td.fc-daygrid-day');
+                    } else {
+                        nextCell = rowCells[0] || null;
+                    }
+                } else if (key === 'End') {
+                    if (e.ctrlKey && rows.length) {
+                        const lastCells = rows[rows.length - 1].querySelectorAll('td.fc-daygrid-day');
+                        nextCell = lastCells[lastCells.length - 1] || null;
+                    } else {
+                        nextCell = rowCells[rowCells.length - 1] || null;
+                    }
+                }
+
+                if (nextCell) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const nextFocus = nextCell.querySelector('.fc-daygrid-day-number') || nextCell;
+                    nextFocus.focus({ preventScroll: true });
+                }
+            });
+        }
+
         calendar.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function(td) {
             const dayEl = td.querySelector('.fc-daygrid-day-number') || td;
             const raw = (dayEl.getAttribute('aria-label') || dayEl.getAttribute('title') || td.getAttribute('data-date') || dayEl.textContent || '');
@@ -1042,6 +1102,15 @@
             const isSelected = td.classList.contains('selected-day');
             const isAvail = td.classList.contains('available-day');
             const isUnavail = td.classList.contains('unavailable-day');
+
+            // ADA-100056: Programmatic gridcell selection state
+            if (isSelected) {
+                if (td.getAttribute('aria-selected') !== 'true') td.setAttribute('aria-selected', 'true');
+            } else if (isAvail) {
+                if (td.getAttribute('aria-selected') !== 'false') td.setAttribute('aria-selected', 'false');
+            } else if (td.hasAttribute('aria-selected')) {
+                td.removeAttribute('aria-selected');
+            }
 
             let statusText = '';
             if (isSelected) {

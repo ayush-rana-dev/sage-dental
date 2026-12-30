@@ -1506,6 +1506,12 @@ body #sage-form.book-an-appointmen-new .calendar-section td.selected-day a {
   -webkit-text-fill-color: #ffffff !important;
 }
 
+body #sage-form.book-an-appointmen-new #fc-calendar td.selected-day .fc-daygrid-day-number:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 4px #0B253A !important;
+}
+
 body #sage-form.book-an-appointmen-new #time-slots .time-slot.selected,
 body #sage-form.book-an-appointmen-new .time-slot.selected,
 body #sage-form.book-an-appointmen-new button#check-availability,
