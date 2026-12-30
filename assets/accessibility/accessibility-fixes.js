@@ -2456,6 +2456,7 @@
                 fixJoinNowDecorativeImages();
                 fixLocationsCounterTag();
                 fixLocationsSortLabel();
+                fixLocationsSearchButtons();
                 fixClinicMapPopupDialog();
                 fixMapMarkerAccessibleNames();
                 fixLocationDecorativeMedia();
@@ -2816,6 +2817,33 @@
         });
     }
 
+    // ADA-100064: Ensure locations search links acting as buttons expose button semantics and keyboard activation
+    function fixLocationsSearchButtons() {
+        document.querySelectorAll('#main-search-btn, #search-btn').forEach(function(btn) {
+            if (btn.tagName === 'A') {
+                if (btn.getAttribute('role') !== 'button') btn.setAttribute('role', 'button');
+                if (btn.getAttribute('tabindex') !== '0') btn.setAttribute('tabindex', '0');
+                const ariaLabel = btn.getAttribute('aria-label') || '';
+                if (!ariaLabel || ariaLabel === 'Search Location') {
+                    btn.setAttribute('aria-label', 'Search');
+                }
+                if (btn.dataset.sageBtnKeyFixed !== 'true') {
+                    btn.dataset.sageBtnKeyFixed = 'true';
+                    btn.addEventListener('keydown', function(e) {
+                        if (e.key === ' ' && !e.defaultPrevented) {
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    });
+                }
+            }
+            btn.querySelectorAll('svg').forEach(function(svg) {
+                if (svg.getAttribute('aria-hidden') !== 'true') svg.setAttribute('aria-hidden', 'true');
+                if (svg.getAttribute('focusable') !== 'false') svg.setAttribute('focusable', 'false');
+            });
+        });
+    }
+
     // ADA-100075: Keep distance slider unfilled track high contrast (#04101B) vs banner gradient
     function syncDistanceSliderContrast(slider) {
         if (!slider) return;
@@ -2864,6 +2892,7 @@
         fixLeaveSiteModal();
         fixLocationsCounterTag();
         fixLocationsSortLabel();
+        fixLocationsSearchButtons();
         fixClinicMapPopupDialog();
         fixMapMarkerAccessibleNames();
         fixLocationDecorativeMedia();
