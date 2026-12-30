@@ -2703,7 +2703,6 @@ body .slider-sec .slider_arrow:hover svg path {
 }
 
 body .testimonial_sec .slider_btn {
-  display: flex !important;
   align-items: center !important;
   gap: 15px !important;
 }
