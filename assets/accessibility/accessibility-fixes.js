@@ -1075,15 +1075,14 @@
                 srStatus.remove();
             }
 
-            if (isUnavail) {
-                if (dayEl.getAttribute('aria-disabled') !== 'true') dayEl.setAttribute('aria-disabled', 'true');
-                if (dayEl.getAttribute('tabindex') !== '-1') dayEl.setAttribute('tabindex', '-1');
-            } else if (isAvail) {
+            // ADA-100055: Expose button role on all calendar date controls (available and disabled)
+            if (dayEl.tagName === 'A' && !dayEl.getAttribute('href') && dayEl.getAttribute('role') !== 'button') {
+                dayEl.setAttribute('role', 'button');
+            }
+
+            if (isAvail) {
                 if (dayEl.hasAttribute('aria-disabled')) dayEl.removeAttribute('aria-disabled');
                 if (dayEl.getAttribute('tabindex') !== '0') dayEl.setAttribute('tabindex', '0');
-                if (!dayEl.getAttribute('role') && dayEl.tagName === 'A' && !dayEl.getAttribute('href')) {
-                    dayEl.setAttribute('role', 'button');
-                }
                 if (dayEl.dataset.calKeyFixed !== 'true') {
                     dayEl.dataset.calKeyFixed = 'true';
                     dayEl.addEventListener('keydown', function(e) {
@@ -1094,6 +1093,9 @@
                         }
                     });
                 }
+            } else {
+                if (dayEl.getAttribute('aria-disabled') !== 'true') dayEl.setAttribute('aria-disabled', 'true');
+                if (dayEl.getAttribute('tabindex') !== '-1') dayEl.setAttribute('tabindex', '-1');
             }
         });
     }
