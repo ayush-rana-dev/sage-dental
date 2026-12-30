@@ -2526,7 +2526,7 @@ body .testimonial_sec .slider_btn .slick_btn:focus-visible {
 }
 
 body .tips_sec .slider_btn_card .slick_btn {
-  background-color: #1C689C !important;
+  background-color: #ffffff !important;
   border-radius: 10px !important;
 }
 
@@ -2852,12 +2852,14 @@ body .testimonial_sec .slider_btn .slick_btn:hover svg path {
 }
 
 body .tips_sec .slider_btn_card .slick_btn {
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 body .tips_sec .slider_btn_card .slick_btn:hover {
-  background-color: #164B6E !important;
+  background-color: #1C689C !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(28, 104, 156, 0.22);
 }
 
 body .sage-carousel-controls button:focus-visible,
@@ -5193,51 +5195,82 @@ body .cards-loop-sec.tips_sec .slider_btn_card {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 15px !important;
   margin-top: 16px !important;
   position: relative !important;
   z-index: 20 !important;
 }
 
-body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.slick_btn {
+body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.slick_btn,
+body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.sage-carousel-toggle {
   position: static !important;
   top: auto !important;
   right: auto !important;
   bottom: auto !important;
   left: auto !important;
   transform: none !important;
-  width: 52px !important;
-  height: 52px !important;
-  min-width: 52px !important;
-  min-height: 52px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
   padding: 0 !important;
+  margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background-color: #1C689C !important;
-  border: 2px solid #1C689C !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(11, 37, 58, 0.08) !important;
   border-radius: 10px !important;
-  color: #ffffff !important;
-  font-size: 18px !important;
+  color: #1C689C !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(11, 37, 58, 0.08) !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg {
-  width: 44px !important;
-  height: 44px !important;
+  width: 60px !important;
+  height: 60px !important;
   border: none !important;
+  display: block !important;
 }
 
 body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg path {
-  stroke: #ffffff !important;
+  stroke: #1C689C !important;
+  transition: stroke 0.2s ease !important;
 }
 
 body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg rect {
   stroke: none !important;
 }
 
-body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn:hover {
-  background-color: #164B6E !important;
-  border-color: #164B6E !important;
+body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.slick_btn:hover,
+body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.sage-carousel-toggle:hover {
+  background-color: #1C689C !important;
+  border-color: #1C689C !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(28, 104, 156, 0.22) !important;
+}
+
+body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn:hover svg path {
+  stroke: #ffffff !important;
+}
+
+@media (max-width: 1023px) {
+  body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.slick_btn,
+  body .cards-loop-sec.tips_sec .loop_main .slider_btn_card button.sage-carousel-toggle {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px !important;
+    min-height: 50px !important;
+  }
+
+  body .cards-loop-sec.tips_sec .slider_btn_card button.slick_btn svg {
+    width: 50px !important;
+    height: 50px !important;
+  }
 }
 
 @media (max-width: 991px) {
