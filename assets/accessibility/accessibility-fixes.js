@@ -1008,15 +1008,28 @@
         const calendar = document.getElementById('fc-calendar');
         if (!calendar) return;
 
+        // ADA-100054: Calendar tables and row/section wrappers act as meaningful grid structures, not presentation
+        calendar.querySelectorAll('[role="presentation"]').forEach(function(el) {
+            el.removeAttribute('role');
+        });
+
         // ADA-100058: Ensure FullCalendar grid has a clear accessible name including visible month/year
         const titleEl = calendar.querySelector('.fc-toolbar-title');
         const monthTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
         const gridLabel = monthTitle
             ? ('Appointment Availability Calendar, ' + monthTitle)
             : 'Appointment Availability Calendar';
-        calendar.querySelectorAll('table[role="grid"], .fc-scrollgrid[role="grid"]').forEach(function(grid) {
+        calendar.querySelectorAll('table.fc-scrollgrid, table.fc-scrollgrid-sync-table, table[role="grid"]').forEach(function(grid) {
+            if (grid.getAttribute('role') !== 'grid') {
+                grid.setAttribute('role', 'grid');
+            }
             if (grid.getAttribute('aria-label') !== gridLabel) {
                 grid.setAttribute('aria-label', gridLabel);
+            }
+        });
+        calendar.querySelectorAll('table.fc-col-header').forEach(function(hdrTable) {
+            if (hdrTable.getAttribute('aria-label') !== 'Days of the week') {
+                hdrTable.setAttribute('aria-label', 'Days of the week');
             }
         });
 
