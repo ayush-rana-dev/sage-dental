@@ -2300,9 +2300,9 @@
                 const wrap = document.createElement('div');
                 wrap.className = 'sage-carousel-controls sage-logo-controls';
                 wrap.innerHTML =
-                    '<button type="button" class="sage-carousel-prev" aria-label="Previous insurance provider">&#8249;</button>' +
+                    '<button type="button" class="sage-carousel-prev" aria-label="Previous insurance provider"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true"><path d="M10.2417 19.4834L1 10.2417L10.2417 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
                     '<button type="button" class="sage-carousel-toggle" aria-label="Stop slide rotation">&#10074;&#10074;</button>' +
-                    '<button type="button" class="sage-carousel-next" aria-label="Next insurance provider">&#8250;</button>';
+                    '<button type="button" class="sage-carousel-next" aria-label="Next insurance provider"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true"><path d="M1 19.4834L10.2417 10.2417L1 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
                 logoSec.appendChild(wrap);
 
                 const pBtn = wrap.querySelector('.sage-carousel-prev');
